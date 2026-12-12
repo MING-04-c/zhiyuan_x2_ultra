@@ -1,0 +1,177 @@
+BaseConfig:
+  model_type: "Foundation"
+
+  use_debug: true
+  dt: 0.02  # 50Hz
+
+  policy:
+    type: "onnx"
+    device: "cpu"
+    path: "./rl_models/0_policy_foundation_v4_1208_1.onnx"
+
+  obs_nums: 78 #74
+  q_nums: 23
+  action_nums: 23
+
+  #define the obs sequence
+  seq:
+    [
+      'left_hip_pitch_joint',      # 0
+      'left_hip_roll_joint',       # 1
+      'left_hip_yaw_joint',        # 2
+      'left_knee_joint',           # 3
+      'left_ankle_pitch_joint',    # 4
+      'left_ankle_roll_joint',     # 5
+      'right_hip_pitch_joint',     # 6
+      'right_hip_roll_joint',      # 7
+      'right_hip_yaw_joint',       # 8
+      'right_knee_joint',          # 9
+      'right_ankle_pitch_joint',   # 10
+      'right_ankle_roll_joint',    # 11
+      'waist_yaw_joint',           # 12
+      'waist_pitch_joint',         # 13
+      'waist_roll_joint',          # 14
+      'left_shoulder_pitch_joint', # 15
+      'left_shoulder_roll_joint',  # 16
+      'left_shoulder_yaw_joint',   # 17
+      'left_elbow_joint',          # 18
+      'right_shoulder_pitch_joint', # 19
+      'right_shoulder_roll_joint',  # 20
+      'right_shoulder_yaw_joint',   # 21
+      'right_elbow_joint',          # 22
+    ]
+
+  # define the action sequence
+  action_seq:
+    [
+      'left_hip_pitch_joint',      # 0
+      'left_hip_roll_joint',       # 1
+      'left_hip_yaw_joint',        # 2
+      'left_knee_joint',           # 3
+      'left_ankle_pitch_joint',    # 4
+      'left_ankle_roll_joint',     # 5
+      'right_hip_pitch_joint',     # 6
+      'right_hip_roll_joint',      # 7
+      'right_hip_yaw_joint',       # 8
+      'right_knee_joint',          # 9
+      'right_ankle_pitch_joint',   # 10
+      'right_ankle_roll_joint',    # 11
+      'waist_yaw_joint',           # 12
+      'waist_pitch_joint',         # 13
+      'waist_roll_joint',          # 14
+      'left_shoulder_pitch_joint', # 15
+      'left_shoulder_roll_joint',  # 16
+      'left_shoulder_yaw_joint',   # 17
+      'left_elbow_joint',          # 18
+      'right_shoulder_pitch_joint', # 19
+      'right_shoulder_roll_joint',  # 20
+      'right_shoulder_yaw_joint',   # 21
+      'right_elbow_joint',          # 22
+    ]
+
+  action_scale: [
+    0.5, 0.5, 0.5, 0.5, 0.5, 0.5,
+    0.5, 0.5, 0.5, 0.5, 0.5, 0.5,
+    0.5, 0.5, 0.5,
+    0.5, 0.5, 0.5, 0.5,
+    0.5, 0.5, 0.5, 0.5,
+  ]
+
+ACConfig:
+  infer:
+    frame_stack: 25
+
+  clips:
+    obs_clip: 100.0
+    action_clip: 100.0
+
+  planner:
+    enable: false
+    velocity: 10
+    acceleration: 10
+    dt: 1 # ms
+    custom_planner:
+      enable: false
+      joint_seq: [
+          'left_hip_pitch_joint',      # 0
+          'left_hip_roll_joint',       # 1
+          'left_hip_yaw_joint',        # 2
+          'left_knee_joint',           # 3
+          'left_ankle_pitch_joint',    # 4
+          'left_ankle_roll_joint',     # 5
+          'right_hip_pitch_joint',     # 6
+          'right_hip_roll_joint',      # 7
+          'right_hip_yaw_joint',       # 8
+          'right_knee_joint',          # 9
+          'right_ankle_pitch_joint',   # 10
+          'right_ankle_roll_joint',    # 11
+          'waist_yaw_joint',           # 12
+          'waist_pitch_joint',         # 13
+          'waist_roll_joint',          # 14
+          'left_shoulder_pitch_joint', # 15
+          'left_shoulder_roll_joint',  # 16
+          'left_shoulder_yaw_joint',   # 17
+          'left_elbow_joint',          # 18
+          'right_shoulder_pitch_joint', # 19
+          'right_shoulder_roll_joint',  # 20
+          'right_shoulder_yaw_joint',   # 21
+          'right_elbow_joint',          # 22
+        ]
+      joint_pos: [ 0.20856905,  0.0852, -0.32267171,  0.212, -0.10817304,  0.10346045,
+          0.34410903, -0.0791, -0.35317838,  0.212, -0.19897254, -0.03614559,
+          -0.12291892,  0.25119999, -0.12815088,  0.23020293,  0.24439999,  0.13206336,
+          -0.81265652,  0.23481113, -0.24439999,  0.04110885, -0.91856569,
+        ]
+
+  robot:
+    kps: [
+      120, 120, 120, 150, 40, 30,
+      120, 120, 120, 150, 40, 30,
+      160, 80, 80,
+      40, 40, 40, 40,
+      40, 40, 40, 40,
+    ]
+
+    kds: [
+      5, 5, 5, 5, 3.0, 2.0,
+      5, 5, 5, 5, 3.0, 2.0,
+      5, 5, 5,
+      4, 4, 4, 4,
+      4, 4, 4, 4,
+    ]
+
+    default_dof_pos: [
+      0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0,
+    ]
+
+    default_kp: 20
+    default_kd: 1
+
+  disable_upper: false
+
+FoundationConfig:
+  obs_index:
+    imu_omega: 0
+    imu_euler: 3
+    pos: 9 #5
+    dof_vel: 32 #28
+    action: 55 #51
+
+  gt:
+    single_nums: 59
+    frame_stack: 20
+    # frame_index: [ 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95 ]
+    frame_index: [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+  obs_scales:
+    lin_vel: 1.0
+    ang_vel: 1.0
+    dof_pos: 1.0
+    dof_vel: 0.05
+    quat: 1.0
+
+  auto_transition_action: "STAND_DEFAULT"

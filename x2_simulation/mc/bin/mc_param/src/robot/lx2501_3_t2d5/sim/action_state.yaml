@@ -1,0 +1,82 @@
+state_actions:
+  PREPARE:
+    - name: JOINT_DEFAULT
+      auto_transition: false
+    - name: SIT_JOINT_DEFAULT
+      auto_transition: false
+  START_UP:
+    - name: GET_UP_DEFAULT
+      auto_transition: true
+    - name: PRONE_UP_DEFAULT
+      auto_transition: false
+    - name: LIE_UP_DEFAULT
+      auto_transition: true
+    - name: GROUNDUP
+      auto_transition: false
+    - name: SIT_UP_DEFAULT
+      auto_transition: false
+  FINISH:
+    - name: SIT_DOWN_DEFAULT
+      auto_transition: false
+    - name: LIE_DOWN_DEFAULT
+      auto_transition: false
+  STABLE:
+    - name: STAND_DEFAULT
+      auto_transition: true
+  MOVE:
+    - name: LOCOMOTION_DEFAULT
+      auto_transition: true
+    - name: LOCOMOTION_STEP
+      auto_transition: true
+  SAFE:
+    - name: PASSIVE_DEFAULT
+      auto_transition: false
+    - name: DAMPING_DEFAULT
+      auto_transition: true
+  SPECIAL:
+    - name: MANIPULATE_DEFAULT
+      auto_transition: false
+    - name: VR_REMOTE_CONTROLLER
+      auto_transition: false
+    - name: FOUNDATION
+      auto_transition: false
+    - name: BMIMIC
+      auto_transition: false
+    - name: BMIMIC_STEP
+      auto_transition: false
+    - name: WHOLE_BODY_TELEOP
+      auto_transition: false
+  TEST:
+    - name: TEST_PLATFORM
+      auto_transition: false
+    - name: TRAJECTORY_GENERATOR
+      auto_transition: false
+    - name: TEST_FOURIER
+      auto_transition: false
+    - name: WAIST_ROTATION
+      auto_transition: false
+default_action:
+  inited: PASSIVE_DEFAULT
+  stable: STAND_DEFAULT
+  moving: LOCOMOTION_DEFAULT
+  secure: DAMPING_DEFAULT
+start_states:
+  lie_down: GET_UP_DEFAULT
+  lie_up: LIE_UP_DEFAULT
+estimator:
+  fall_pitch: 0.7
+  fall_roll: 0.5
+  lie_pitch: 1.0
+  special_action_anchor_tracking_error_threshold: 0.6806
+  stand_height_ratio: 0.8
+  squat_height_ratio: 0.6
+  lie_height_ratio: 0.3
+  max_leg_length: 0.58
+  stable_check_count: 1
+  gyro_offset: 1.5
+  ignore_joints: [5, 11]
+  imu_fall_check: true
+  fall_check_count_threshold: 5
+  rms_vel_threshold: 8.0
+  check_fall: false
+elapse_time: 2000

@@ -1,0 +1,703 @@
+animation_cfg:
+  enable_hand: true
+  height_offset: 0.6
+  smooth:
+    smooth_cycle: 500
+
+ani_table:
+  - animation: 1001  # raise hand
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_raise_left_hand.csv"
+      - area: 2
+        path: "./classic/animation/SM_raise_right_hand.csv"
+  - animation: 1002  # wave hand
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_wave_left_hand.csv"
+      - area: 2
+        path: "./classic/animation/SM_wave_right_hand.csv"
+      - area: 3
+        path: "./classic/animation/SM_wave_hand.csv"
+  - animation: 1003  # shake hand
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_shake_left_hand.csv"
+      - area: 2
+        path: "./classic/animation/SM_shake_right_hand.csv"
+  - animation: 1004  # flying kiss
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_kiss.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_kiss.csv"
+  - animation: 1005 # like
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_like.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_like.csv"
+      - area: 3
+        path: "./classic/animation/SM_like.csv"
+  - animation: 1006 # ye
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_yeah.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_yeah.csv"
+      - area: 3
+        path: "./classic/animation/SM_yeah.csv"
+  - animation: 1007  # sweat heart
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_sweat_heart.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_sweat_heart.csv"
+      - area: 3
+        path: "./classic/animation/SM_sweat_heart.csv"
+  - animation: 1008 # hit_clap
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_hit_clap.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_hit_clap.csv"
+      - area: 3
+        path: "./classic/animation/SM_hit_clap.csv"
+  - animation: 1009 # clip fist
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_clip_fist.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_clip_fist.csv"
+  - animation: 1010 # 平举
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_lift.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_lift.csv"
+      - area: 3
+        path: "./classic/animation/SM_lift.csv"
+  - animation: 1011 # 胸前挥手
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_chest_wave.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_chest_wave.csv"
+      - area: 3
+        path: "./classic/animation/SM_chest_wave.csv"
+  - animation: 1012 # 胸前挥手
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_turn_left.csv"
+      - area: 2
+        path: "./classic/animation/SM_turn_right.csv"
+  - animation: 1013 # 敬礼
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_salute.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_salute.csv"
+  - animation: 1014 # 敬礼
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_welcome.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_welcome.csv"
+  - animation: 1015 # 加油
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_cheer.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_cheer.csv"
+      - area: 3
+        path: "./classic/animation/SM_cheer.csv"
+
+  - animation: 2001  # turn and wave hand
+    resources:
+      - area: 11
+        path: "./classic/animation/CM_turnWave_left_hand.csv"
+  - animation: 2002  # turn and wave hand
+    resources:
+      - area: 11
+        path: "./classic/animation/CM_turnWave_right_hand.csv"
+  - animation: 2003  # dance1
+    resources:
+      - area: 11
+        path: "./classic/animation/CM_dance1.csv"
+      
+  - animation: 3001 # bow
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_bow.csv"
+  - animation: 3002 # like
+    resources:
+      - area: 11
+        path: "./classic/animation/SM_like.csv"
+  - animation: 3003 # ye
+    resources:
+      - area: 11
+        path: "./classic/animation/SM_yeah.csv"
+  - animation: 3004  # sweat heart
+    resources:
+      - area: 11
+        path: "./classic/animation/SM_sweat_heart.csv"
+  - animation: 3005 # salute
+    resources:
+      - area: 11
+        path: "./classic/animation/SM_right_salute.csv"
+  - animation: 3006 # sad
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_sad.csv"
+  - animation: 3007 # light_wave
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_light_wave.csv"
+  - animation: 3008 # hug
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_hug.csv"
+  - animation: 3009 # hand_x
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_handX.csv"
+  - animation: 3010 # chest_wave
+    resources:
+      - area: 11
+        path: "./classic/animation/SM_chest_wave.csv"
+  - animation: 3011 # cheer
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_cheer.csv"
+  - animation: 3013 # bass_dance_1
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_bassDance1.csv"
+  - animation: 3014 # bass_dance_2
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_bassDance2.csv"
+  - animation: 3015 # hit_clap
+    resources:
+      - area: 11
+        path: "./classic/animation/SM_hit_clap.csv"
+  - animation: 3016 # 双手平举
+    resources:
+      - area: 11
+        path: "./classic/animation/SM_lift.csv"
+  - animation: 3017  # clap hand
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_clapHands.csv"
+  - animation: 3018  # 同情
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_sympathy.csv"
+  - animation: 3019  # 思考
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_thinking.csv"
+  - animation: 3023 # sing
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_sing.csv"
+  - animation: 3024 # 挠头
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_scratchHead.csv"
+  - animation: 3025 # 抓屁股
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_scratchAss.csv"
+  - animation: 3026 # 跑步
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_run.csv"
+  - animation: 3027 # 作揖
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_zuoyi.csv"
+  - animation: 3028 # 点头
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_nod.csv"
+  - animation: 3029 # 摇头
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_shakeHead.csv"
+  - animation: 3030 # 东张西望
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_moveHead.csv"
+  - animation: 3031 # 拜拜
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_byebye.csv"
+  - animation: 3032 # 跟我走
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_followMe.csv"
+  - animation: 3033 # 请看屏幕
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_watchScreen.csv"
+  - animation: 3034 # 请这边儿走
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_goThisWay.csv"
+  - animation: 3035 # 舒适点头
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_comfortNod.csv"
+  - animation: 3036 # 左转头
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_turnHeadLeft.csv"
+  - animation: 3037 # 右转头
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_turnHeadRight.csv"
+  - animation: 3038 # 摇头两次
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_doubleShakeHead.csv"
+
+  - animation: 4101 # 讲解：长讲解
+    resources:
+      - area: 11  # 讲解：长讲解双手 1
+        path: "./classic/animation/JJ_ChangJiangJie_hands01.csv"
+      - area: 12  # 讲解：长讲解双手 2
+        path: "./classic/animation/JJ_ChangJiangJie_hands02.csv"
+      - area: 13   # 讲解：长讲解（含头部）1
+        path: "./classic/animation/JJ_ChangJiangJie_head01.csv"
+      - area: 14  # 讲解：长讲解（含头部）2
+        path: "./classic/animation/JJ_ChangJiangJie_head02.csv"
+      - area: 15  # 讲解：长讲解仅左手
+        path: "./classic/animation/JJ_ChangJiangJie_leftHand.csv"
+      - area: 16 # 讲解：长讲解仅右手
+        path: "./classic/animation/JJ_ChangJiangJie_rightHand.csv"
+  - animation: 4102 # 讲解：双手讲解
+    resources:
+      - area: 11  # 讲解：双手讲解（大范围）
+        path: "./classic/animation/JJ_ShuangShouJiangJie_DaFanWei.csv"
+      - area: 12   # 讲解：双手讲解（含头部）
+        path: "./classic/animation/JJ_ShuangShouJiangJie_withHead.csv"
+      - area: 13 # 讲解：双手讲解（小范围）
+        path: "./classic/animation/JJ_ShuangShouJiangJie_XiaoFanWei.csv"
+      - area: 14  # 讲解：双手讲解（中范围）
+        path: "./classic/animation/JJ_ShuangShouJiangJie_ZhongFanWei.csv"
+  - animation: 4103 # 讲解：双手摊开
+    resources:
+      - area: 11 # 讲解：双手摊开（大范围）
+        path: "./classic/animation/JJ_ShuangShouTankai_DaFanWei.csv"
+      - area: 12  # 讲解：双手摊开（小范围）
+        path: "./classic/animation/JJ_ShuangShouTanKai_XiaoFanWei.csv"
+  - animation: 4104 # 讲解：双手引导
+    resources:
+      - area: 11 # 讲解：向右双手引导（含头部）
+        path: "./classic/animation/JJ_ShuangShouYinDao_XiangYou_withHead.csv"
+      - area: 12  # 讲解：向右双手引导
+        path: "./classic/animation/JJ_ShuangShouYinDao_XiangYou.csv"
+      - area: 13 # 讲解：向左双手引导（带头）
+        path: "./classic/animation/JJ_ShuangShouYinDao_XiangZuo_withHead.csv"
+      - area: 14   # 讲解：向左双手引导
+        path: "./classic/animation/JJ_ShuangShouYinDao_XiangZuo.csv"
+  - animation: 4105 # 讲解：抬手
+    resources:
+      - area: 11 # 讲解：抬右手
+        path: "./classic/animation/JJ_TaiYouShou.csv"
+      - area: 12 # 讲解：抬左手
+        path: "./classic/animation/JJ_TaiZuoShou.csv"
+  - animation: 4106 # 讲解：伸手
+    resources:
+      - area: 11 # 讲解：右前方伸手
+        path: "./classic/animation/JJ_YouQianFangShenShou.csv"
+      - area: 12 # 讲解：右上方伸手
+        path: "./classic/animation/JJ_YouShangFangShenShou.csv"
+      - area: 13 # 讲解：正前方伸右手
+        path: "./classic/animation/JJ_ZhengQianFangShenYouShou.csv"
+      - area: 14 # 讲解：正前方伸左手
+        path: "./classic/animation/JJ_ZhengQianFangShenZuoShou.csv"
+      - area: 15 # 讲解：左前方伸手
+        path: "./classic/animation/JJ_ZuoQianFangShenShou.csv"
+      - area: 16 # 讲解：左上方伸手
+        path: "./classic/animation/JJ_ZuoShangFangShenShou.csv"
+  - animation: 4107 # 讲解：右手讲解
+    resources:
+      - area: 11  # 讲解：右手讲解（含头部）
+        path: "./classic/animation/JJ_YouShouJiangJie_withHead.csv"
+      - area: 12  # 讲解：右手讲解 1
+        path: "./classic/animation/JJ_YouShouJiangJie01.csv"
+      - area: 13  # 讲解：右手讲解 2
+        path: "./classic/animation/JJ_YouShouJiangJie02.csv"
+  - animation: 4108 # 讲解：引导
+    resources:
+      - area: 11 # 讲解：右手引导
+        path: "./classic/animation/JJ_YouShouYinDao.csv"
+      - area: 12 # 讲解：左手引导
+        path: "./classic/animation/JJ_ZuoShouYinDao.csv"
+  - animation: 4109 # 讲解：左手讲解
+    resources:
+      - area: 11   # 讲解：左手讲解 2
+        path: "./classic/animation/JJ_ZuoShouJiangJie02.csv"
+      - area: 12  # 讲解：左手讲解（含头部）
+        path: "./classic/animation/JJ_ZuoShouJiangJie_withHead.csv"
+      - area: 13   # 讲解：左手讲解 1
+        path: "./classic/animation/JJ_ZuoShouJiangJie01.csv"
+  - animation: 4110 # 讲解：欢呼雀跃
+    resources:
+      - area: 11
+        path: "./classic/animation/JJ_HuanHuQueYue.csv"
+  - animation: 4111 # 讲解：绅士弯腰
+    resources:
+      - area: 11
+        path: "./classic/animation/JJ_ShenShiWanYao.csv"
+
+  # - animation: 5001 # 游戏：欢迎词
+  #   resources:
+  #     - area: 11
+  #       path: "./classic/animation/Game_Welcome.csv"
+  # - animation: 5002 # 游戏：邀请
+  #   resources:
+  #     - area: 11
+  #       path: "./classic/animation/Game_Invite.csv"
+  # - animation: 5003 # 游戏：拜拜
+  #   resources:
+  #     - area: 11
+  #       path: "./classic/animation/Game_goodbye.csv"
+  - animation: 5004 # 游戏：拜拜
+    resources:
+      - area: 11
+        path: "./classic/animation/GAME_left_paper.csv"
+      - area: 12
+        path: "./classic/animation/GAME_left_fist.csv"
+      - area: 13
+        path: "./classic/animation/GAME_left_cut.csv"
+  - animation: 5005 # 游戏：拜拜
+    resources:
+      - area: 11
+        path: "./classic/animation/GAME_right_paper.csv"
+      - area: 12
+        path: "./classic/animation/GAME_right_fist.csv"
+      - area: 13
+        path: "./classic/animation/GAME_right_cut.csv"
+
+  - animation: 6001 # speak
+    resources:
+      - area: 21
+        path: "./classic/animation/RM_speak21.csv"
+      - area: 22
+        path: "./classic/animation/RM_speak22.csv"
+      - area: 23
+        path: "./classic/animation/RM_speak23.csv"
+      - area: 24
+        path: "./classic/animation/RM_speak24.csv"
+      - area: 25
+        path: "./classic/animation/RM_speak25.csv"
+      - area: 26
+        path: "./classic/animation/RM_speak26.csv"
+      - area: 27
+        path: "./classic/animation/RM_speak27.csv"
+      - area: 28
+        path: "./classic/animation/RM_speak28.csv"
+      - area: 29
+        path: "./classic/animation/RM_speak29.csv"
+      - area: 30
+        path: "./classic/animation/RM_speak30.csv"
+      - area: 31
+        path: "./classic/animation/RM_speak31.csv"
+      - area: 32
+        path: "./classic/animation/RM_speak32.csv"
+      - area: 33
+        path: "./classic/animation/RM_speak33.csv"
+      - area: 34
+        path: "./classic/animation/RM_speak34.csv"
+      - area: 35
+        path: "./classic/animation/RM_speak35.csv"
+      - area: 36
+        path: "./classic/animation/RM_speak36.csv"
+      - area: 37
+        path: "./classic/animation/RM_speak37.csv"
+      - area: 38
+        path: "./classic/animation/RM_speak38.csv"
+      - area: 39
+        path: "./classic/animation/RM_speak39.csv"
+      - area: 40
+        path: "./classic/animation/RM_speak40.csv"
+      - area: 41
+        path: "./classic/animation/RM_speak41.csv"
+      - area: 42
+        path: "./classic/animation/RM_speak42.csv"
+      - area: 43
+        path: "./classic/animation/RM_speak43.csv"
+      - area: 44
+        path: "./classic/animation/RM_speak44.csv"
+      - area: 45
+        path: "./classic/animation/RM_speak45.csv"
+      - area: 46
+        path: "./classic/animation/RM_speak46.csv"
+      - area: 47
+        path: "./classic/animation/RM_speak47.csv"
+      - area: 48
+        path: "./classic/animation/RM_speak48.csv"
+  - animation: 6002 # photo_posture
+    resources:
+      - area: 11
+        path: "./classic/animation/RM_photo_posture_1.csv"
+      - area: 12
+        path: "./classic/animation/RM_photo_posture_2.csv"
+      - area: 13
+        path: "./classic/animation/RM_photo_posture_3.csv"
+      - area: 14
+        path: "./classic/animation/RM_photo_posture_4.csv"
+      - area: 15
+        path: "./classic/animation/RM_photo_posture_5.csv"
+      - area: 16
+        path: "./classic/animation/RM_photo_posture_6.csv"
+      - area: 17
+        path: "./classic/animation/RM_photo_posture_7.csv"
+      - area: 18
+        path: "./classic/animation/RM_photo_posture_8.csv"
+  - animation: 6003 # photo_tripple_posture
+    resources:
+      - area: 11
+        path: "./classic/animation/RM_photo_tripple_posture_1.csv"
+      - area: 12
+        path: "./classic/animation/RM_photo_tripple_posture_2.csv"
+      - area: 13
+        path: "./classic/animation/RM_photo_tripple_posture_3.csv"
+      - area: 14
+        path: "./classic/animation/RM_photo_tripple_posture_4.csv"
+        
+  - animation: 8001 # 叉腰
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_chayao.csv"
+  - animation: 8002 # 干蚊子
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ganwenzi.csv"
+  - animation: 8003 # 欢呼
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_huanhu.csv"
+  - animation: 8004  # 看看远方
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_kankanyuanfang.csv"
+  - animation: 8005 # 空气投篮
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_kongqitoulan.csv"
+  - animation: 8006 # 摸胸口
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_moxiongkou.csv"
+  - animation: 8007 # 扇翅膀
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_shancibangdongzuo.csv"
+  - animation: 8008 # 无所谓
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_wusuowei.csv"
+  - animation: 8009 # 吓一跳
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_xiayitiao.csv"
+  - animation: 8010 # 左右拍手
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_zuoyoupaishou.csv"
+  - animation: 8011 # 大幅度挥手
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_DaFuDuHuiShou.csv"
+  - animation: 8012 # 好奇张望
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HaoQiZhangWang.csv"
+  - animation: 8013 # 合拍姿势
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HePaiZiShi.csv"
+  - animation: 8014  # 呼唤 1
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HuHuan01.csv"
+  - animation: 8015 # 呼唤 2
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HuHuan02.csv"
+  - animation: 8016 # 呼唤 3
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HuHuan03.csv"
+  - animation: 8017 # 呼唤 4
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HuHuan04.csv"
+  - animation: 8018 # 呼唤 5
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HuHuan05.csv"
+  - animation: 8019 # 呼唤 6
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HuHuan06.csv"
+  - animation: 8020 # 呼唤 7
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HuHuan07.csv"
+  - animation: 8021 # 呼唤 8
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HuHuan08.csv"
+  - animation: 8022 # 呼唤 9
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_HuHuan09.csv"
+  - animation: 8023 # 举手手势
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_JuShouShouShi.csv"
+  - animation: 8024  # 空气吉他
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_KongQiJiTa.csv"
+  - animation: 8025 # 捧腹大笑
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_PengFuDaXiao.csv"
+  - animation: 8026 # 伸懒腰
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ShenLanYao.csv"
+  - animation: 8027 # 身体波浪
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ShenTiPoLang.csv"
+  - animation: 8028 # 心情 1
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_XinQing01.csv"
+  - animation: 8029 # 心情 2
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_XinQing02.csv"
+  - animation: 8030 # 心情 3
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_XinQing03.csv"
+  - animation: 8031 # 心情 4
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_XinQing04.csv"
+  - animation: 8032 # 晕头转向
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_YunTouZhuanXiang.csv"
+  - animation: 8033 # 自我鼓励 1
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ZiWoGuLi01.csv"
+  - animation: 8034  # 自我鼓励 2
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ZiWoGuLi02.csv"
+  - animation: 8035 # 自我鼓励 3
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ZiWoGuLi03.csv"
+  - animation: 8036 # 自我鼓励 4
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ZiWoGuLi04.csv"
+  - animation: 8037 # 前后晃手（含头）
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_QianHouHuangShouHanTou.csv"
+  - animation: 8038 # 日常小动作 1
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_RiChangXiaoDongZuo01.csv"
+  - animation: 8039 # 日常小动作 2
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_RiChangXiaoDongZuo02.csv"
+  - animation: 8040 # 双手打招呼
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ShuangShouDaZhaoHu.csv"
+  - animation: 8041 # 抬手
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_TaiShou.csv"
+  - animation: 8042 # 抬手（含头）
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_TaiShouHanTou.csv"
+  - animation: 8043 # 转腰挥手
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ZhuanYaoHuiShou.csv"
+  - animation: 8044  # 左右看看（仅头）
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ZuoYaoYouHuang.csv"
+  - animation: 8045 # 左右摇晃
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ZuoYouKanKanHanTou.csv"
+  - animation: 8046 # 左右转腰
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ZuoYouZhuanYao.csv"
+  - animation: 8047 # 长讲解双手动作3
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ChangJiangJieShuangShouDongZuo03.csv"
+  - animation: 8048 # 长讲解双手动作4
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ChangJiangJieShuangShouDongZuo04.csv"
+  - animation: 8049 # 长讲解双手动作5
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ChangJiangJieShuangShouDongZuo05.csv"
+  - animation: 8050 # 长讲解双手动作6
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ChangJiangJieShuangShouDongZuo06.csv"
+  - animation: 8051 # 长讲解双手动作7
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ChangJiangJieShuangShouDongZuo07.csv"
+  - animation: 8052 # 长讲解双手动作8
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ChangJiangJieShuangShouDongZuo08.csv"
+  - animation: 8053 # 高抬手向右引导
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_GaoTaiShouXiangYouYinDao.csv"
+  - animation: 8054  # 高抬手向左引导
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_GaoTaiShouXiangZuoYinDao.csv"
+  - animation: 8055 # 双手打招呼向右引导
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ShuangShouDaZhaoHuXiangYouYinDao.csv"
+  - animation: 8056 # 双手打招呼向左引导
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ShuangShouDaZhaoHuXiangZuoYinDao.csv"
+  - animation: 8057 # 双手向右引导
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ShuangShouXiangYouYinDao.csv"
+  - animation: 8058 # 双手向左引导
+    resources:
+      - area: 11
+        path: "./classic/animation/LC_ShuangShouXiangZuoYinDao.csv"

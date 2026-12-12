@@ -1,0 +1,6 @@
+# 位置映射比例，机器人臂长0.23和0.2,小于大部分人的手臂长，所以乘以系数，使得映射更准确
+mapping_Ratio: 0.8
+# VR移动速度限制，m/s,
+remote_pos_vel_max: 2
+# VR角度转动限制，弧度/s
+remote_ang_vel_max: 7

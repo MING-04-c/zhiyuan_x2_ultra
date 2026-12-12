@@ -1,0 +1,80 @@
+gui_executor: gui_work_thread
+sim_executor: sim_work_thread
+simulation_model: /workspace/sim_mujoco/bin/..//configuration/robot/lx2501_3_t2d5/model_info/scene.xml
+robot_model: /workspace/sim_mujoco/bin/..//configuration/robot/lx2501_3_t2d5/model_info/default.yaml
+SubscriberManager:
+  subscriber_cfg_list:
+    - name: arm_joint_command
+      topic: /aima/hal/joint/arm/command
+      enable: true
+      executor: joint_command_subscriber_thread
+      wait_ready: false
+      print_interval: 1000
+    - name: leg_joint_command
+      topic: /aima/hal/joint/leg/command
+      enable: true
+      executor: joint_command_subscriber_thread
+      wait_ready: false
+      print_interval: 1000
+    - name: waist_joint_command
+      topic: /aima/hal/joint/waist/command
+      enable: true
+      executor: joint_command_subscriber_thread
+      wait_ready: false
+      print_interval: 1000
+    - name: head_joint_command
+      topic: /aima/hal/joint/head/command
+      enable: true
+      executor: joint_command_subscriber_thread
+      wait_ready: false
+      print_interval: 1000
+    - name: option_command
+      topic: /aima/sim/option/command
+      enable: true
+      executor: joint_command_subscriber_thread
+      wait_ready: false
+      print_interval: 1000
+PublisherManager:
+  publisher_cfg_list:
+    - name: imu_state_ros
+      topic: /aima/hal/imu/torso/state
+      enable: true
+      executor: data_state_publisher_thread
+      frequency: 500
+      print_interval: 0
+    - name: imu_chest_state_ros
+      topic: /aima/hal/imu/chest/state
+      enable: true
+      executor: data_state_publisher_thread
+      frequency: 500
+      print_interval: 0
+    - name: arm_joint_state
+      topic: /aima/hal/joint/arm/state
+      enable: true
+      executor: arm_joint_state_publisher_thread
+      frequency: 1000
+      print_interval: 0
+    - name: leg_joint_state
+      topic: /aima/hal/joint/leg/state
+      enable: true
+      executor: leg_joint_state_publisher_thread
+      frequency: 1000
+      print_interval: 0
+    - name: waist_joint_state
+      topic: /aima/hal/joint/waist/state
+      enable: true
+      executor: common_joint_state_publisher_thread
+      frequency: 1000
+      print_interval: 0
+    - name: head_joint_state
+      topic: /aima/hal/joint/head/state
+      enable: true
+      executor: common_joint_state_publisher_thread
+      frequency: 1000
+      print_interval: 0
+    - name: odom_state_ros
+      topic: /aima/hal/odom/state
+      enable: true
+      executor: data_state_publisher_thread
+      frequency: 500
+      print_interval: 0

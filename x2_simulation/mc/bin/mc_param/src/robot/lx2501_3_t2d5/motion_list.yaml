@@ -1,0 +1,78 @@
+# motion_lists:
+#   - tag: M_HIGH_JUMP
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/policy_jump.onnx"
+#     custom:
+#       start_count: 1
+#       end_count: 84
+#   - tag: M_LONG_JUMP
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/policy_jumpv3.onnx"
+#     custom:
+#       start_count: 0
+#       end_count: 130
+#   - tag: M_NIUNIU_DANCE
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/policy_niuniu_Dance.onnx"
+#     custom:
+#       start_count: 0
+#       end_count: 1170
+#   - tag: M_FAN_DANCE
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/policy_FanDance.onnx"
+#     custom:
+#       start_count: 0
+#       end_count: 1170
+#   - tag: M_CHARLESTON_DANCE
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/policy_dance_ces_full300.onnx"
+#     custom:
+#       start_count: 0
+#       end_count: 2517
+#   - tag: M_BOXING
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/policy_CMU_box.onnx"
+#     custom:
+#       start_count: 0
+#       end_count: 650
+#   - tag: M_FOOTBALL
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/policy_CMU_football.onnx"
+#     custom:
+#       start_count: 0
+#       end_count: 322
+#   - tag: M_ROLL_FORWARD
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/policy_ParkourRoll001.onnx"
+#     custom:
+#       start_count: 220
+#       end_count: 462
+#   - tag: M_KUAILECHONGBAI_VIDEO
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/kuailechongbai_fromvideo_inpainted.onnx"
+#     custom:
+#       start_count: 1
+#       end_count: 2820
+#   - tag: M_KUAILECHONGBAI
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/kuailechongbai1-Full2.onnx"
+#     custom:
+#       start_count: 1
+#       end_count: 2820
+#   - tag: M_DINGDING
+#     type: "mimic"
+#     motion_area: 0
+#     policy_path: "./rl_models/dingding_v5_gc.onnx"
+#     custom:
+#       start_count: 0
+#       end_count: 1550

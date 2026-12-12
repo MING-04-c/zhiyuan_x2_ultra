@@ -1,0 +1,30 @@
+
+none_speed:
+  speed_mode: 0
+  forward_bounds: {min_value: -0.0, max_value: 0.0}
+  lateral_bounds: {min_value: -0.0, max_value: 0.0}
+  angular_bounds: {min_value: -0.0, max_value: 0.0}
+
+low_speed:
+  speed_mode: 1
+  forward_bounds: {min_value: -1.0, max_value: 0.8}
+  lateral_bounds: {min_value: -1.0, max_value: 1.0}
+  angular_bounds: {min_value: -1.0, max_value: 1.0}
+
+medium_speed:
+  speed_mode: 2
+  forward_bounds: {min_value: -1.0, max_value: 1.2}
+  lateral_bounds: {min_value: -1.0, max_value: 1.0}
+  angular_bounds: {min_value: -1.0, max_value: 1.0}
+
+high_speed:
+  speed_mode: 3
+  forward_bounds: {min_value: -1.0, max_value: 1.8}
+  lateral_bounds: {min_value: -1.0, max_value: 1.0}
+  angular_bounds: {min_value: -1.0, max_value: 1.0}
+
+step_speed:
+  speed_mode: 4
+  forward_bounds: {min_value: -2.0, max_value: 2.0}
+  lateral_bounds: {min_value: -1.0, max_value: 1.0}
+  angular_bounds: {min_value: -1.0, max_value: 1.0}

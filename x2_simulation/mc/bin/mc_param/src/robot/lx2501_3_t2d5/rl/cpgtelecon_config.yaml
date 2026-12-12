@@ -1,0 +1,186 @@
+BaseConfig:
+  model_type: "CPGTeleCon"
+
+  use_debug: true
+  dt: 0.01  # 100Hz
+
+  policy:
+    type: "onnx"
+    device: "cpu"
+    path: "./rl_models/cpgtelecon_v3_fix.onnx"
+
+  obs_nums: 85
+  q_nums: 23
+  action_nums: 14
+
+  #define the obs sequence
+  seq:
+    [
+      'left_hip_pitch_joint',      # 0
+      'left_hip_roll_joint',       # 1
+      'left_hip_yaw_joint',        # 2
+      'left_knee_joint',           # 3
+      'left_ankle_pitch_joint',    # 4
+      'left_ankle_roll_joint',     # 5
+
+      'right_hip_pitch_joint',     # 6
+      'right_hip_roll_joint',      # 7
+      'right_hip_yaw_joint',       # 8
+      'right_knee_joint',          # 9
+      'right_ankle_pitch_joint',   # 10
+      'right_ankle_roll_joint',    # 11
+
+      'waist_yaw_joint',           # 12
+      'waist_pitch_joint',         # 13
+      'waist_roll_joint',          # 14
+
+      'left_shoulder_pitch_joint', # 15
+      'left_shoulder_roll_joint', # 16
+      'left_shoulder_yaw_joint', # 17
+      'left_elbow_joint', # 18
+      
+      'right_shoulder_pitch_joint', # 19
+      'right_shoulder_roll_joint', # 20
+      'right_shoulder_yaw_joint', # 21
+      'right_elbow_joint', # 22
+    ]
+
+  # define the action sequence
+  action_seq:
+    [
+      'left_hip_pitch_joint',      # 0
+      'left_hip_roll_joint',       # 1
+      'left_hip_yaw_joint',        # 2
+      'left_knee_joint',           # 3
+      'left_ankle_pitch_joint',    # 4
+      'left_ankle_roll_joint',     # 5
+      'right_hip_pitch_joint',     # 6
+      'right_hip_roll_joint',      # 7
+      'right_hip_yaw_joint',       # 8
+      'right_knee_joint',          # 9
+      'right_ankle_pitch_joint',   # 10
+      'right_ankle_roll_joint',    # 11
+      'waist_pitch_joint',         # 12
+      'waist_roll_joint',          # 13
+    ]
+
+  action_scale: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+  imu_roll_offset: 0.0
+  imu_pitch_offset: -0.03
+
+
+ACConfig:
+  infer:
+    frame_stack: 10
+
+  clips:
+    obs_clip: 18.0
+    action_clip: 18.0
+
+  robot:
+    # seq same as action_seq
+    # real params
+    kps: [100., 100., 100., 150.,  40.,  30., 100., 100., 100., 150.,  40.,  30.,40, 40]
+    kds: [  4.,   3.,   3.,   5.,   3.,   2.,   4.,   3.,   3.,   5.,   3.,   2.,  5,  5]
+    default_dof_pos: [-0.235, 0., 0., 0.5, -0.265, 0., -0.235, 0., 0., 0.5, -0.265, 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,]
+    default_kp: 40
+    default_kd: 8
+
+  disable_upper: false
+  use_chest_imu: false
+  disable_arm  : true
+
+CPGTeleConConfig:
+  # cycle_time:
+  #   min: 0.9
+  #   max: 1.1
+
+  obs_index:
+    pelvis_omega: 0
+    pelvis_gvec: 3
+    command: 6
+    pos_command: 9
+    dof_pos: 13
+    dof_vel: 36
+    action: 59
+    arm_target_pos: 73
+    q: 81
+  
+  obs_scales:
+    lin_vel: 2.0
+    dof_pos: 1.0
+    dof_vel: 0.05
+    ang_vel: 1.0
+    pose_roll: 2.0
+    pose_pitch: 2.0
+    pose_yaw: 0.5
+    delta_base_height: 5.0
+
+  vr_axis:
+    max_waist_yaw: 2.382
+    min_waist_yaw: -3.14
+    max_waist_pitch: 2.0
+    min_waist_ptch: -0.5
+    max_waist_roll: 0.488
+    min_waist_roll: -0.488
+    max_forward_speed: 1.0
+    max_lateral_speed: 1.0
+    max_angular_speed: 1.0
+    min_height: -0.5
+    squat_pitch: 0.88
+  
+  filter:
+    imu_vel_cutoff_freq: 100
+    imu_rpy_cutoff_freq: 100
+    q_vel_cutoff_freq: [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+    action_cutoff_freq: [5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000]
+
+  stand_actions: [ 'STAND_DEFAULT',]
+  vr_actions: ['VR_REMOTE_CONTROLLER',]
+
+  cpgtelecon:
+    run_scale: 1.0
+    sw_switch: true
+    walk_mode: true
+    roll_pitch_threshold: 0.00
+    body_height: 0.6538
+    swing_height: 0.07
+    ankle_height: 0.071
+    cpg_t: 0.85
+
+    orientation_pitch_threshold: 2.0
+    orientation_roll_threshold: 0.488
+    stand_cmd_threshold: 0.05
+    adjust_threshold: 20.0
+
+  other:
+    default_shoulder_pitch_pos: 0.4
+    default_shoulder_roll_pos: 0.0
+    default_elbow_pos: -1.2
+    squat_upper_offset_level: 0.6
+
+  control_joint:
+    left:
+      shoulder:
+        roll: "left_shoulder_roll_joint"
+        pitch: "left_shoulder_pitch_joint"
+      elbow:
+        pitch: "left_elbow_joint"
+    right:
+      shoulder:
+        roll: "right_shoulder_roll_joint"
+        pitch: "right_shoulder_pitch_joint"
+      elbow:
+        pitch: "right_elbow_joint"
+
+  ani_command: true
+  waist_clip: false
+  handle_control: true
+  vr_mode: true
+  test_command: false
+
+  max_vel_x: 0.5
+  min_vel_x: -0.4
+  max_vel_y: 0.5
+  max_vel_yaw: 1.0
+  max_delta_height: 0.1

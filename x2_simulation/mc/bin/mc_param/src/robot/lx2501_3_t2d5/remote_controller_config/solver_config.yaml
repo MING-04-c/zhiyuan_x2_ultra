@@ -1,0 +1,193 @@
+# 优化器通用配置，上下调节100倍对最终结果影响不大，但rel太小有概率导致求解失败
+optimizerConfig:
+  initial_step: 1e-4
+  xtol_rel: 1.0e-4    # 相对x容差
+  ftol_rel: 1.0e-4    # 相对f容差
+  maxeval: 50        # 最大迭代次数
+  maxtime: 0.003      # 最大求解时间(秒)
+  gradient_eps: 1e-8   # 梯度计算的差分步长
+
+# 成本函数配置，分为笛卡尔空间pose的成本和关节空间的成本
+costConfig:
+  # 末端位置跟踪权重
+  enderPosition: 30
+  # 末端姿态跟踪权重
+  enderOrientation: 3
+  # 可活动性权重
+  enderMovableJacobian: 0.1
+  # 关节参考位置跟踪权重
+  jointCost:
+    # referAnglecost是指求解时关节参考位置的权重，设置得越大就会越接近参考位置
+    # nearLimitCost是指求解时接近限位的cost，与上文jointSafe_Ratio对应的，超过jointSafe_Ratio的去见就会产生cost，超出越多cost越大
+    # nearSingularCost是避免奇异点的cost，该cost对应一个方向，如果角度变化乘以cost为正，才会及如cost计算去优化
+    - name: "waist_yaw_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0.5
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "waist_pitch_joint"
+      referenceAngle: 0.0
+      referAngleCost: 3.0
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "waist_roll_joint"
+      referenceAngle: 0.0
+      referAngleCost: 2.0
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "left_shoulder_pitch_joint"
+      referenceAngle: -1.2
+      referAngleCost: 0.05
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "left_shoulder_roll_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0.0
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "left_shoulder_yaw_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0.05
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "left_elbow_joint"
+      referenceAngle: -1.2
+      referAngleCost: 0.00
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "left_wrist_yaw_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "left_wrist_pitch_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0.2
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "left_wrist_roll_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0.2
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "right_shoulder_pitch_joint"
+      referenceAngle: -1.2
+      referAngleCost: 0.05
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "right_shoulder_roll_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0.0
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "right_shoulder_yaw_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0.05
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "right_elbow_joint"
+      referenceAngle: -1.2
+      referAngleCost: 0.0
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "right_wrist_yaw_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "right_wrist_pitch_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0.2
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+    - name: "right_wrist_roll_joint"
+      referenceAngle: 0.0
+      referAngleCost: 0.2
+      nearLimitCost: 0.1
+      nearSingularCost: 0 
+
+# 基础操控参数
+solverParam:
+  # 关节安全去见比例系数，超过该系数会产生cost，比如0.95对应（1-0.95）～0.95的区间是没有cost的，其他区间是有的
+  jointSafe_Ratio: 0.95
+  # 安全距离，单位m
+  collision_distance: 0.02
+  # 安全距离，单位m
+  collision_step: 0.001
+  # yaw转动的最大速度
+  handle_yaw_vel: 0.001
+  # pitch补偿的对应角度nm/弧度，0.01大约是对应0.6度
+  pitch_compense_ang: 0.01
+  # 开始补偿的力矩大小
+  offset_compense_torque: -2.0
+
+solverConfig:
+  # 是否打开碰撞避开
+  collision_switch: 1
+  # 是否打开奇异状态避开
+  singular_switch: 1
+  # 拟人化动作开启
+  personate_switch: 0
+  # 肩关节pitch速度限制
+  shoulder_p_vel_limit_witch: 1
+  # 肩关节roll速度限制
+  shoulder_r_vel_limit_witch: 1
+  # 肩关节yaw速度限制
+  shoulder_y_vel_limit_witch: 1
+  # 肘关节pitch速度限制
+  elbow_p_vel_limit_witch: 1
+  # 肩关节pitch防翻转
+  shoulder_p_reverse_limit_witch: 1
+  # 计算内容：0：完整计算 1：简化计算 2：优化FK
+  calculate_type: 2
+  # 梯度求解方式：0：双向梯度 1：单向梯度
+  gradient_type: 1
+  # waist yaw手柄控制开关
+  waist_y_handle_controll_switch: 1
+  # waist pitch补偿上肢重心保持原位开关
+  waist_p_compense_upper_switch: 0
+  # 是否控制腰部的开关
+  waist_yaw_controll_switch: 0
+  waist_pitch_controll_switch: 0
+  waist_roll_controll_switch: 0
+  # 是否给出腰部参考的开关
+  waist_yaw_refer_switch: 1
+  waist_pitch_refer_switch: 1
+  waist_roll_refer_switch: 1
+
+
+jointsSwitch:
+  - name: "waist_yaw_joint"
+    optimizeSwitch: 1 
+  - name: "waist_pitch_joint"
+    optimizeSwitch: 1 
+  - name: "waist_roll_joint"
+    optimizeSwitch: 1 
+  - name: "left_shoulder_pitch_joint"
+    optimizeSwitch: 1 
+  - name: "left_shoulder_roll_joint"
+    optimizeSwitch: 1 
+  - name: "left_shoulder_yaw_joint"
+    optimizeSwitch: 1 
+  - name: "left_elbow_joint"
+    optimizeSwitch: 1 
+  - name: "left_wrist_yaw_joint"
+    optimizeSwitch: 1 
+  - name: "left_wrist_pitch_joint"
+    optimizeSwitch: 1 
+  - name: "left_wrist_roll_joint"
+    optimizeSwitch: 1 
+  - name: "right_shoulder_pitch_joint"
+    optimizeSwitch: 1 
+  - name: "right_shoulder_roll_joint"
+    optimizeSwitch: 1 
+  - name: "right_shoulder_yaw_joint"
+    optimizeSwitch: 1 
+  - name: "right_elbow_joint"
+    optimizeSwitch: 1 
+  - name: "right_wrist_yaw_joint"
+    optimizeSwitch: 1 
+  - name: "right_wrist_pitch_joint"
+    optimizeSwitch: 1 
+  - name: "right_wrist_roll_joint"
+    optimizeSwitch: 1 

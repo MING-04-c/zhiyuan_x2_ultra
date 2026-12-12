@@ -1,0 +1,178 @@
+BaseConfig:
+  model_type: "CPGWalk"
+
+  use_debug: true
+  dt: 0.02  # 10Hz
+
+  policy:
+    type: "onnx"
+    device: "cpu"
+    path: "./rl_models/cpgstep_v1.onnx"
+
+  obs_nums: 65
+  q_nums: 17
+  action_nums: 17
+
+  #define the obs sequence
+  seq:
+    [
+      'left_hip_pitch_joint',      # 0
+      'left_hip_roll_joint',       # 1
+      'left_hip_yaw_joint',        # 2
+      'left_knee_joint',           # 3
+      'left_ankle_pitch_joint',    # 4
+      'left_ankle_roll_joint',     # 5
+      'right_hip_pitch_joint',     # 6
+      'right_hip_roll_joint',      # 7
+      'right_hip_yaw_joint',       # 8
+      'right_knee_joint',          # 9
+      'right_ankle_pitch_joint',   # 10
+      'right_ankle_roll_joint',    # 11
+      'waist_yaw_joint',           # 12
+      'waist_pitch_joint',         # 13
+      'waist_roll_joint',          # 14
+      'left_shoulder_pitch_joint', # 15
+      'right_shoulder_pitch_joint', # 16
+    ]
+
+  # define the action sequence
+  action_seq:
+    [
+      'left_hip_pitch_joint',      # 0
+      'left_hip_roll_joint',       # 1
+      'left_hip_yaw_joint',        # 2
+      'left_knee_joint',           # 3
+      'left_ankle_pitch_joint',    # 4
+      'left_ankle_roll_joint',     # 5
+      'right_hip_pitch_joint',     # 6
+      'right_hip_roll_joint',      # 7
+      'right_hip_yaw_joint',       # 8
+      'right_knee_joint',          # 9
+      'right_ankle_pitch_joint',   # 10
+      'right_ankle_roll_joint',    # 11
+      'waist_yaw_joint',           # 12
+      'waist_pitch_joint',         # 13
+      'waist_roll_joint',          # 14
+      'left_shoulder_pitch_joint', # 15
+      'right_shoulder_pitch_joint', # 16
+    ]
+
+  action_scale: [0.5, 0.5, 0.5, 0.5, 0.2, 0.02, 0.5, 0.5, 0.5, 0.5, 0.2, 0.02, 0.2, 0.2, 0.2, 0.2, 0.2]
+  imu_roll_offset: 0.0
+  imu_pitch_offset: -0.007
+
+
+ACConfig:
+  infer:
+    frame_stack: 10
+
+  planner:
+    enable: false
+    velocity: 10
+    acceleration: 10
+    dt: 1   # ms
+
+
+  clips:
+    obs_clip: 18.0
+    action_clip: 18.0
+
+  robot:
+    # seq same as action_seq
+    kps: [120., 120., 120., 150.,  40.,  30., 120., 120., 120., 150.,  40.,  30., 160., 80., 80.,  80.,  80]
+    kds: [ 5., 5., 5., 5., 3., 2., 5., 5., 5., 5., 3., 2., 5., 5., 5., 4., 4.]
+    default_dof_pos: [-0.2480, 0., 0., 0.5303, -0.2823, 0., -0.2480, 0., 0., 0.5303, -0.2823, 0., 0., 0., 0., 0.0, 0.0]
+    default_kp: 40
+    default_kd: 1
+
+  disable_upper: false
+  use_chest_imu: false
+
+
+CPGWalkConfig:
+  obs_index:
+    imu_omega: 0
+    imu_euler: 3
+    command: 6
+    pos: 10
+    dof_vel: 27
+    action: 44
+    q: 61   
+  
+  obs_scales:
+    lin_vel: 2.0
+    dof_pos: 1.0
+    dof_vel: 0.05
+    ang_vel: 1
+    quat: 1
+  filter:
+    imu_vel_cutoff_freq: 95
+    imu_rpy_cutoff_freq: 95
+    q_vel_cutoff_freq: [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 20, 15, 15, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+    action_cutoff_freq: [5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 10, 10, 10, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50]
+    filter_x: 0.6
+    T: 0.0
+    filter_on: false
+    max_acceleration: 2.0
+    max_deceleration: 2.0
+
+  stand_actions: [ 'STAND_DEFAULT', 'VR_REMOTE_CONTROLLER' ]
+
+  cpgwalk:
+    run_scale: 1.1
+    run_scale_y: 0.5
+    run_scale_yaw: 1.6
+    sw_switch: true
+    run_mode:  true
+    step_mode: true
+    roll_pitch_threshold: 0.05
+    body_height: 0.652
+    swing_height: 0.07
+    ankle_height: 0.071
+    cpg_t: 0.6
+    change_cpg_t: 1
+    gait: 2
+    gait1: 1
+    gait2: 2
+    gait_1_t: 0.8
+    gait_2_t: 0.6
+    cmd_threshold: 0.1
+    vel_yaw_threshold: 2.0
+    vel_yaw_threshold_walk: 2.0
+    vel_yaw_cooldown_speed: 0.25
+    vel_yaw_cooldown_sec: 0.45
+    vel_yaw_run_speed: 2.0
+    fixarm: true
+    arm_transition_time: 0.5
+    arm_vel_start: 1.0  
+    min_velx_command: 0.3
+
+
+  other:
+    default_shoulder_roll_pos: 0.0
+    default_elbow_pitch_pos: -1.57
+    run_shoulder_yaw_pos: 0.1
+
+  control_joint:
+    left:
+      shoulder:
+        roll: "left_shoulder_roll_joint"
+        pitch: "left_shoulder_pitch_joint"
+        yaw: "left_shoulder_yaw_joint"
+      elbow:
+        pitch: "left_elbow_joint"
+      wrist:
+        roll: "left_wrist_roll_joint"
+        pitch: "left_wrist_pitch_joint"
+        yaw: "left_wrist_yaw_joint"
+    right:
+      shoulder:
+        roll: "right_shoulder_roll_joint"
+        pitch: "right_shoulder_pitch_joint"
+        yaw: "right_shoulder_yaw_joint"
+      elbow:
+        pitch: "right_elbow_joint"
+      wrist:
+        roll: "right_wrist_roll_joint"
+        pitch: "right_wrist_pitch_joint"
+        yaw: "right_wrist_yaw_joint"

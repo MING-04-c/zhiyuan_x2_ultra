@@ -1,0 +1,6 @@
+# CommandGuard:
+#   expiration_time_ms: 200 # unit: ms
+
+# emergency_checking:
+#   enable: true
+#   position_threshold: 6.0

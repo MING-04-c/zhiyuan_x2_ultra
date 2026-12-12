@@ -1,0 +1,198 @@
+BaseConfig:
+  model_type: "PRONEPRO"
+
+  use_debug: true
+  dt: 0.02  # 50Hz
+
+  policy:
+   type: "onnx"
+   device: "cpu"
+   path: "./rl_models/policy_walk.onnx"
+
+  # obs-action nums will be obtained by urdf
+  obs_nums: 76
+  q_nums: 29
+  action_nums: 29
+  #define the obs sequence
+
+  seq:
+    [
+      'left_hip_pitch_joint',      # 0
+      'left_hip_roll_joint',       # 1
+      'left_hip_yaw_joint',        # 2
+      'left_knee_joint',           # 3
+      'left_ankle_pitch_joint',    # 4
+      'left_ankle_roll_joint',     # 5
+      'right_hip_pitch_joint',     # 6
+      'right_hip_roll_joint',      # 7
+      'right_hip_yaw_joint',       # 8
+      'right_knee_joint',          # 9
+      'right_ankle_pitch_joint',   # 10
+      'right_ankle_roll_joint',     # 11
+      'waist_yaw_joint',           # 12
+      'waist_pitch_joint',           # 12
+      'waist_roll_joint',           # 12
+      'left_shoulder_pitch_joint', # 15
+      'left_shoulder_roll_joint', # 15
+      'left_shoulder_yaw_joint', # 15
+      'left_elbow_joint', # 15
+      'left_wrist_yaw_joint', # 15
+      'left_wrist_pitch_joint', # 15
+      'left_wrist_roll_joint', # 15
+      'right_shoulder_pitch_joint', # 15
+      'right_shoulder_roll_joint', # 15
+      'right_shoulder_yaw_joint', # 15
+      'right_elbow_joint', # 15
+      'right_wrist_yaw_joint', # 15
+      'right_wrist_pitch_joint', # 15
+      'right_wrist_roll_joint', # 15
+    ]
+
+  # define the action sequence
+  action_seq:
+    [
+      'left_hip_pitch_joint',      # 0
+      'left_hip_roll_joint',       # 1
+      'left_hip_yaw_joint',        # 2
+      'left_knee_joint',           # 3
+      'left_ankle_pitch_joint',    # 4
+      'left_ankle_roll_joint',     # 5
+      'right_hip_pitch_joint',     # 6
+      'right_hip_roll_joint',      # 7
+      'right_hip_yaw_joint',       # 8
+      'right_knee_joint',          # 9
+      'right_ankle_pitch_joint',   # 10
+      'right_ankle_roll_joint',     # 11
+      'waist_yaw_joint',           # 12
+      'waist_pitch_joint',           # 12
+      'waist_roll_joint',           # 12
+      'left_shoulder_pitch_joint', # 15
+      'left_shoulder_roll_joint', # 15
+      'left_shoulder_yaw_joint', # 15
+      'left_elbow_joint', # 15
+      'left_wrist_yaw_joint', # 15
+      'left_wrist_pitch_joint', # 15
+      'left_wrist_roll_joint', # 15
+      'right_shoulder_pitch_joint', # 15
+      'right_shoulder_roll_joint', # 15
+      'right_shoulder_yaw_joint', # 15
+      'right_elbow_joint', # 15
+      'right_wrist_yaw_joint', # 15
+      'right_wrist_pitch_joint', # 15
+      'right_wrist_roll_joint', # 15
+    ]
+
+  action_scale: [ 0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
+                 0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
+                  0.25,0.25,0.25,
+                  0.25, 0.25, 0.25, 0.25,0.25, 0.25,0.25,
+                  0.25, 0.25, 0.25, 0.25,0.25,0.25,0.25, ]
+  imu_roll_offset: 0.0
+  imu_pitch_offset: 0.00
+
+
+ACConfig:
+
+  planner:
+    enable: true
+    velocity: 5
+    acceleration: 5
+    dt: 1   # ms
+
+  infer:
+    frame_stack: 6
+
+  clips:
+    obs_clip: 100.0
+    action_clip: 100.0
+
+  robot:
+                          
+    # seq same as action_seq
+    # real params
+    kps: [ 200, 100, 100, 200, 20, 20,
+        200, 100, 100, 200, 20, 20,
+        200,200,200,
+        100, 50 ,50, 50,20,20,20,
+        100, 50 ,50, 50,20,20,20, ]
+    kds: [ 
+        2.5, 2.5, 2.5, 5, 0.2, 0.1, 
+        2.5, 2.5, 2.5, 5, 0.2, 0.1,
+        4.0, 4.0, 4.0,
+        2.0, 1.0, 0.4, 1.0, 1.0,1.0,1.0, 
+        2.0, 1.0, 0.4, 1.0,1.0,1.0,1.0,]
+    default_dof_pos: [
+        # -0.39438, -0.12217, 0.42422, 1.5101, 0.0018626,-0.00047161,
+        # 0.123, -0.47636, 0.043431, 0.22904,0.012506, 0.0083934, 
+        # 0.10635, 0.29167, -0.29462,
+        # 0.078503,  1.1844, 0.097792, -0.20994,0.0,0.0,0.0,
+        # 0.21956,-0.70572, -0.04947, -0.24946,0.0,0.0,0.0,]
+        -1.23,  0.0963,   0.138,  2.06,  -0.371,  0.0213,
+        -1.23, -0.231, -0.112, 2.01, -0.482, -0.133,
+         -0.033,0.263,-0.0583,
+         -0.178, 0.219,-0.091,-2.04,-0.216,-0.0165,-0.0754,
+          -0.181,-0.225,0.179,-2.07,0.356,-0.0936,-0.0936,]
+
+    default_kp: 0
+    default_kd: 0
+    # sim_mujoco params
+#    kps: [ 60, 60, 40, 80, 40, 30, 40, 60, 60, 40, 80, 40, 30, 40 ]
+#    kds: [ 4,  4,  3,  6,  3,  2,  3,  4,  4,  3,  6,  3,  2,  3 ]
+#    default_dof_pos: [ -0.05, 0.0, 0.0, 0.1, -0.05, 0.0, 0.196, -0.05, 0.0, 0.0, 0.1, -0.05, 0.0, 0.196 ]
+#    default_kp: 200
+#    default_kd: 1
+
+  disable_upper: false
+  use_chest_imu: false
+
+
+PlayConfig:
+  # define obs index
+  obs_index:
+    imu_omega: 0
+    imu_euler: 3
+    pos: 6
+    vel: 29
+    action: 52
+
+  obs_scales:
+    dof_pos: 1.0
+    dof_vel: 0.05
+    lin_vel: 1.0
+
+  # 0:false(default) 1:true
+  next_action: 0
+  next_action_name: "PRONE_UP_DEFAULT"
+
+  planner:
+    ref_pos: [
+      0.0, 0.,0.0, 0.0,0.,0.0,
+      0.0, 0, 0.0, 0.0,0.,0.0,
+      -0.0,-0.0,0,
+      -0.0,0.0,-0.0,-0.0,0.0,0.0,0.0,
+      -0.0,0.0,-0.0,-0.0,0.0,0.0,0.0,
+    ]
+    ref_pos2: [
+      0.0, 0.,0.0, 0.0,0.,0.0,
+      0.0, 0, 0.0, 0.0,0.,0.0,
+      -0.0,-0.0,0,
+      -0.0,0.0,-0.0,-0.0,0.0,0.0,0.0,
+      -0.0,0.0,-0.0,-0.0,0.0,0.0,0.0,
+    ]
+
+    ref_pos3: [
+      0.0, 0.,0.0, 0.0,0.,0.0,
+      0.0, 0, 0.0, 0.0,0.,0.0,
+      -0.0,-0.0,0,
+      -0.0,0.0,-0.0,-0.0,0.0,0.0,0.0,
+      -0.0,0.0,-0.0,-0.0,0.0,0.0,0.0,
+    ]
+    ref_pos4: [
+      0.0, 0.,0.0, 0.0,0.,0.0,
+      0.0, 0, 0.0, 0.0,0.,0.0,
+      -0.0,-0.0,0,
+      -0.0,0.0,-0.0,-0.0,0.0,0.0,0.0,
+      -0.0,0.0,-0.0,-0.0,0.0,0.0,0.0,
+    ]
+    wait_time: 2147483646.0 
+  allow_threshold: 0.9 

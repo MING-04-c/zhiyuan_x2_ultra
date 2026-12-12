@@ -1,0 +1,18 @@
+planner:
+  enable: true
+  velocity: 10
+  acceleration: 10
+  dt: 1 # ms
+  default_pos: [0, 0]
+
+head_joints:
+  - name: 'head_yaw_joint'
+    area: 'yaw'
+    position: 0.0
+    kp: 3.4
+    kd: 0.114
+  - name: 'head_pitch_joint'
+    area: 'pitch'
+    position: 0.0
+    kp: 10
+    kd: 0.8

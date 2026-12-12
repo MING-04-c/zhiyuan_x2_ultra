@@ -1,0 +1,143 @@
+BaseConfig:
+  model_type: "FoundationWalk"
+
+  use_debug: true
+  dt: 0.02
+
+  policy:
+    type: "onnx"
+    device: "cpu"
+    path: "./rl_models/foundationwalk_v1.onnx"
+
+  obs_nums: 111
+  q_nums: 29
+  action_nums: 29
+
+  # define the obs sequence
+  seq:
+    [
+      'left_hip_pitch_joint', 
+      'right_hip_pitch_joint', 
+      'waist_yaw_joint',
+      'left_hip_roll_joint', 
+      'right_hip_roll_joint', 
+      'waist_pitch_joint',
+      'left_hip_yaw_joint', 
+      'right_hip_yaw_joint', 
+      'waist_roll_joint',
+      'left_knee_joint', 
+      'right_knee_joint',
+      'left_shoulder_pitch_joint', 
+      'right_shoulder_pitch_joint',
+      'left_ankle_pitch_joint', 
+      'right_ankle_pitch_joint',
+      'left_shoulder_roll_joint', 
+      'right_shoulder_roll_joint',
+      'left_ankle_roll_joint', 
+      'right_ankle_roll_joint',
+      'left_shoulder_yaw_joint', 
+      'right_shoulder_yaw_joint',
+      'left_elbow_joint', 
+      'right_elbow_joint',
+      'left_wrist_yaw_joint', 
+      'right_wrist_yaw_joint',
+      'left_wrist_pitch_joint', 
+      'right_wrist_pitch_joint',
+      'left_wrist_roll_joint', 
+      'right_wrist_roll_joint'
+    ]
+
+  # define the action sequence
+  action_seq:
+    [
+      'left_hip_pitch_joint', 
+      'right_hip_pitch_joint', 
+      'waist_yaw_joint',
+      'left_hip_roll_joint', 
+      'right_hip_roll_joint', 
+      'waist_pitch_joint',
+      'left_hip_yaw_joint', 
+      'right_hip_yaw_joint', 
+      'waist_roll_joint',
+      'left_knee_joint', 
+      'right_knee_joint',
+      'left_shoulder_pitch_joint', 
+      'right_shoulder_pitch_joint',
+      'left_ankle_pitch_joint', 
+      'right_ankle_pitch_joint',
+      'left_shoulder_roll_joint', 
+      'right_shoulder_roll_joint',
+      'left_ankle_roll_joint', 
+      'right_ankle_roll_joint',
+      'left_shoulder_yaw_joint', 
+      'right_shoulder_yaw_joint',
+      'left_elbow_joint', 
+      'right_elbow_joint',
+      'left_wrist_yaw_joint', 
+      'right_wrist_yaw_joint',
+      'left_wrist_pitch_joint', 
+      'right_wrist_pitch_joint',
+      'left_wrist_roll_joint', 
+      'right_wrist_roll_joint'
+    ]
+
+  action_scale: [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+  imu_roll_offset: 0.0
+  imu_pitch_offset: -0.015
+
+
+ACConfig:
+  infer:
+    frame_stack: 6
+
+  clips:
+    obs_clip: 100.0
+    action_clip: 100.0
+
+  robot:
+    kps: [120.0, 120.0, 40.1792, 100.0, 100.0, 200.0, 100.0, 100.0, 200.0, 150.0, 150.0, 50.0, 50.0, 40.0, 40.0, 50.0, 50.0, 40.0, 40.0, 50.0, 50.0, 50.0, 50.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0]
+    kds: [5.0, 5.0, 2.5579, 4.0, 4.0, 2.0, 4.0, 4.0, 2.0, 5.0, 5.0, 3.0, 3.0, 2.0, 2.0, 3.0, 3.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+    default_dof_pos: [-0.3120, -0.3120, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+            0.0000, 0.6690, 0.6690, 0.2000, 0.2000, -0.3630, -0.3630, 0.2000,
+            -0.2000, 0.0000, 0.0000, 0.0000, 0.0000, -0.3000, -0.3000, 0.0000,
+            0.0000, 0.0000, 0.0000, 0.0000, 0.0000]
+    default_kp: 20
+    default_kd: 1
+
+FoundationWalkConfig:
+  obs_index:
+    command: 0
+    ang_vel: 3
+    projected_gravity: 6
+    joint_pos: 9
+    joint_vel: 38
+    ee_pos: 67
+    actions: 82
+
+  obs_scales:
+    commands: 1.0
+    ang_vel: 0.25
+    projected_gravity: 1.0
+    dof_pos: 1.0
+    dof_vel: 0.25
+    actions: 1.0
+
+  filter:
+    max_acceleration: 2.0
+    max_deceleration: 2.0
+
+  foundationwalk:
+    run_scale: 0.9
+    run_scale_y: 0.65
+    run_scale_yaw: 1.5
+    cmd_threshold: 0.1
+    vel_yaw_threshold: 1.5
+    vel_yaw_threshold_walk: 1.0
+    vel_yaw_cooldown_speed: 0.25
+    vel_yaw_cooldown_sec: 0.6
+    vel_yaw_run_speed: 1.1
+    min_velx_command: -0.5
+    min_run_velx: 0.5
+    max_vel_y: 0.65
+    max_vel_yaw: 1.5
+    exit_grace_sec: 1.5

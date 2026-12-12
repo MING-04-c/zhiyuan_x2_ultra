@@ -1,0 +1,152 @@
+resident_actions:
+  security_guard:
+    runners:
+      - name: security_guard
+    period_ms: 50
+    start_delay_ms: 0
+  leg_odom:
+    runners:
+      - name: leg_odom
+        cfg_path: ./classic/leg_odom.yaml
+    period_ms: 5
+    start_delay_ms: 0
+transition_actions:
+  PASSIVE_DEFAULT:
+    - runners:
+        - name: passive_default
+      period_ms: 10
+  DAMPING_DEFAULT:
+    - runners:
+        - name: damping
+          cfg_path: ./classic/damping.yaml
+      period_ms: 5
+  JOINT_DEFAULT:
+    - runners:
+        - name: idle
+          cfg_path: ./classic/idle.yaml
+        - name: planner
+          cfg_path: ./classic/planner_lower.yaml
+        - name: planner
+          cfg_path: ./classic/planner_upper.yaml
+      period_ms: 1
+  STAND_DEFAULT:
+    - runners:
+        - name: rl_cpgtelecon
+          cfg_path: ./rl/cpgtelecon_config.yaml
+        - name: transition_retarget_injector
+      period_ms: 10
+    - runners:
+        - name: only_head
+          cfg_path: ./classic/only_head.yaml
+        - name: only_waist
+          cfg_path: ./classic/only_waist.yaml
+      period_ms: 20
+    - runners:
+        - name: animation_player
+          cfg_path: ./classic/animation_player.yaml
+      period_ms: 2
+  LOCOMOTION_DEFAULT:
+    - runners:
+        - name: rl_foundationwalk
+          cfg_path: ./rl/foundationwalk_config.yaml
+      period_ms: 20
+  LOCOMOTION_STEP:
+    - runners:
+        - name: rl_cpgwalk
+          cfg_path: ./rl/cpgstep_config.yaml
+      period_ms: 20
+  BMIMIC_STEP:
+    - runners:
+        - name: rl_cpgwalk
+          cfg_path: ./rl/cpgstep_config.yaml
+      period_ms: 20
+  VR_REMOTE_CONTROLLER:
+    - runners:
+        - name: vr_remote_controller
+      period_ms: 2
+    - runners:
+        - name: rl_cpgtelecon
+          cfg_path: ./rl/cpgtelecon_config.yaml
+      period_ms: 10
+  LIE_UP_DEFAULT:
+    - runners:
+        - name: rl_play
+          cfg_path: ./rl/ground_init_config.yaml
+      period_ms: 20
+  GROUNDUP:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: ./rl/ground_up_config.yaml
+      period_ms: 20
+  SIT_JOINT_DEFAULT:
+    - runners:
+        - name: rl_play
+          cfg_path: ./rl/sit_init_config.yaml
+      period_ms: 20
+  GET_UP_DEFAULT:
+    - runners:
+        - name: rl_play
+          cfg_path: ./rl/prone_init_config.yaml
+      period_ms: 20
+  PRONE_UP_DEFAULT:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: ./rl/prone_up_config.yaml
+      period_ms: 20
+  SIT_DOWN_DEFAULT:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: ./rl/sit_down_config.yaml
+      period_ms: 20
+  SIT_UP_DEFAULT:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: ./rl/sit_up_config.yaml
+      period_ms: 20
+  LIE_DOWN_DEFAULT:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: ./rl/lie_down_config.yaml
+      period_ms: 20
+  FOUNDATION:
+    - runners:
+        - name: rl_foundation
+          cfg_path: ./rl/foundation_config.yaml
+      period_ms: 20
+  WHOLE_BODY_TELEOP:
+    - runners:
+        - name: rl_foundationplus
+          cfg_path: ./rl/foundationplus_config.yaml
+        - name: transition_retarget_injector
+      period_ms: 20
+  BMIMIC:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: ./rl/bmimic_config.yaml
+      period_ms: 20
+  TEST_PLATFORM:
+    - runners:
+        - name: platform_motor
+          cfg_path: ./classic/platform_motor.yaml
+      period_ms: 1
+  TRAJECTORY_GENERATOR:
+    - runners:
+        - name: trajectory_generator
+      period_ms: 1
+  TEST_FOURIER:
+    - runners:
+        - name: arm_fourier
+          cfg_path: ./classic/arm_fourier.yaml
+      period_ms: 5
+  WAIST_ROTATION:
+    - runners:
+        - name: waist_rotation
+          cfg_path: ./classic/waist_rotation.yaml
+      period_ms: 5
+smooth_transitions:
+  - from: STAND_DEFAULT
+    to: WHOLE_BODY_TELEOP
+    duration_ms: 500
+  - from: WHOLE_BODY_TELEOP
+    to: STAND_DEFAULT
+    duration_ms: 500

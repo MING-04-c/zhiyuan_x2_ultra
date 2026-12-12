@@ -1,0 +1,34 @@
+## 状态数据存储
+state_data_config:
+  joint_pos: true
+  joint_vel: true
+  joint_tor: true
+  torso_imu: false
+  chest_imu: false
+  vr_left: true
+  vr_right: true
+  vr_head: true
+  picker: false
+  hand: false
+## 命令数据存储
+command_data_config:
+  joint_pos: true
+  joint_vel: false
+  joint_tor: false
+  picker: false
+  hand: false
+## 过程数据存储
+process_data_config:
+  target_posture: false
+  expect_posture: false
+  actual_posture: false
+  collision_offset: false
+  sigular_state: false
+  collision_process: false
+  optimizer_time: false
+  key_time: true
+  vr_tag: true
+## 存储间隔，多少ms存储1次，如果设置成0则不存储，如果存储间隔小于线程周期，那就按照线程周期存储
+save_interval: 0
+## 存储数据长度，循环存储，如果摄制成0,则不限制存储长度，如果存储周期数超过了设定的长度，则会覆盖之前的数据
+save_cycle_num: 300000

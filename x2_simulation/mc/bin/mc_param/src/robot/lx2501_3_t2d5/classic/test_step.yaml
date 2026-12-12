@@ -1,0 +1,4 @@
+index: 2 # index of the joint to control
+position: 0.1
+kp: 10
+kd: 1

@@ -1,0 +1,91 @@
+default_kd: 5
+
+special_joints:
+  - name: 'left_hip_pitch_joint'
+    kd: 9
+  - name: 'left_hip_roll_joint'
+    kd: 8
+  - name: 'left_hip_yaw_joint'
+    kd: 8
+  - name: 'left_knee_joint'
+    kd: 8
+  - name: 'left_ankle_pitch_joint'
+    kd: 7.5
+  - name: 'left_ankle_roll_joint'
+    kd: 3
+  - name: 'right_hip_pitch_joint'
+    kd: 9
+  - name: 'right_hip_roll_joint'
+    kd: 8
+  - name: 'right_hip_yaw_joint'
+    kd: 8
+  - name: 'right_knee_joint'
+    kd: 8
+  - name: 'right_ankle_pitch_joint'
+    kd: 7.5
+  - name: 'right_ankle_roll_joint'
+    kd: 3
+  - name: 'left_shoulder_pitch_joint'
+    kd: 4
+  - name: 'left_shoulder_yaw_joint'
+    kd: 3
+  - name: 'right_shoulder_pitch_joint'
+    kd: 4
+  - name: 'right_shoulder_yaw_joint'
+    kd: 3
+  - name: 'left_elbow_joint'
+    kd: 3
+  - name: 'right_elbow_joint'
+    kd: 3
+  - name: 'left_wrist_yaw_joint'
+    kd: 3
+  - name: 'left_wrist_pitch_joint'
+    kd: 1
+  - name: 'left_wrist_roll_joint'
+    kd: 1
+  - name: 'right_wrist_yaw_joint'
+    kd: 3
+  - name: 'right_wrist_pitch_joint'
+    kd: 1
+  - name: 'right_wrist_roll_joint'
+    kd: 1
+  - name: 'head_yaw_joint'
+    kd: 0.01
+  - name: 'head_pitch_joint'
+    kd: 0.5
+
+security_pos:
+  front:
+    default_shoulder_pitch_pos: -1.2
+    default_shoulder_roll_pos: 0.0
+    default_shoulder_yaw_pos: 0.25
+    default_elbow_pos: -2.44
+    kp: 50
+    kd: 1
+  back:
+    default_shoulder_pitch_pos: 0.0
+    default_shoulder_roll_pos: 0.0
+    default_shoulder_yaw_pos: 0.0
+    default_elbow_pos: 0.0
+    kp: 0
+    kd: 4
+
+security_interval: 100
+security_omega_threshold: 0.3
+security_pitch_threshold: 0.1
+
+control_joint:
+  left:
+    shoulder:
+      roll: "left_shoulder_roll_joint"
+      pitch: "left_shoulder_pitch_joint"
+      yaw: "left_shoulder_yaw_joint"
+    elbow:
+      pitch: "left_elbow_joint"
+  right:
+    shoulder:
+      roll: "right_shoulder_roll_joint"
+      pitch: "right_shoulder_pitch_joint"
+      yaw: "right_shoulder_yaw_joint"
+    elbow:
+      pitch: "right_elbow_joint"

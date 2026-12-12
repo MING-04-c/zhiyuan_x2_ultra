@@ -1,0 +1,32 @@
+urdf_filename: "/urdf/x2_31dof_t1.urdf"
+
+# mc_use_rl为false：传统运控；mc_use_rl为true：强化学习运控
+mc_use_rl: false
+
+# in_plane为true：发布的Odom话题为带平面约束；in_plane为false：发布的Odom话题为不带平面约束；
+in_plane: true
+
+# kf的状态转移噪声项
+imu_process_noise_position: 0.2 # 0.02  
+imu_process_noise_velocity: 0.2 # 0.02
+foot_process_noise_position: 0.002
+
+# kf的观测噪声项
+foot_sensor_noise_position: 0.001
+foot_sensor_noise_velocity: 0.01
+foot_height_sensor_noise: 0.001
+
+
+# 强化学习运控模式下，hip_roll关节力矩，触地的判断阈值（连续15帧大于该阈值认为触地）
+right_contact_est_th_rl: 12.0
+left_contact_est_th_rl: 13.0
+
+# 强化学习运控模式下，hip_roll关节力矩，触地补偿。若双腿都不满足触地，且存在任意腿力矩大于该阈值则认为触地
+right_contact_est_height_rl: 30.0
+left_contact_est_height_rl: 30.0
+
+
+imu_hz: 200
+meas_hz: 100
+
+foot_height: -0.583

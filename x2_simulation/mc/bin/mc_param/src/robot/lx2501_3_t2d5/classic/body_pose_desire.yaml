@@ -1,0 +1,15 @@
+default_lower_position: -10
+default_upper_position: 10
+
+waist:
+  pitch_offset: 0.01
+  roll_offset: 0.02
+  yaw_offset: 0.02
+
+head:
+  pitch_offset: 0.0
+  yaw_offset: 0.02
+
+squat:
+  up: 1.00
+  down: -1.00

@@ -1,0 +1,58 @@
+
+twist_waist_forbid_threshold: 1.04
+initial_pose_threshold: 0.10
+
+twist_waist_forbid_animation:
+  - animation: 3025 # 抓屁股
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_scratchAss.csv"
+  - animation: 3001 # bow
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_bow.csv"
+
+common_interrupt_forbid_animation:
+  - animation: 3025 # 抓屁股
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_scratchAss.csv"
+  - animation: 3009 # hand_x
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_handX.csv"
+  - animation: 3007 # light_wave
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_light_wave.csv"
+  - animation: 3017  # clap hand
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_clapHands.csv"
+  - animation: 3027 # 作揖
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_zuoyi.csv"
+
+omni_hand_interrupt_forbid_animation:
+  - animation: 1009 # clip fist
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_left_clip_fist.csv"
+      - area: 2
+        path: "./classic/animation/SM_right_clip_fist.csv"
+  - animation: 3006 # sad
+    resources:
+      - area: 11
+        path: "./classic/animation/NM_sad.csv"
+  - animation: 1001  # raise hand
+    resources:
+      - area: 1
+        path: "./classic/animation/SM_raise_left_hand.csv"
+
+# omni_picker_interrupt_forbid_animation:
+#   - animation: 3017  # clap hand
+#     resources:
+#       - area: 11
+#         path: "./classic/animation/NM_clapHands.csv"
+  

@@ -1,0 +1,26 @@
+enable_move_actions: [ "STAND_DEFAULT" ]
+enable_waist_rl: true
+
+planner:
+  enable: true
+  velocity: 10
+  acceleration: 10
+  dt: 1 # ms
+  default_pos: [0, 0, 0]
+
+waist_joints:
+  - name: 'waist_yaw_joint'
+    area: 'yaw'
+    position: 0.0
+    kp: 150
+    kd: 6
+  - name: 'waist_pitch_joint'
+    area: 'pitch'
+    position: 0.0
+    kp: 600
+    kd: 3
+  - name: 'waist_roll_joint'
+    area: 'roll'
+    position: 0.0
+    kp: 600
+    kd: 3

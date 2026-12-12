@@ -1,0 +1,144 @@
+common_rules:
+  # 允许所有action切换到指定的action
+  allow_all_switch_to:
+    - PASSIVE_DEFAULT
+    - DAMPING_DEFAULT
+
+  allow_switch_to_all: []
+
+  # 设置需要跳过的action
+  skip_actions:
+    - PASSIVE_DEFAULT
+    - DAMPING_DEFAULT
+    - JOINT_DEFAULT
+    - GROUNDUP
+    - STAND_DEFAULT
+    - LOCOMOTION_DEFAULT
+    - LOCOMOTION_STEP
+    - VR_REMOTE_CONTROLLER
+    - TEST_PLATFORM
+    - TEST_FOURIER
+    - WAIST_ROTATION
+    - SIT_UP_DEFAULT
+    - SIT_DOWN_DEFAULT
+    - BMIMIC
+    - BMIMIC_STEP
+    - LIE_UP_DEFAULT
+    - FOUNDATION
+    - GET_UP_DEFAULT
+    - PRONE_UP_DEFAULT
+    - SIT_JOINT_DEFAULT
+    - LIE_DOWN_DEFAULT
+    - WHOLE_BODY_TELEOP
+
+action_rules:
+  PASSIVE_DEFAULT:
+    next_actions:
+      - JOINT_DEFAULT
+      - LIE_UP_DEFAULT
+      - GET_UP_DEFAULT
+      - SIT_JOINT_DEFAULT
+      # - WHOLE_BODY_TELEOP
+
+  DAMPING_DEFAULT:
+    next_actions:
+      - PASSIVE_DEFAULT
+
+  JOINT_DEFAULT:
+    next_actions:
+      - STAND_DEFAULT
+      - WAIST_ROTATION
+
+##########平躺起身#########
+  LIE_UP_DEFAULT:
+    next_actions:
+      -  GROUNDUP
+
+  GROUNDUP:
+    next_actions:
+      - LOCOMOTION_DEFAULT
+      - LOCOMOTION_STEP
+      - STAND_DEFAULT
+
+#########平趴起身##########
+  GET_UP_DEFAULT:
+    next_actions:
+      - PRONE_UP_DEFAULT
+
+  PRONE_UP_DEFAULT:
+    next_actions:
+      - STAND_DEFAULT
+
+##########坐下站起##########
+  SIT_DOWN_DEFAULT:
+    next_actions:
+      - SIT_JOINT_DEFAULT
+
+  SIT_JOINT_DEFAULT:
+    next_actions:
+      - SIT_UP_DEFAULT
+
+  STAND_DEFAULT:
+    next_actions:
+      - JOINT_DEFAULT
+      - LOCOMOTION_DEFAULT
+      - VR_REMOTE_CONTROLLER
+      - LOCOMOTION_STEP
+      - SIT_DOWN_DEFAULT
+      - LIE_DOWN_DEFAULT
+      - BMIMIC
+      - FOUNDATION
+      - WHOLE_BODY_TELEOP
+    priority_action: JOINT_DEFAULT
+  
+  WHOLE_BODY_TELEOP:
+    next_actions:
+      - STAND_DEFAULT
+
+  LOCOMOTION_DEFAULT:
+    next_actions:
+      - STAND_DEFAULT
+      - LOCOMOTION_STEP
+
+  LOCOMOTION_STEP:
+    next_actions:
+      - STAND_DEFAULT
+
+  LIE_DOWN_DEFAULT:
+    next_actions:
+      - STAND_DEFAULT
+
+  VR_REMOTE_CONTROLLER:
+    next_actions:
+      - STAND_DEFAULT
+
+  SIT_UP_DEFAULT:
+    next_actions:
+      - STAND_DEFAULT
+
+  FOUNDATION:
+    next_actions:
+      - STAND_DEFAULT
+
+  BMIMIC:
+    next_actions:
+      - STAND_DEFAULT
+      - LOCOMOTION_STEP
+      - BMIMIC_STEP
+
+  BMIMIC_STEP:
+    next_actions:
+      - STAND_DEFAULT
+
+  # TEST ACTION
+  TEST_PLATFORM:
+    next_actions:
+      - PASSIVE_DEFAULT
+
+  TEST_FOURIER:
+    next_actions:
+      - PASSIVE_DEFAULT
+
+  WAIST_ROTATION:
+    next_actions:
+      - JOINT_DEFAULT

@@ -1,0 +1,290 @@
+resident_actions:
+  ######################## 安全检查 ############################
+  security_guard:
+    runners:
+      - name: security_guard
+    period_ms: 50
+    priority: 0
+    cpu_affinity: [] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+    start_delay_ms: 0
+  leg_odom:
+    runners:
+      - name: leg_odom
+        cfg_path: ./classic/leg_odom.yaml
+    period_ms: 5
+    priority: 0
+    cpu_affinity: [] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+    start_delay_ms: 0
+
+transition_actions:
+  ######################## 安全ACTION ############################
+  # 零力矩
+  PASSIVE_DEFAULT:
+    - runners:
+        - name: passive_default
+      period_ms: 10
+      priority: 40
+      cpu_affinity: [5]
+
+  # 阻尼
+  DAMPING_DEFAULT:
+    - runners:
+        - name: damping
+          cfg_path: "./classic/damping.yaml"
+      period_ms: 5
+      priority: 40
+      cpu_affinity: [5]
+
+  ######################## 传统ACTION ############################
+  # 准备
+  JOINT_DEFAULT:
+    - runners:
+        - name: idle
+          cfg_path: "./classic/idle.yaml"
+        - name: planner
+          cfg_path: "./classic/planner_lower.yaml"
+        - name: planner
+          cfg_path: "./classic/planner_upper.yaml"
+      period_ms: 1
+      priority: 40
+      cpu_affinity: [5]
+
+  ######################## RL ACTION ############################
+  # 站立
+  STAND_DEFAULT:
+    - runners:
+        - name: rl_cpgtelecon
+          cfg_path: "./rl/cpgtelecon_config.yaml"
+        - name: transition_retarget_injector
+      period_ms: 10
+      priority: 40
+      cpu_affinity: [6]
+    - runners:
+        - name: only_head
+          cfg_path: "./classic/only_head.yaml"
+        - name: only_waist
+          cfg_path: "./classic/only_waist.yaml"
+      period_ms: 20
+      priority: 40
+      cpu_affinity: [5]
+    - runners:
+        - name: animation_player
+          cfg_path: "./classic/animation_player.yaml"
+      period_ms: 2
+      priority: 40
+      cpu_affinity: [5]
+
+  # MANIPULATE_DEFAULT:
+  #   - runners:
+  #       - name: rl_cpgtelecon
+  #         cfg_path: "./rl/cpgtelecon_config.yaml"
+  #     period_ms: 10
+  #     priority: 0
+  #     cpu_affinity: [6]
+  #   - runners:
+  #       - name: manipulate
+  #         cfg_path: "./classic/manipulate.yaml"
+  #     period_ms: 20
+  #     priority: 0
+  #     cpu_affinity: [5]
+
+  # 走跑
+  LOCOMOTION_DEFAULT:
+    - runners:
+        - name: rl_foundationwalk
+          cfg_path: "./rl/foundationwalk_config.yaml"
+        # - name: rl_cpgwalk
+        #   cfg_path: "./rl/cpgwalk_config.yaml"
+      period_ms: 20
+      priority: 40
+      cpu_affinity: [5]
+      
+  # LOCOMOTION_REWARD:
+  #   - runners:
+  #       - name: rl_cpgwalk
+  #         cfg_path: "./rl/cpgwalk_reward_config.yaml"
+  #     period_ms: 20
+  #     priority: 40
+  #     cpu_affinity: [5]
+
+  # 跑酷
+  LOCOMOTION_STEP:
+    - runners:
+        - name: rl_cpgwalk
+          cfg_path: "./rl/cpgstep_config.yaml"
+      period_ms: 20
+      priority: 0
+      cpu_affinity: [5] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+
+  # BMIMIC后跑酷(SPECIAL状态，绕过DeactivateRobot)
+  BMIMIC_STEP:
+    - runners:
+        - name: rl_cpgwalk
+          cfg_path: "./rl/cpgstep_config.yaml"
+      period_ms: 20
+      priority: 0
+      cpu_affinity: [5]
+
+  ######################## VR ACTION ############################
+  VR_REMOTE_CONTROLLER:
+    - runners:
+        - name: vr_remote_controller
+      period_ms: 2
+      priority: 40
+      cpu_affinity: [5]
+    - runners:
+        - name: rl_cpgtelecon
+          cfg_path: "./rl/cpgtelecon_config.yaml"
+      period_ms: 10
+      priority: 40
+      cpu_affinity: [6] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+
+  ########################平躺起身############################
+  LIE_UP_DEFAULT:
+    - runners:
+        - name: rl_play
+          cfg_path: "./rl/ground_init_config.yaml"
+      period_ms: 20
+      priority: 40
+      cpu_affinity: [5]
+
+  GROUNDUP:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: "./rl/ground_up_config.yaml"
+      period_ms: 20
+      priority: 40
+      cpu_affinity: [5]
+  
+  SIT_JOINT_DEFAULT:
+    - runners:
+        - name: rl_play
+          cfg_path: "./rl/sit_init_config.yaml"
+      period_ms: 20
+      priority: 0
+      cpu_affinity: [5] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+
+  ##########################平趴起身###########################
+  GET_UP_DEFAULT:
+    - runners:
+        - name: rl_play
+          cfg_path: "./rl/prone_init_config.yaml"
+      period_ms: 20
+      priority: 40
+      cpu_affinity: [5]
+
+  PRONE_UP_DEFAULT:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: "./rl/prone_up_config.yaml"
+      period_ms: 20
+      priority: 40
+      cpu_affinity: [5]
+
+  ##########################坐下###########################
+  SIT_DOWN_DEFAULT:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: "./rl/sit_down_config.yaml"
+      period_ms: 20
+      priority: 40
+      cpu_affinity: [5]
+
+  ##########################坐下###########################
+  SIT_UP_DEFAULT:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: "./rl/sit_up_config.yaml"
+      period_ms: 20
+      priority: 0
+      cpu_affinity: [5] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+
+  ##########################躺下###########################
+  LIE_DOWN_DEFAULT:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: "./rl/lie_down_config.yaml"
+      period_ms: 20
+      priority: 0
+      cpu_affinity: [5] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+
+  ##########################基座###########################
+  FOUNDATION:
+    - runners:
+        - name: rl_foundation
+          cfg_path: "./rl/foundation_config.yaml"
+      period_ms: 20
+      priority: 0
+      cpu_affinity: [5] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+
+  WHOLE_BODY_TELEOP:
+    - runners:
+        - name: rl_foundationplus
+          cfg_path: "./rl/foundationplus_config.yaml"
+        - name: transition_retarget_injector
+      period_ms: 20
+      priority: 40
+      cpu_affinity: [5]
+    # - runners:
+    #     - name: animation_streaming
+    #       cfg_path: "./classic/animation_streaming.yaml"
+    #   period_ms: 2
+    #   priority: 40
+    #   cpu_affinity: [5]
+    # - runners:
+    #     - name: animation_streaming
+    #       cfg_path: "./classic/animation_streaming.yaml"
+    #   period_ms: 2
+    #   priority: 40
+    #   cpu_affinity: [5]
+
+  ##########################motion action###########################
+  BMIMIC:
+    - runners:
+        - name: rl_bmimic
+          cfg_path: "./rl/bmimic_config.yaml"
+      period_ms: 20
+      priority: 40
+      cpu_affinity: [5]
+
+  ##########################test action###########################
+  TEST_PLATFORM:
+    - runners:
+        - name: platform_motor
+          cfg_path: "./classic/platform_motor.yaml"
+        # - name: test_step
+        #   cfg_path: "./classic/test_step.yaml"
+      period_ms: 1
+      priority: 0
+      cpu_affinity: [] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+
+  TRAJECTORY_GENERATOR:
+    - runners:
+        - name: trajectory_generator
+      period_ms: 1
+      priority: 0
+      cpu_affinity: [] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+
+  TEST_FOURIER:
+    - runners:
+        - name: arm_fourier
+          cfg_path: "./classic/arm_fourier.yaml"
+      period_ms: 5
+      priority: 0
+      cpu_affinity: []
+
+  WAIST_ROTATION:
+    - runners:
+      - name: waist_rotation
+        cfg_path: "./classic/waist_rotation.yaml"
+      period_ms: 5
+      priority: 0
+      cpu_affinity: [] # CPU [0, 1, 2, 3, 4, 5, 6, 7]
+
+smooth_transitions:
+  - from: STAND_DEFAULT
+    to: WHOLE_BODY_TELEOP
+    duration_ms: 500
+  - from: WHOLE_BODY_TELEOP
+    to: STAND_DEFAULT
+    duration_ms: 500

@@ -1,0 +1,84 @@
+planner:
+  enable: true
+  velocity: 10
+  acceleration: 10
+  delta_time: 8 # ms
+
+joints:
+  - name: "waist_pitch_joint"
+    kp: 700
+    kd: 10
+  - name: "waist_roll_joint"
+    kp: 700
+    kd: 10
+  - name: "right_hip_pitch_joint"
+    kp: 350
+    kd: 8
+  - name: "left_hip_pitch_joint"
+    kp: 350
+    kd: 8
+
+motion_params:
+  forward_angle: 5.0
+  backward_angle: 5.0
+
+motion_sequence:
+  - motion: "j1_initialize"
+    joint: ""
+    to_upper: false
+    set_initial_position: true
+
+  - motion: "j1_forward"
+    joint: ""
+    to_upper: false
+    set_initial_position: true
+
+  - motion: "waist_twist"
+    joint: "waist_pitch_joint"
+    to_upper: true
+    set_initial_position: true
+  
+  - motion: "waist_twist"
+    joint: "waist_pitch_joint"
+    to_upper: false
+    set_initial_position: true
+  
+  - motion: "waist_twist"
+    joint: "waist_roll_joint"
+    to_upper: true
+    set_initial_position: true
+
+  - motion: "waist_twist"
+    joint: "waist_roll_joint"
+    to_upper: false
+    set_initial_position: true
+  
+  - motion: "j1_backward"
+    joint: ""
+    to_upper: false
+    set_initial_position: true
+
+  - motion: "waist_twist"
+    joint: "waist_pitch_joint"
+    to_upper: true
+    set_initial_position: true
+  
+  - motion: "waist_twist"
+    joint: "waist_pitch_joint"
+    to_upper: false
+    set_initial_position: true
+  
+  - motion: "waist_twist"
+    joint: "waist_roll_joint"
+    to_upper: true
+    set_initial_position: true
+
+  - motion: "waist_twist"
+    joint: "waist_roll_joint"
+    to_upper: false
+    set_initial_position: true
+  
+  - motion: "j1_initialize"
+    joint: ""
+    to_upper: false
+    set_initial_position: true
