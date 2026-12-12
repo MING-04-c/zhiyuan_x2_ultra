@@ -56,7 +56,7 @@ ls              # 看目录里有哪些文件
 cd /workspace   # 回到项目目录
 ```
 
-**启动仿真**。想用官方 v1.3.0 模型时，选 `x2_urdf` 对应的编号。`lx2501_3_t2d5` 对应原来的模型。
+**启动仿真**。菜单出现后按回车，默认选 v1.4.0 OmniPicker 的 `x2_urdf_v1.4`。原来的模型还可以在菜单里选择。完整流程和 Python 示例见 [simulation](simulation.md)。
 
 ```bash
 cd /workspace/sim_mujoco/bin
@@ -81,17 +81,22 @@ ros2 run py_examples get_mc_action
 
 ### 电脑上更新代码后
 
-在电脑上用 VS Code 打开 `/home/robot/project/zhiyuan/main/x2_simulation` 并保存改动。启动容器时，**整个项目目录**已经挂载到 `/workspace`。项目下任何子目录里的新增、修改和删除，容器都会立即看到。日常保存文件就完成了同步。
+**在电脑上保存，回到现有容器就可以用新文件。** 电脑上的 `/home/robot/project/zhiyuan/main/x2_simulation` 和容器里的 `/workspace` 是同一个工作目录，所有子目录里的新增、修改和删除都会立即可见。
 
-想查看整个项目里最近 10 分钟修改过的文件，可以在容器里执行：
+**例如改了 MuJoCo 的 YAML 或 XML。** 在电脑的 VS Code 里保存。回到正在跑 MuJoCo 的容器终端，按 `Ctrl+C` 停掉旧仿真，然后运行：
 
 ```bash
-find /workspace -type f -mmin -10
+cd /workspace/sim_mujoco/bin
+./start_sim.sh -s
 ```
 
-- 改了 Python 例程逻辑，结束旧例程，再运行一次。
-- 改了仿真或运控配置，在对应终端按 `Ctrl+C` 停掉程序，再用上面的命令启动。
-- 改了 ROS 消息、服务定义或 Python 命令入口，按 [AimDK 构建步骤](example/README.md#在容器里构建)重新编译。
+启动时选回你要用的模型，MuJoCo 就会读取保存后的配置。
+
+- 改了 Python 例程逻辑，结束旧例程，再运行原来的 `ros2 run` 命令。
+- 改了运控配置，结束旧运控，再运行 `./em_run.sh -s` 并选型号。
+- 改了 ROS 消息、服务定义或 Python 命令入口，按 [AimDK 构建步骤](../example/README.md#在容器里构建)重新编译。
+
+`find /workspace -type f -mmin -10` 只在你想查看最近改过哪些文件时使用。同步由目录挂载自动完成。
 
 ## 退出容器
 

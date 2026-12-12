@@ -1,7 +1,7 @@
 gui_executor: gui_work_thread
 sim_executor: sim_work_thread
-simulation_model: /workspace/sim_mujoco/bin/..//configuration/robot/lx2501_3_t2d5/model_info/scene.xml
-robot_model: /workspace/sim_mujoco/bin/..//configuration/robot/lx2501_3_t2d5/model_info/default.yaml
+simulation_model: /workspace/sim_mujoco/bin/..//configuration/robot/x2_urdf_v1.4/scene.xml
+robot_model: /workspace/sim_mujoco/bin/..//configuration/robot/x2_urdf_v1.4/model_info/default.yaml
 SubscriberManager:
   subscriber_cfg_list:
     - name: arm_joint_command
@@ -28,6 +28,12 @@ SubscriberManager:
       executor: joint_command_subscriber_thread
       wait_ready: false
       print_interval: 1000
+    - name: hand_joint_command
+      topic: /x2_sim/claw/command
+      enable: true
+      executor: joint_command_subscriber_thread
+      wait_ready: false
+      print_interval: 0
     - name: option_command
       topic: /aima/sim/option/command
       enable: true
@@ -71,6 +77,12 @@ PublisherManager:
       enable: true
       executor: common_joint_state_publisher_thread
       frequency: 1000
+      print_interval: 0
+    - name: hand_joint_state
+      topic: /x2_sim/claw/state
+      enable: true
+      executor: common_joint_state_publisher_thread
+      frequency: 50
       print_interval: 0
     - name: odom_state_ros
       topic: /aima/hal/odom/state

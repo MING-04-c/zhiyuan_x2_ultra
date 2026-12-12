@@ -1,0 +1,597 @@
+aimrt:
+  configurator:
+    temp_cfg_path: /tmp/agibot-root/proc/soc_mc/cfg
+  log:
+    core_lvl: Info
+    default_module_lvl: Info
+    backends:
+      - type: console
+        options:
+          pattern: ""
+      - type: rotate_file
+        options:
+          path: ./log
+          filename: mc.log
+          pattern: ""
+          max_file_size_m: 1
+          max_file_num: 100
+  plugin:
+    plugins:
+      - name: ros2_plugin
+        path: libaimrt_ros2_plugin.so
+        options:
+          node_name: mc_ros2_node
+          executor_type: MultiThreaded
+          executor_thread_num: 3
+          executor_name: ros2_executor
+      - name: nsm_plugin
+        path: libaimrt_nsm_plugin.so
+        options:
+          node_name: soc_mc
+          state_reporting_executor: nsm_state_reporting_executor
+          state_reporting_period:
+            value: 1
+            unit: sec
+          modules_processing_executor: nsm_modules_processing_executor
+      - name: monitor_plugin
+        path: libaimrt_monitor_plugin.so
+        options:
+          executor: monitor_thread
+          node_name: soc_mc
+  channel:
+    backends:
+      - type: ros2
+        options:
+          pub_topics_options:
+            - topic_name: /aima/internal/event/probe/soc0/mc
+              qos:
+                history: keep_last
+                depth: 100
+                reliability: reliable
+            - topic_name: /aima/internal/hds/diagnostics/soc0
+              qos:
+                history: keep_last
+                depth: 100
+                reliability: reliable
+            - topic_name: /tf
+              qos:
+                history: keep_last
+                depth: 10
+                reliability: reliable
+                durability: volatile
+                deadline: -1
+                lifespan: -1
+                liveliness: automatic
+                liveliness_lease_duration: -1
+            - topic_name: /tf_static
+              qos:
+                history: keep_last
+                depth: 10
+                reliability: reliable
+                durability: transient_local
+                deadline: -1
+                lifespan: -1
+                liveliness: automatic
+                liveliness_lease_duration: -1
+            - topic_name: (.*)
+              use_serialized: false
+              qos:
+                history: keep_last
+                depth: 10
+                reliability: best_effort
+          sub_topics_options:
+            - topic_name: (.*)
+              use_serialized: false
+              qos:
+                history: keep_last
+                depth: 10
+                reliability: best_effort
+      - type: local
+      - type: monitor
+    pub_topics_options:
+      - topic_name: /aima/hds/process/info/soc0
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aimrte/sm/node_state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/internal/event/probe/soc0/mc
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/arm/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/leg/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/waist/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/head/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/mc_debug_f64
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/mc/rl/debug
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/mc/retarget_frame
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/hand/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/mc/common/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hds/process/info/soc0
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/internal/hds/diagnostics/soc0
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /tf
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /tf_static
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/mc/leg_odometry
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+    sub_topics_options:
+      - topic_name: /aima/hal/joint/arm/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/leg/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/head/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/waist/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/imu/chest/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/imu/torso/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/mc/locomotion/velocity
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/mc/body_pose
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/teleop_bridge/vr_data
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/hand/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/odom/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/mc/joint/retargeting
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /tf
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+  rpc:
+    backends:
+      - type: ros2
+      - type: local
+      - type: monitor
+    clients_options:
+      - func_name: (pb:/_/aimrte/sm/rpc/module_fallback/.*)
+        enable_backends:
+          - local
+      - func_name: (pb:/_/aimrte/sm/rpc/module_state_switch/.*)
+        enable_backends:
+          - local
+      - func_name: (.*)
+        enable_backends:
+          - ros2
+    servers_options:
+      - func_name: (pb:/_/aimrte/sm/rpc/module_fallback/.*)
+        enable_backends:
+          - local
+      - func_name: (pb:/_/aimrte/sm/rpc/module_state_switch/.*)
+        enable_backends:
+          - local
+      - func_name: (pb:/aimdk\.protocol\.SmNodeService/.*)
+        enable_backends:
+          - ros2
+      - func_name: (.*)
+        enable_backends:
+          - ros2
+  main_thread:
+    name: mc_main
+  guard_thread: {}
+  executor:
+    executors:
+      - type: asio_thread
+        name: JointTFModule/audit
+        options:
+          thread_num: 1
+          thread_sched_policy: ""
+          thread_bind_cpu: []
+      - type: asio_thread
+        name: JointTFModule/event
+        options:
+          thread_num: 1
+          thread_sched_policy: ""
+          thread_bind_cpu: []
+      - type: asio_thread
+        name: MotionControlModule/audit
+        options:
+          thread_num: 1
+          thread_sched_policy: ""
+          thread_bind_cpu: []
+      - type: asio_thread
+        name: MotionControlModule/event
+        options:
+          thread_num: 1
+          thread_sched_policy: ""
+          thread_bind_cpu: []
+      - type: asio_thread
+        name: arm_rt_pub
+      - type: asio_thread
+        name: leg_rt_pub
+      - type: asio_thread
+        name: waist_rt_pub
+      - type: asio_thread
+        name: com_data_pub
+      - type: asio_thread
+        name: main_executor
+      - type: asio_thread
+        name: common_server
+      - type: asio_thread
+        name: MotionControlModule/hds
+      - type: asio_thread
+        name: JointTFModule/hds
+      - type: asio_thread
+        name: tf_working_thread_pool
+      - type: asio_thread
+        name: leg_odom_rt_pub
+      - type: asio_thread
+        name: default_timeout_executor
+      - type: time_wheel
+        name: default_timeout_time_wheel
+        options:
+          bind_executor: default_timeout_executor
+          dt_us: 50000
+      - type: asio_thread
+        name: nsm_state_reporting_executor
+      - type: asio_thread
+        name: nsm_modules_processing_executor
+        options:
+          thread_num: 2
+      - type: asio_thread
+        name: monitor_thread
+        options:
+          thread_num: 2
+  module:
+    pkgs: []
+    modules:
+      - name: MotionControlModule
+      - name: JointTFModule
+MotionControlModule:
+  env_path: /workspace/mc/bin/mc_param/src/robot
+  robot_name: lx2501_3_t2d5
+  main_executor_name: main_executor
+  PublisherManager:
+    publisher_cfg_list:
+      - name: arm_joint_command
+        topic: /aima/hal/joint/arm/command
+        enable: true
+        frequency: 500
+        executor: arm_rt_pub
+        print_interval: 0
+      - name: leg_joint_command
+        topic: /aima/hal/joint/leg/command
+        enable: true
+        frequency: 500
+        executor: leg_rt_pub
+        print_interval: 0
+      - name: waist_joint_command
+        topic: /aima/hal/joint/waist/command
+        enable: true
+        frequency: 500
+        executor: waist_rt_pub
+        print_interval: 0
+      - name: head_joint_command
+        topic: /aima/hal/joint/head/command
+        enable: true
+        frequency: 100
+        executor: com_data_pub
+        print_interval: 0
+      - name: rl_debug
+        topic: /aima/mc/rl/debug
+        enable: true
+        frequency: 50
+        executor: com_data_pub
+        print_interval: 0
+      - name: mc_retarget_frame
+        topic: /aima/mc/retarget_frame
+        enable: true
+        frequency: 50
+        executor: com_data_pub
+        print_interval: 0
+      - name: mc_debug_f64
+        topic: /aima/mc_debug_f64
+        enable: true
+        frequency: 100
+        executor: com_data_pub
+        print_interval: 0
+      - name: hand_joint_command
+        topic: /aima/hal/joint/hand/command
+        enable: true
+        frequency: 50
+        executor: com_data_pub
+        print_interval: 0
+      - name: mc_common_state
+        topic: /aima/mc/common/state
+        enable: true
+        frequency: 10
+        executor: com_data_pub
+        print_interval: 0
+      - name: leg_odometry
+        topic: /aima/mc/leg_odometry
+        enable: true
+        frequency: 200
+        executor: leg_odom_rt_pub
+        print_interval: 0
+  SubscriberManager:
+    subscriber_cfg_list:
+      - name: arm_joint_state
+        topic: /aima/hal/joint/arm/state
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: leg_joint_state
+        topic: /aima/hal/joint/leg/state
+        enable: true
+        wait_ready: true
+        print_interval: 0
+      - name: head_joint_state
+        topic: /aima/hal/joint/head/state
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: waist_joint_state
+        topic: /aima/hal/joint/waist/state
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: chest_imu_state
+        topic: /aima/hal/imu/chest/state
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: torso_imu_state
+        topic: /aima/hal/imu/torso/state
+        enable: true
+        wait_ready: true
+        print_interval: 0
+      - name: locomotion_velocity
+        topic: /aima/mc/locomotion/velocity
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: vr_state
+        topic: /aima/teleop_bridge/vr_data
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: hand_state
+        topic: /aima/hal/joint/hand/state
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: body_desire
+        topic: /aima/mc/body_pose
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: odom_state_ros
+        topic: /aima/hal/odom/state
+        enable: false
+        wait_ready: false
+        print_interval: 0
+      - name: gmr_retargeting
+        topic: /aima/mc/joint/retargeting
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: tf_base_torso_imu
+        topic: /tf
+        enable: true
+        wait_ready: false
+        print_interval: 0
+  ServiceManager:
+    service_cfg_list:
+      - names:
+          - mc_get_action_service
+          - mc_set_action_service
+          - mc_set_preset_motion_service
+          - mc_get_preset_motion_state_service
+          - mc_set_robot_runtime_model_service
+          - mc_get_robot_runtime_model_service
+          - mc_set_input_source_service
+          - mc_get_current_input_source_service
+          - mc_set_motion_service
+          - mc_get_motions_service
+          - mc_set_motion_seq_service
+          - mc_register_custom_motion_service
+          - mc_activate_secure_action_service
+          - mc_set_secure_motion_service
+          - mc_set_locomotion_speed_mode_service
+          - mc_get_locomotion_speed_mode_service
+          - mc_set_motion_streaming_service
+        enable: true
+        executor: common_server
+        debug_print: false
+  InputManager:
+    input_sources:
+      - name: rc
+        priority: 80
+        timeout: 1000
+      - name: vr
+        priority: 70
+        timeout: 1000
+      - name: app_proxy
+        priority: 60
+        timeout: 1000
+      - name: interaction
+        priority: 50
+        timeout: 1000
+      - name: pnc
+        priority: 40
+        timeout: 1000
+  SecureManager:
+    check_fall:
+      enable: false
+      actions:
+        - BMIMIC
+        - STAND_DEFAULT
+        - LOCOMOTION_DEFAULT
+        - LOCOMOTION_STEP
+    check_soar:
+      enable: false
+      actions:
+        - STAND_DEFAULT
+  component:
+    event:
+      event_pub_freq: 1
+      event_timeout_ms: 3000
+      exe:
+        name: ~/event
+      event_channel:
+        name: /aima/internal/event/probe/soc0/mc
+    audit:
+      path: /agibot/data/var/mc
+      filename: audit.log
+      max_file_size_m: 10
+      max_file_num: 50
+      exe:
+        name: ~/audit
+JointTFModule:
+  model_path: ../../sim_mujoco/configuration/robot/x2_urdf_v1.4/X2-Ultra_omnipicker.urdf
+  publish_freq: 50
+  joint_sub_topics:
+    - /aima/hal/joint/arm/state
+    - /aima/hal/joint/head/state
+    - /aima/hal/joint/leg/state
+    - /aima/hal/joint/waist/state
+  joint_db_keys:
+    - arm
+    - head
+    - leg
+    - waist
+  component:
+    event:
+      event_pub_freq: 1
+      event_timeout_ms: 3000
+      exe:
+        name: ~/event
+      event_channel:
+        name: /aima/internal/event/probe/soc0/mc
+    audit:
+      path: /agibot/data/var/mc
+      filename: audit.log
+      max_file_size_m: 10
+      max_file_num: 50
+      exe:
+        name: ~/audit
+SimConfigAdapter:
+  skip_files:
+    - mc.yaml
+    - mc_sim.yaml
+  process_rules:
+    - file: action_setting.yaml
+      rules:
+        - action: remove_keys
+          target: resident_actions.*
+          keys:
+            - priority
+            - cpu_affinity
+        - action: remove_keys
+          target: transition_actions.*.*
+          keys:
+            - priority
+            - cpu_affinity
+    - file: action_ruler.yaml
+      rules:
+        - action: remove_keys
+          target: common_rules
+          keys:
+            - skip_actions
+    - file: action_state.yaml
+      rules:
+        - action: modify_value
+          target: estimator.check_fall
+          value: false

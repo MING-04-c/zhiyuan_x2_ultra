@@ -87,7 +87,7 @@ load_robot_name_from_cache() {
     cached_robot_name=$(cat "${robot_name_cache_file}")
   fi
 
-  if [ -z "${cached_robot_name}" ]; then
+  if [ -z "${cached_robot_name}" ] || [ ! -f "${base_path}/${cached_robot_name}/${mc_config_file}" ]; then
     if ${clear_cache}; then
       echo "[INFO] No cached robot name (cache was cleared). Entering interactive selection."
     else
@@ -139,16 +139,19 @@ process_by_mode() {
 select_robot_name_in_sim_mode() {
   if [ -z "${robot_name}" ]; then
     directories=($(find "${base_path}" -maxdepth 1 -mindepth 1 -type d | sort))
+    local default_choice=$((${#directories[@]} - 1))
     echo "[${env_type}] Please select a robot in ${base_path}: "
 
     for i in "${!directories[@]}"; do
       dir_name=$(basename "${directories[${i}]}")
+      if [ "$dir_name" = x2_urdf_v1.4 ]; then
+        default_choice=$i
+      fi
       echo -e "\e[1;31m$i\e[0m: \e[1;32m$dir_name\e[0m"
     done
 
-    last_index=$((${#directories[@]} - 1))
-    read -p "Please enter your choice (default: ${last_index}): " choice
-    choice=${choice:-${last_index}}
+    read -p "Please enter your choice (default: ${default_choice}): " choice
+    choice=${choice:-${default_choice}}
     if [[ "${choice}" =~ ^[0-9]+$ && "${choice}" -ge 0 && "${choice}" -lt "${#directories[@]}" ]]; then
       robot_name=$(basename "${directories[${choice}]}")
       echo "${robot_name}" > "${robot_name_cache_file}"

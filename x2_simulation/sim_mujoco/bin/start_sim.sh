@@ -10,6 +10,7 @@ show_help() {
   echo "  -h, --help                   Show this help message and exit"
   echo "  -c <dir>                     Specify the configuration directory"
   echo "  -s                           Clear cache"
+  echo "  -w retail                    Load the retail practice scene (x2_urdf_v1.4)"
   echo "  -g                           Run with gdb"
 }
 
@@ -44,6 +45,7 @@ initialize_variables() {
   robot_name=""
   clear_cache=false
   use_gdb=false
+  retail_scene=false
   robot_name_cache_file="${current_dir}/sim_robot_name_cache.txt"
   configuration_directory_cache_file="${current_dir}/sim_configuration_directory_cache.txt"
 }
@@ -71,7 +73,7 @@ save_configuration_directory_to_cache() {
 
 # 解析命令行参数
 parse_arguments() {
-  while getopts "hc:sg-:" opt; do
+  while getopts "hc:sgw:-:" opt; do
     case $opt in
     h)
       show_help
@@ -90,6 +92,13 @@ parse_arguments() {
       ;;
     g)
       use_gdb=true
+      ;;
+    w)
+      if [ "$OPTARG" != retail ]; then
+        echo "Unknown scene: $OPTARG. Use -w retail for the retail practice scene." >&2
+        exit 1
+      fi
+      retail_scene=true
       ;;
     -)
       case "${OPTARG}" in
@@ -132,22 +141,31 @@ clear_cache_if_needed() {
 
 # 读取缓存文件
 read_cache_files() {
-  if [ -z "$robot_name" ] && [ -f "$robot_name_cache_file" ]; then
-    robot_name=$(cat "$robot_name_cache_file")
-  fi
   load_configuration_directory_from_cache
+  if [ -z "$robot_name" ] && [ -f "$robot_name_cache_file" ]; then
+    local cached_robot_name
+    cached_robot_name=$(cat "$robot_name_cache_file")
+    if [ -f "$robot_directory/$cached_robot_name/simulator/default.yaml" ]; then
+      robot_name=$cached_robot_name
+    fi
+  fi
 }
 
 # 选择机器人
 select_robot() {
   if [ -z "$robot_name" ]; then
+    local default_choice=""
     directories=($(find "$robot_directory" -maxdepth 1 -mindepth 1 -type d | sort))
     echo "Please select a robot: "
     for i in "${!directories[@]}"; do
       dir_name=$(basename "${directories[$i]}")
+      if [ "$dir_name" = x2_urdf_v1.4 ]; then
+        default_choice=$i
+      fi
       echo -e "\e[1;31m$i\e[0m: \e[1;32m$dir_name\e[0m"
     done
-    read -p "Please enter your choice: " choice
+    read -p "Please enter your choice${default_choice:+ (default: $default_choice)}: " choice
+    choice=${choice:-$default_choice}
     if [[ "$choice" =~ ^[0-9]+$ && "$choice" -ge 0 && "$choice" -lt "${#directories[@]}" ]]; then
       selected_robot_directory="${directories[$choice]}"
       robot_name=$(basename "$selected_robot_directory")
@@ -169,6 +187,15 @@ select_robot() {
 start_robot() {
   export SIM_ROBOT_PATH="${robot_directory}/${robot_name}"
   export SIM_RESOURCE_MODEL_PATH="${install_dir}/resource/model"
+  export SIM_SCENE_SUFFIX=""
+  if $retail_scene; then
+    if [ ! -f "${SIM_ROBOT_PATH}/scene_retail.xml" ]; then
+      echo "The retail scene is unavailable for $robot_name. Select x2_urdf_v1.4." >&2
+      exit 1
+    fi
+    SIM_SCENE_SUFFIX="_retail"
+    echo "Selected scene: retail"
+  fi
 
   sim_exe="./aima-sim-app"
   cfg_file_path="$robot_directory/$robot_name/simulator/default.yaml"

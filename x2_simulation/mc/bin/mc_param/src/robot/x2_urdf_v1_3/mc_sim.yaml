@@ -387,7 +387,7 @@ SimConfigAdapter:
           value: "false"
 
 JointTFModule:
-  model_path: "../../sim_mujoco/configuration/robot/x2_urdf/x2_ultra.urdf"
+  model_path: "../../sim_mujoco/configuration/robot/x2_urdf_v1_3/x2_ultra.urdf"
   publish_freq: 50
   joint_sub_topics:
     - "/aima/hal/joint/arm/state"

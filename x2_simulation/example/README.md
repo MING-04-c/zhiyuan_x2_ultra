@@ -17,7 +17,7 @@ cp -an -- aimdk_msgs "$sdk/src/py_examples" aimdk/src/
 
 ## 在容器里构建
 
-先按 [Docker 指南](../DOCKER.md#启动容器)启动 `x2-sim`。在宿主机另开一个终端，以自己的 UID 和 GID 进入容器，生成的构建文件就能直接在宿主机编辑和清理。
+先按 [Docker 指南](../document/DOCKER.md#启动容器)启动 `x2-sim`。在宿主机另开一个终端，以自己的 UID 和 GID 进入容器，生成的构建文件就能直接在宿主机编辑和清理。
 
 ```bash
 docker exec -it --user "$(id -u):$(id -g)" -e HOME=/tmp \

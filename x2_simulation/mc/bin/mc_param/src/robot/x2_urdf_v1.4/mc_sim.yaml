@@ -1,0 +1,401 @@
+aimrt:
+  main_thread:
+    name: mc_main
+    # thread_sched_policy: SCHED_RR:80 # SCHED_OTHER | SCHED_FIFO:xx | SCHED_RR:xx
+    # thread_bind_cpu: [5, 6] # cpu index
+
+  log:
+    core_lvl: Info
+    default_module_lvl: Info
+
+  plugin:
+    plugins:
+      - name: ros2_plugin
+        path: libaimrt_ros2_plugin.so
+        options:
+          node_name: mc_ros2_node
+          executor_type: MultiThreaded
+          executor_thread_num: 3
+          executor_name: ros2_executor
+
+  executor:
+    executors:
+      # 实时发布线程
+      - name: arm_rt_pub
+        type: asio_thread
+
+      - name: leg_rt_pub
+        type: asio_thread
+
+      - name: waist_rt_pub
+        type: asio_thread
+
+      - name: com_data_pub
+        type: asio_thread
+
+      - name: main_executor
+        type: asio_thread
+
+      - name: common_server
+        type: asio_thread # 类型为线程型
+
+      - name: MotionControlModule/hds
+        type: asio_thread # 类型为线程型
+
+      - name: MotionControlModule/event
+        type: asio_thread # 类型为线程型
+
+      - name: MotionControlModule/audit
+        type: asio_thread # 类型为线程型
+
+      - name: JointTFModule/event
+        type: asio_thread # 类型为线程型
+
+      - name: JointTFModule/audit
+        type: asio_thread # 类型为线程型
+
+      - name: JointTFModule/hds
+        type: asio_thread # 类型为线程型
+
+      - name: tf_working_thread_pool
+        type: asio_thread # 类型为线程型
+
+      - name: leg_odom_rt_pub
+        type: asio_thread
+
+  channel: # 消息队列相关配置
+    backends: # 消息队列后端配置
+      - type: ros2
+        options:
+          pub_topics_options:
+            - topic_name: "/tf"
+              qos:
+                history: keep_last #keep_last:保存最后的,keep_all:保存所有的记录,default:保持系统默认
+                depth: 10  #队列深度 与keep_last搭配使用
+                reliability: reliable # reliable #reliable:可靠的,best_effort:尽力而为的,default:保持系统默认
+                durability: volatile #持续性选项,volatile:易变态(不保留任何数据),transient_local:局部瞬态(发布器为晚连接(late-joining)的订阅器保留数据),default:保持系统默认
+                deadline: -1 #后续消息发布到主题之间的预期最大时间量(单位毫秒) -1保持系统默认 不设置
+                lifespan: -1 #消息发布和接收之间的最大时间量(单位毫秒)，而不将消息视为陈旧或过期（过期的消息被静默地丢弃，并且实际上从未被接收）  -1保持系统默认 不设置
+                liveliness: automatic #如何确定发布者是否活跃,automatic:自动(ROS2会根据消息发布和接收的时间间隔来判断) manual_by_topic:需要发布者定期声明,default:保持系统默认
+                liveliness_lease_duration: -1 #活跃性租期的时长(单位毫秒)，如果超过这个时间发布者没有声明活跃，则被认为是不活跃的。 -1保持系统默认 不设置
+              enable: true
+            - topic_name: "/tf_static"
+              qos:
+                history: keep_last #keep_last:保存最后的,keep_all:保存所有的记录,default:保持系统默认
+                depth: 10  #队列深度 与keep_last搭配使用
+                reliability: reliable # reliable #reliable:可靠的,best_effort:尽力而为的,default:保持系统默认
+                durability: transient_local #持续性选项,volatile:易变态(不保留任何数据),transient_local:局部瞬态(发布器为晚连接(late-joining)的订阅器保留数据),default:保持系统默认
+                deadline: -1 #后续消息发布到主题之间的预期最大时间量(单位毫秒) -1保持系统默认 不设置
+                lifespan: -1 #消息发布和接收之间的最大时间量(单位毫秒)，而不将消息视为陈旧或过期（过期的消息被静默地丢弃，并且实际上从未被接收）  -1保持系统默认 不设置
+                liveliness: automatic #如何确定发布者是否活跃,automatic:自动(ROS2会根据消息发布和接收的时间间隔来判断) manual_by_topic:需要发布者定期声明,default:保持系统默认
+                liveliness_lease_duration: -1 #活跃性租期的时长(单位毫秒)，如果超过这个时间发布者没有声明活跃，则被认为是不活跃的。 -1保持系统默认 不设置
+              enable: true
+
+    pub_topics_options:
+      - topic_name: /aima/hal/joint/arm/command
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/joint/leg/command
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/joint/waist/command
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/joint/head/command
+        enable_backends: [ros2]
+      - topic_name: /aima/mc_debug_f64
+        enable_backends: [ros2]
+      - topic_name: /aima/mc/rl/debug
+        enable_backends: [ros2]
+      - topic_name: /aima/mc/retarget_frame
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/joint/hand/command
+        enable_backends: [ros2]
+      - topic_name: /aima/mc/common/state
+        enable_backends: [ros2]
+      - topic_name: /aima/hds/process/info/soc0
+        enable_backends: [ros2]
+      - topic_name: /aima/internal/event/probe/soc0/${EM_APP_NAME}
+        enable_backends: [ros2]
+      - topic_name: /aima/internal/hds/diagnostics/soc0
+        enable_backends: [ros2]
+      - topic_name: /tf
+        enable_backends: [ros2]
+      - topic_name: /tf_static
+        enable_backends: [ros2]
+      - topic_name: /aima/mc/leg_odometry
+        enable_backends: [ros2]
+
+    sub_topics_options:
+      - topic_name: /aima/hal/joint/arm/state
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/joint/leg/state
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/joint/head/state
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/joint/waist/state
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/imu/chest/state
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/imu/torso/state
+        enable_backends: [ros2]
+      - topic_name: /aima/mc/locomotion/velocity
+        enable_backends: [ros2]
+      - topic_name: /aima/mc/body_pose
+        enable_backends: [ros2]
+      - topic_name: /aima/teleop_bridge/vr_data
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/joint/hand/state
+        enable_backends: [ros2]
+      - topic_name: /aima/hal/odom/state
+        enable_backends: [ros2]
+      - topic_name: /aima/mc/joint/retargeting
+        enable_backends: [ros2]
+      - topic_name: /tf
+        enable_backends: [ros2]
+
+  rpc: # rpc相关配置
+    backends:
+      - type: ros2
+    servers_options:
+      - func_name: "(.*)"
+        enable_backends: [ros2]
+    clients_options:
+      - func_name: "(.*)"
+        enable_backends: [ros2]
+
+MotionControlModule:
+  env_path: ${MC_ENV_PATH}
+  # The v1.4 OmniPicker simulation reuses the bundled T2.5 body motion parameters.
+  robot_name: lx2501_3_t2d5
+  main_executor_name: main_executor
+
+  PublisherManager:
+    publisher_cfg_list:
+      - name: arm_joint_command
+        topic: /aima/hal/joint/arm/command
+        enable: true
+        frequency: 500
+        executor: arm_rt_pub
+        print_interval: 0
+      - name: leg_joint_command
+        topic: /aima/hal/joint/leg/command
+        enable: true
+        frequency: 500
+        executor: leg_rt_pub
+        print_interval: 0
+      - name: waist_joint_command
+        topic: /aima/hal/joint/waist/command
+        enable: true
+        frequency: 500
+        executor: waist_rt_pub
+        print_interval: 0
+      - name: head_joint_command
+        topic: /aima/hal/joint/head/command
+        enable: true
+        frequency: 100
+        executor: com_data_pub
+        print_interval: 0
+      - name: rl_debug
+        topic: /aima/mc/rl/debug
+        enable: true
+        frequency: 50
+        executor: com_data_pub
+        print_interval: 0
+      - name: mc_retarget_frame
+        topic: /aima/mc/retarget_frame
+        enable: true
+        frequency: 50
+        executor: com_data_pub
+        print_interval: 0
+      - name: mc_debug_f64
+        topic: /aima/mc_debug_f64
+        enable: true
+        frequency: 100
+        executor: com_data_pub
+        print_interval: 0
+      - name: hand_joint_command
+        topic: /aima/hal/joint/hand/command
+        enable: true
+        frequency: 50
+        executor: com_data_pub
+        print_interval: 0
+      - name: mc_common_state
+        topic: /aima/mc/common/state
+        enable: true
+        frequency: 10
+        executor: com_data_pub
+        print_interval: 0
+      - name: leg_odometry
+        topic: /aima/mc/leg_odometry
+        enable: true
+        frequency: 200
+        executor: leg_odom_rt_pub
+        print_interval: 0
+
+  SubscriberManager:
+    subscriber_cfg_list:
+      - name: arm_joint_state
+        topic: /aima/hal/joint/arm/state
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: leg_joint_state
+        topic: /aima/hal/joint/leg/state
+        enable: true
+        wait_ready: true
+        print_interval: 0
+      - name: head_joint_state
+        topic: /aima/hal/joint/head/state
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: waist_joint_state
+        topic: /aima/hal/joint/waist/state
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: chest_imu_state
+        topic: /aima/hal/imu/chest/state
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: torso_imu_state
+        topic: /aima/hal/imu/torso/state
+        enable: true
+        wait_ready: true
+        print_interval: 0
+      - name: locomotion_velocity
+        topic: /aima/mc/locomotion/velocity
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: vr_state
+        topic: /aima/teleop_bridge/vr_data
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: hand_state
+        topic: /aima/hal/joint/hand/state
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: body_desire
+        topic: /aima/mc/body_pose
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: odom_state_ros
+        topic: /aima/hal/odom/state
+        enable: false
+        wait_ready: false
+        print_interval: 0
+      - name: gmr_retargeting
+        topic: /aima/mc/joint/retargeting
+        enable: true
+        wait_ready: false
+        print_interval: 0
+      - name: tf_base_torso_imu
+        topic: /tf
+        enable: true
+        wait_ready: false
+        print_interval: 0
+
+  ServiceManager:
+    service_cfg_list:
+      - names:
+          - mc_get_action_service
+          - mc_set_action_service
+          - mc_set_preset_motion_service
+          - mc_get_preset_motion_state_service
+          - mc_set_robot_runtime_model_service
+          - mc_get_robot_runtime_model_service
+          - mc_set_input_source_service
+          - mc_get_current_input_source_service
+          - mc_set_motion_service
+          - mc_get_motions_service
+          - mc_set_motion_seq_service
+          - mc_register_custom_motion_service
+          - mc_activate_secure_action_service
+          - mc_set_secure_motion_service
+          - mc_set_locomotion_speed_mode_service
+          - mc_get_locomotion_speed_mode_service
+          - mc_set_motion_streaming_service
+        enable: true
+        executor: common_server
+        debug_print: false
+
+  InputManager:
+    input_sources:
+      - name: rc
+        priority: 80 # 0-100
+        timeout: 1000 # ms
+      - name: vr
+        priority: 70
+        timeout: 1000
+      - name: app_proxy
+        priority: 60
+        timeout: 1000
+      - name: interaction
+        priority: 50
+        timeout: 1000
+      - name: pnc
+        priority: 40
+        timeout: 1000
+
+  SecureManager:
+    check_fall:
+      enable: false
+      actions: 
+          - BMIMIC
+          - STAND_DEFAULT
+          - LOCOMOTION_DEFAULT
+          - LOCOMOTION_STEP
+    check_soar:
+      enable: false
+      actions: 
+          - STAND_DEFAULT
+
+SimConfigAdapter:
+  skip_files:
+    - mc.yaml
+    - mc_sim.yaml
+
+  process_rules:
+    - file: action_setting.yaml
+      rules:
+        - action: remove_keys
+          target: "resident_actions.*"
+          keys:
+            - priority
+            - cpu_affinity
+        
+        - action: remove_keys
+          target: "transition_actions.*.*"
+          keys:
+            - priority
+            - cpu_affinity
+    
+    - file: action_ruler.yaml
+      rules:
+        - action: remove_keys
+          target: "common_rules"
+          keys:
+            - skip_actions
+  
+    - file: action_state.yaml
+      rules:
+        - action: modify_value
+          target: "estimator.check_fall"
+          value: "false"
+
+JointTFModule:
+  model_path: "../../sim_mujoco/configuration/robot/x2_urdf_v1.4/X2-Ultra_omnipicker.urdf"
+  publish_freq: 50
+  joint_sub_topics:
+    - "/aima/hal/joint/arm/state"
+    - "/aima/hal/joint/head/state"
+    - "/aima/hal/joint/leg/state"
+    - "/aima/hal/joint/waist/state"
+  joint_db_keys:
+    - "arm"
+    - "head"
+    - "leg"
+    - "waist"

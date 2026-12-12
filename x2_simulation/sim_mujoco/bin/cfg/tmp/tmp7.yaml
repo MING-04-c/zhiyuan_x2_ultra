@@ -1,0 +1,334 @@
+aimrt:
+  configurator:
+    temp_cfg_path: ./cfg/tmp
+  log:
+    core_lvl: Info
+    default_module_lvl: Info
+    backends:
+      - type: console
+        options:
+          color: true
+      - type: rotate_file
+        options:
+          path: ./log
+          filename: aimrt_mujoco_sim.log
+          max_file_size_m: 4
+          max_file_num: 10
+  plugin:
+    plugins:
+      - name: sm_plugin
+        path: libaimrt_sm_plugin.so
+      - name: net_plugin
+        path: libaimrt_net_plugin.so
+        options:
+          thread_num: 4
+          http_options:
+            listen_ip: 0.0.0.0
+            listen_port: 51822
+      - name: ros2_plugin
+        path: libaimrt_ros2_plugin.so
+        options:
+          node_name: aimrt_sim_node
+          executor_type: MultiThreaded
+          executor_thread_num: 4
+      - name: nsm_plugin
+        path: libaimrt_nsm_plugin.so
+        options:
+          node_name: soc_sim
+          state_reporting_executor: nsm_state_reporting_executor
+          state_reporting_period:
+            value: 1
+            unit: sec
+          modules_processing_executor: nsm_modules_processing_executor
+      - name: monitor_plugin
+        path: libaimrt_monitor_plugin.so
+        options:
+          executor: monitor_thread
+          node_name: soc_sim
+  channel:
+    backends:
+      - type: sm
+        options:
+          sub_default_executor: sim_sm_thread
+          sub_topic_options:
+            - topic_name: (.*)
+      - type: ros2
+        options:
+          pub_topics_options:
+            - topic_name: /aima/internal/event/probe/soc0/sim
+              qos:
+                history: keep_last
+                depth: 100
+                reliability: reliable
+            - topic_name: /aima/internal/hds/diagnostics/soc0
+              qos:
+                history: keep_last
+                depth: 100
+                reliability: reliable
+            - topic_name: (.*)
+              qos:
+                reliability: best_effort
+            - topic_name: (.*)
+              use_serialized: false
+              qos:
+                history: keep_last
+                depth: 10
+                reliability: best_effort
+          sub_topics_options:
+            - topic_name: (.*)
+              qos:
+                reliability: best_effort
+            - topic_name: (.*)
+              use_serialized: false
+              qos:
+                history: keep_last
+                depth: 10
+                reliability: best_effort
+      - type: local
+      - type: monitor
+    pub_topics_options:
+      - topic_name: /aima/hds/process/info/soc0
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aimrte/sm/node_state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/imu/torso/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/arm/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/leg/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/waist/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/imu/chest/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/head/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /x2_sim/claw/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/odom/state
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+    sub_topics_options:
+      - topic_name: /aima/hal/joint/arm/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/leg/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/waist/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/hal/joint/head/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /x2_sim/claw/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+      - topic_name: /aima/sim/option/command
+        enable_backends:
+          - ros2
+        enable_filters:
+          - monitor
+  rpc:
+    backends:
+      - type: ros2
+        options:
+          timeout_executor: default_timeout_time_wheel
+      - type: local
+      - type: monitor
+    clients_options:
+      - func_name: (pb:/_/aimrte/sm/rpc/module_fallback/.*)
+        enable_backends:
+          - local
+      - func_name: (pb:/_/aimrte/sm/rpc/module_state_switch/.*)
+        enable_backends:
+          - local
+    servers_options:
+      - func_name: (pb:/_/aimrte/sm/rpc/module_fallback/.*)
+        enable_backends:
+          - local
+      - func_name: (pb:/_/aimrte/sm/rpc/module_state_switch/.*)
+        enable_backends:
+          - local
+      - func_name: (pb:/aimdk\.protocol\.SmNodeService/.*)
+        enable_backends:
+          - ros2
+  main_thread:
+    name: soc_sim
+  guard_thread: {}
+  executor:
+    executors:
+      - type: asio_thread
+        name: sim_work_thread
+      - type: asio_thread
+        name: gui_work_thread
+      - type: asio_thread
+        name: arm_joint_state_publisher_thread
+      - type: asio_thread
+        name: leg_joint_state_publisher_thread
+      - type: asio_thread
+        name: data_state_publisher_thread
+      - type: asio_thread
+        name: common_joint_state_publisher_thread
+      - type: asio_thread
+        name: joint_command_subscriber_thread
+        options:
+          thread_num: 5
+      - type: asio_thread
+        name: sim_sm_thread
+        options:
+          thread_num: 1
+      - type: asio_thread
+        name: default_timeout_executor
+      - type: time_wheel
+        name: default_timeout_time_wheel
+        options:
+          bind_executor: default_timeout_executor
+          dt_us: 50000
+      - type: asio_thread
+        name: nsm_state_reporting_executor
+      - type: asio_thread
+        name: nsm_modules_processing_executor
+        options:
+          thread_num: 1
+      - type: asio_thread
+        name: monitor_thread
+        options:
+          thread_num: 2
+  module:
+    pkgs: []
+    modules:
+      - name: MujocoSimModule
+        log_lvl: Info
+MujocoSimModule:
+  gui_executor: gui_work_thread
+  sim_executor: sim_work_thread
+  simulation_model: /workspace/sim_mujoco/bin/..//configuration/robot/x2_urdf_v1.4/scene.xml
+  robot_model: /workspace/sim_mujoco/bin/..//configuration/robot/x2_urdf_v1.4/model_info/default.yaml
+  SubscriberManager:
+    subscriber_cfg_list:
+      - name: arm_joint_command
+        topic: /aima/hal/joint/arm/command
+        enable: true
+        executor: joint_command_subscriber_thread
+        wait_ready: false
+        print_interval: 1000
+      - name: leg_joint_command
+        topic: /aima/hal/joint/leg/command
+        enable: true
+        executor: joint_command_subscriber_thread
+        wait_ready: false
+        print_interval: 1000
+      - name: waist_joint_command
+        topic: /aima/hal/joint/waist/command
+        enable: true
+        executor: joint_command_subscriber_thread
+        wait_ready: false
+        print_interval: 1000
+      - name: head_joint_command
+        topic: /aima/hal/joint/head/command
+        enable: true
+        executor: joint_command_subscriber_thread
+        wait_ready: false
+        print_interval: 1000
+      - name: hand_joint_command
+        topic: /x2_sim/claw/command
+        enable: true
+        executor: joint_command_subscriber_thread
+        wait_ready: false
+        print_interval: 0
+      - name: option_command
+        topic: /aima/sim/option/command
+        enable: true
+        executor: joint_command_subscriber_thread
+        wait_ready: false
+        print_interval: 1000
+  PublisherManager:
+    publisher_cfg_list:
+      - name: imu_state_ros
+        topic: /aima/hal/imu/torso/state
+        enable: true
+        executor: data_state_publisher_thread
+        frequency: 500
+        print_interval: 0
+      - name: imu_chest_state_ros
+        topic: /aima/hal/imu/chest/state
+        enable: true
+        executor: data_state_publisher_thread
+        frequency: 500
+        print_interval: 0
+      - name: arm_joint_state
+        topic: /aima/hal/joint/arm/state
+        enable: true
+        executor: arm_joint_state_publisher_thread
+        frequency: 1000
+        print_interval: 0
+      - name: leg_joint_state
+        topic: /aima/hal/joint/leg/state
+        enable: true
+        executor: leg_joint_state_publisher_thread
+        frequency: 1000
+        print_interval: 0
+      - name: waist_joint_state
+        topic: /aima/hal/joint/waist/state
+        enable: true
+        executor: common_joint_state_publisher_thread
+        frequency: 1000
+        print_interval: 0
+      - name: head_joint_state
+        topic: /aima/hal/joint/head/state
+        enable: true
+        executor: common_joint_state_publisher_thread
+        frequency: 1000
+        print_interval: 0
+      - name: hand_joint_state
+        topic: /x2_sim/claw/state
+        enable: true
+        executor: common_joint_state_publisher_thread
+        frequency: 50
+        print_interval: 0
+      - name: odom_state_ros
+        topic: /aima/hal/odom/state
+        enable: true
+        executor: data_state_publisher_thread
+        frequency: 500
+        print_interval: 0
