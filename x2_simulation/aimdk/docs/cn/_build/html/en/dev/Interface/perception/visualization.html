@@ -1,0 +1,1492 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5.5.4 Data Visualization &mdash; AimDK_X2 1.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/tippy.css?v=c6278a58" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=636b8ff5" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/all.min.css?v=4b521257" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=b3e8092d"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/code_highlight.js?v=990330ad"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script defer="defer" src="../../_static/js/@popperjs/core@2?v=a8c9358f"></script>
+      <script defer="defer" src="../../_static/js/tippy.js@6?v=37ef8ba7"></script>
+      <script defer="defer" src="../../_static/tippy/Interface/perception/visualization.69ac2aec-a248-43d7-ac26-ab9506b4d3d7.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="5.6 System Modes and Developer Modes" href="../system_state/index.html" />
+    <link rel="prev" title="5.5.3 Navigation (Optional)" href="navigation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AimDK_X2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../about_agibot_X2/index.html">1 <i class='fa-brands fa-bilibili'></i> About AgiBot X2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/part_name.html">1.1 Product Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/part_name.html#x2-ultra">1.1.1 X2 Ultra Edition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/part_name.html#x2-edu">1.1.2 X2 EDU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/part_name.html#x2-ultra-new-version">1.1.3 X2 Ultra(new version)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/robot_specifications.html">1.2 Robot Specifications</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/robot_specifications.html#x2">1.2.1 X2 Series Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/onboard_computer.html">1.3 On-board Computer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/onboard_computer.html#id2">1.3.1 Standard Computing Units</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/onboard_computer.html#id3">1.3.2 Development Computing Unit Specifications</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html">1.4 User Debug Interfaces</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html#x2-ultra">1.4.1 X2 Ultra</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html#x2-ultra-new-version">1.4.2 X2 Ultra(new version)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html#x2-edu">1.4.3 X2 EDU</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/SDK_interface.html">1.5 Secondary Development Interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html">1.6 AgiBot X2 Sensor Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id1">1.6.1 Sensor Capabilities &amp; FOV Diagram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id2">1.6.2 Sensor Specifications</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id3">LiDAR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#rgbd">RGB-D Camera</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#rgb">Front Stereo RGB Camera</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id4">Front Interaction RGB Camera</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id5">Rear RGB Camera</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id6">Touch Sensor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#imu">Standalone Inertial Sensor (IMU)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#gnss">GNSS Module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html">1.7 Joint Motion Range Description (Warranted)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id2">1.7.1 Arm Motion Range</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id3">1.7.2 Leg Motion Range</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id4">1.7.3 Head Motion Range</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id5">1.7.4 Waist Motion Range</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/coordinate_system.html">1.8 Coordinate System</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/coordinate_system.html#urdf">1.8.1 URDF and Factory Calibration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/coordinate_system.html#factory-calibration">1.8.2 Factory Calibration Extrinsics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation_guide/index.html">2 <i class='fa-regular fa-map'></i> Operation Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/start_up_guide.html">2.1 Startup Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/start_up_guide.html#sdk">2.1.1 Startup While Suspended (Gantry Required) (Recommended for SDK use)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/start_up_guide.html#id2">2.1.2 Startup from Supine Position (No Gantry Required)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/start_up_guide.html#id3">2.1.3 Startup from Sitting Position (No Gantry Required)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/robot_connection.html">2.2 Robot Mobile App Connection (Agibot Go APP)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/robot_connection.html#id1">2.2.1 Download Links</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/robot_connection.html#ios">iOS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/robot_connection.html#android">Android</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/robot_connection.html#id2">Operation Steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/remote_controller.html">2.3 Remote Controller Connection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/remote_controller.html#id2">2.3.1 Operation Steps</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/shutdown.html">2.4 Shutdown Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/shutdown.html#id2">2.4.1 Assist the Robot to Lie Down (No Gantry Required)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-1">Step 1: Enter Standing Preparation Mode (Position-Control Standing)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-2">Step 2: Lay the Robot Down</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-3">Step 3: Enter Zero-Torque Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-5">Step 5: Pack the Robot as Illustrated</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/shutdown.html#id3">2.4.2 Shutdown from Sitting Posture (No Gantry Required)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id4">Step 1: Use the Controller to Make the Robot Sit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id5">Step 2: Enter Zero-Torque Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id6">Step 3: Power Off</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id7">Step 4: Pack the Robot as Shown</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_sdk/index.html">3 <i class='fa fa-cloud-arrow-down'></i> Get the SDK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick_start/index.html">4 <i class='fa fa-rocket'></i> Quick Start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/prerequisites.html">4.1 Read the user guide to familiarize yourself with relevant terminology and safety precautions.</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/prerequisites.html#id2">4.2 Choose a Development Mode</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#sdk">4.2.1 Use SDK Directly on the Development Computing Unit (Quick Start; X2 Ultra and X2 Ultra(new version) Only)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#id3">4.2.2 Container-Based Development on the Development Computing Unit (Recommended; X2 Ultra and X2 Ultra(new version) Only)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#id4">4.2.3 Host PC / Computing Pack + Cross-Device Networking</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/prerequisites.html#network-connection">4.3 Network connection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#x2-ultra-x2-ultra-new-version">4.3.1 X2 Ultra / X2 Ultra(new version)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#x2-edu">4.3.2 X2 EDU</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/container_dev.html">4.4 Develop in a Container</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id2">4.4.1 Prepare the Files</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#id3">Pre-Build Check: Mirror Reachability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#etc-subgid">Pre-Build Check: Trailing Whitespace in <code class="docutils literal notranslate"><span class="pre">/etc/subgid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#dockerfile">Dockerfile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#run-sh">run.sh</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id4">4.4.2 Build the Image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id5">4.4.3 Start the Container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id6">4.4.4 Enter the Container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id7">4.4.5 Build and Run</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/run_example.html">4.5 Before Your First Run: Build the SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/run_example.html#aimdk-run">4.6 Run an Example Program</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/run_example.html#id1">4.6.1 Get the Robot’s Current State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/run_example.html#id2">4.6.2 Control the Robot to Wave</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/code_sample.html">4.7 Code Implementation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id2">4.7.1 Project Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#sdk">4.7.2 Add the Example to the Existing SDK Workspace</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id3">Understand the Existing Structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#python">Add a New Python Example</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id4">4.7.3 Write the Control Code</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id5">Create the Robot Control Class</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id6">Add the Main Entry Point</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id7">Register in the Build System</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id8">4.7.4 Build and Run</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id9">Build the Project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id10">Run the Project</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id11">4.7.5 Code Walkthrough</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id12">Robot Control Class</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id13">4.7.6 Extensions and Optimization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id14">Add More Actions and Interactions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id15">Add Parameter Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id16">Add Error Handling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id17">Add More Interaction Features</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id18">4.7.7 Troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id19">4.7.8 Next Steps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id20">4.7.9 Summary</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">5 <i class='fa fa-plug'></i> Interface Description</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../control_mod/index.html">5.1 Control Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/modeswitch.html">5.1.1 Motion Mode Switching</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id2">Core Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id3">Motion Mode Query Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id4">Motion Mode Set Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id5">Programming Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id6">Safety Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/locomotion.html">5.1.2 Locomotion Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id2">Control Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id3">Locomotion Control Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id5">Programming Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id6">Safety Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/MC_control.html">5.1.3 MC Control Signal Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id1">Key Features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id2">System-Provided Input Sources</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id3">Arbitration Workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id4">Input Source Management Services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id5">Programming Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id6">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/mc_status.html">5.1.4 Motion Control Status Query</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/mc_status.html#id2">Motion Control Status Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/mc_status.html#id3">Status Field Description</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/upper_body_control.html">5.1.5 Upper Body Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id2">Topic Interface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id3">Joint Index</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id4">Usage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id5">Programming Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/preset_motion.html">5.1.6 Preset Motion Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id2">Preset Motion Control Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id3">Preset Motion State Query Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#priority-protection">Priority and Interruption Mechanism for Preset Motions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id4">Programming Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id5">Safety Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/linkcraft.html">5.1.7 LinkCraft Actions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/linkcraft.html#linkcraft">About LinkCraft</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/linkcraft.html#id2">Interface Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/linkcraft.html#id3">Programming Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/endeffector.html">5.1.8 End Effector Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id2">Control Methods</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id3">Low-level Control Interface</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id6">Hand Status Topics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id7">Hand Type Query Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id8">Programming Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id9">Safety Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/joint_control.html">5.1.9 Joint Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id2">Key Features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id5">Joint Control Topics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id6">Joint State Query Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id7">Programming Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id8">Safety Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../interactor/index.html">5.2 Interaction Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../interactor/voice.html">5.2.1 Voice Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id2">Key Features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id6">Volume Control Services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id7">Text-to-Speech Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id8">Audio File Playback Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#audio-playback-raw">Audio Stream Playback</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#mic-receiver-vad">MIC Audio Stream Capture Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id9">Microphone Control Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id10">Programming Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id11">Safety Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../interactor/screen.html">5.2.2 Screen Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id2">Key Features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id3">Emoji Playback Status Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id4">Emoji Playback Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id5">Video Playback Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id6">Programming Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id7">Safety Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../interactor/lights.html">5.2.3 LED Strip Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/lights.html#id2">Key Features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/lights.html#id3">LED Strip Control Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/lights.html#led-state-topic">LED Strip State Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/lights.html#id5">Programming Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../interactor/linksoul.html">5.2.4 LinkSoul Cloud Interaction</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/linksoul.html#linksoul">About LinkSoul</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/linksoul.html#id2">Technical Architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/linksoul.html#id3">Usage Steps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../FASM/index.html">5.3 Fault &amp; System Management Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../FASM/fault.html">5.3.1 Fault Handling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id2">Core Features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id3">Topic Interfaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id6">Service Interfaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id8">Programming Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../FASM/sudo.html">5.3.2 Permission Management (Coming Soon)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FASM/diag_codes.html">5.3.3 Diagnostic Code Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id2">How to Use This Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id3">Alert Level Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#robot-sig">Post-processing Signal (robot_sig)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id4">High-Risk Fault Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id6">PDU (Drive Control Unit)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id9">Health Management Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#ecat-ethercat">Hardware Abstraction Layer (ECAT, EtherCAT Joint Control)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id10">Perception Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id11">Hardware Abstraction Layer (Sensors)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#slam">SLAM Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id12">Navigation Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id13">Motion Control Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id14">Interaction Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id15">State Management Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id16">Mapping Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id17">Localization Module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id18">Hardware Abstraction Layer (Power)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../hal/index.html">5.4 Hardware Abstraction Module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../hal/sensor.html">5.4.1 Sensor Interfaces</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id2">Core Features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id6">Standard Sensor Messages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#imu">IMU Topics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id7">Head Touch Status Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#rgb">Rear RGB Camera Topics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#stereo-camera-topics">Stereo Camera Topics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#interface-rgbd-camera">RGB-D Camera Topics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#interface-lidar">LiDAR Topics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#gnss">GNSS Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id8">Code Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id9">Safety Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../hal/pmu.html">5.4.2 Power Management Unit (PMU)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../hal/pmu.html#id1">Core Features</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/pmu.html#id5">Power Management Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/pmu.html#id6">Safety Notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">5.5 Perception Module (Optional)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="vision.html">5.5.1 Vision (to be enabled)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SLAM.html">5.5.2 SLAM (Optional)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="SLAM.html#id1">Map Building</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SLAM.html#id2">Map Retrieval</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SLAM.html#id3">When to Relocalize</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SLAM.html#map-params-lookup">Obtaining Map Identifiers and Coordinates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SLAM.html#id5">Programming Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="navigation.html">5.5.3 Navigation (Optional)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="navigation.html#id2">Navigation Task Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="navigation.html#id4">Interface Specification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="navigation.html#nav-coordinate-conversion">Coordinate Conversion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="navigation.html#id11">Programming Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">5.5.4 Data Visualization</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#foxglove">Foxglove Visualization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rsview">RSView Visualization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rviz">RViz Visualization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id17">System Status, Logs, and Communication Visualization</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../system_state/index.html">5.6 System Modes and Developer Modes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id2">5.6.1 Check system status</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../system_state/index.html#id3">System State Topic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../system_state/index.html#id4">Query System Mode Service</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id5">5.6.2 Migrate to Develop mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id6">5.6.3 Programming example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id7">5.6.4 Technical Details</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id8">5.6.5 Safety precautions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../example/index.html">6 <i class='fa fa-code'></i> Example Code</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../example/Python.html">6.1 Python interface usage example</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-migrate-system-state">6.1.1 Developer Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-mc-action">6.1.2 Get Robot Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-set-mc-action">6.1.3 Set Robot Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-preset-motion">6.1.4 Set Robot Motion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-hand-control">6.1.5 Gripper Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-omnihand-control">6.1.6 Dexterous Hand Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-omnihand-touch">6.1.7 Dexterous Hand Tactile Data (T2.1 Support)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-set-mc-input-source">6.1.8 Register Secondary Development Input Source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-mc-input-source">6.1.9 Get Current Input Source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-locomotion">6.1.10 Robot Locomotion Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-motocontrol">6.1.11 Joint Motor Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-joint-control">Robot Joint Control Example</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-keyboard">6.1.12 Keyboard Robot Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-take-photo">6.1.13 Take Photo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-cameras">6.1.14 Camera Streaming Example Collection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-echo-camera-rgbd">Depth Camera Data Subscription</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-echo-camera-stereo">Stereo Camera Data Subscription</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-echo-camera-head-rear">Rear Head Monocular Camera Data Subscription</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-head-touch-sensor">6.1.15 Head Touch Sensor Data Subscription</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-lidar-data">6.1.16 LiDAR Data Subscription</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-imu-data">6.1.17 IMU Data Subscription</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-video">6.1.18 Play Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-audio">6.1.19 Audio File Playback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-tts">6.1.20 TTS (Text-to-Speech)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-mic-receiver">6.1.21 Microphone Audio Reception</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-mic-raw-receiver">6.1.22 Raw Microphone Audio Stream Receiver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-mic-source">6.1.23 Get Current Microphone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-set-mic-source">6.1.24 Switch Microphone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-audio-stream">6.1.25 Raw Audio Stream Playback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-emoji">6.1.26 Emoji Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-slam">6.1.27 Map Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-relocate">6.1.28 Relocalization Using a Map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-map">6.1.29 Retrieve a Stored Map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-navigation">6.1.30 Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-linkcraft-action">6.1.31 Play LinkCraft Action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-linkcraft-action-multi">6.1.32 Play LinkCraft Action (Multi-Robot)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-lights">6.1.33 LED Strip Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-gnss-data">6.1.34 GNSS Positioning Data Subscription</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-upper-body-control">6.1.35 Upper Body Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-hds-diagnostics">6.1.36 Subscribe to HDS Diagnostics / Query Historical Events</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../example/Cpp.html">6.2 C++ Interface Usage Example</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-migrate-system-state">6.2.1 Developer Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-mc-action">6.2.2 Get Robot Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-set-mc-action">6.2.3 Set Robot Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-preset-motion">6.2.4 Set Robot Motion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-hand-control">6.2.5 Gripper Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-omnihand-control">6.2.6 Dexterous Hand Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-omnihand-touch">6.2.7 Dexterous Hand Tactile Data (T2.1 Support)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-set-mc-input-source">6.2.8 Register Secondary Development Input Source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-mc-input-source">6.2.9 Get Current Input Source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-locomotion">6.2.10 Robot Locomotion Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-motocontrol">6.2.11 Joint Motor Control</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-joint-control">Robot Joint Control Example</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-keyboard">6.2.12 Keyboard Robot Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-take-photo">6.2.13 Take Photo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-cameras">6.2.14 Camera Streaming Example Collection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-camera-rgbd">Depth Camera Data Subscription</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-camera-stereo">Stereo Camera Data Subscription</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-camera-head-rear">Rear Head Monocular Camera Data Subscription</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-head-touch-sensor">6.2.15 Head Touch Sensor Data Subscription</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-lidar-data">6.2.16 LiDAR Data Subscription</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-imu-data">6.2.17 IMU Data Subscription</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-video">6.2.18 Play Video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-audio">6.2.19 Audio File Playback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-tts">6.2.20 TTS (Text-to-Speech)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-mic-receiver">6.2.21 Microphone Audio Reception</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-mic-raw-receiver">6.2.22 Raw Microphone Audio Stream Receiver</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-mic-source">6.2.23 Get Current Microphone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-set-mic-source">6.2.24 Switch Microphone</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-audio-stream">6.2.25 Raw Audio Stream Playback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-emoji">6.2.26 Emoji Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-slam">6.2.27 Map Building</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-relocate">6.2.28 Relocalization Using a Map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-map">6.2.29 Retrieve a Stored Map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-navigation">6.2.30 Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-linkcraft-action">6.2.31 Play LinkCraft Action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-linkcraft-action-multi">6.2.32 Play LinkCraft Action (Multi-Robot)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-lights">6.2.33 LED Strip Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-gnss-data">6.2.34 GNSS Positioning Data Subscription</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-upper-body-control">6.2.35 Upper Body Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-hds-diagnostics">6.2.36 Subscribe to HDS Diagnostics / Query Historical Events</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq/index.html">7 <i class='fa-regular fa-circle-question'></i> FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq/temp_works.html">8 <i class='fa fa-gears'></i> Temporary Transitional Solutions Statement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../faq/temp_works.html#agent-only-voice">8.1 Disable the Built-in Interaction System and Use Your Own Voice System</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../faq/temp_works.html#id2">8.1.1 Steps to Temporarily Disable the Built-in Interaction System</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../faq/temp_works.html#id3">8.1.2 Steps to Restore the Built-in Interaction System</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../faq/temp_works.html#v0-7-xmcaction">8.2 Motion State Simplification: Some McAction state codes prior to v0.7.x are no longer supported</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../end_notes.html">9 <i class='fa fa-triangle-exclamation'></i> Boundaries &amp; Disclaimer for Secondary Development</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sim_rl/index.html"><i class='fa fa-laptop-code'></i> Simulation and Reinforcement Learning</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../rl_index.html">X2 RL Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../rl_contents.html">1 Usage Instructions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id2">1.1 Prerequisites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id3">1.2 Quick Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#rl">1.3 Run the RL model example</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id7">1.4 Directory Structure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id8">1.5 Model Deployment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id9">1.6 Communication Protocol</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../sim_index.html">X2 Sim + MC Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../sim_contents.html">1 X2 MuJoCo Motion-Control Simulation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#id1">1.1 Contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-components">1.2 Software Components</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-prerequisites">1.3 Prerequisites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-prepare-files">1.4 Prepare the Software Directory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-local-setup">1.5 Option 1: Local Deployment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#docker">1.6 Option 2: Docker Deployment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-verify">1.7 Verify Motion Control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-stop">1.8 Stop the Environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-faq">1.9 Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html"><i class='fa fa-scroll'></i> Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v1-1-0">Changelog v1.1.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id2">Newly Released Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id3">Adjustments to Existing Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id4">Deprecated / Removed Features</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v1-0-0">Changelog v1.0.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id5">Newly Released Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id6">Adjustments to Existing Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id7">Deprecated / Removed Features</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-9-0">Changelog v0.9.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id8">Newly Released Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id9">Adjustments to Existing Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id10">Deprecated / Removed Features</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-8-2">Changelog v0.8.2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id11">Newly Released Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id12">Adjustments to Existing Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id13">Deprecated / Removed Features</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-8-1">Changelog v0.8.1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id14">Newly Released Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id15">Adjustments to Existing Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id16">Deprecated / Removed Features</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-8-0">Changelog v0.8.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id17">Newly Released Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id18">Adjustments to Existing Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id19">Deprecated / Removed Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id20">Other Updates</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../feedback.html"><i class='fa-regular fa-envelope'></i> AimDK Feedback</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AimDK_X2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">5 </span><i class='fa fa-plug'></i> Interface Description</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">5.5 </span>Perception Module (Optional)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5.5.4 </span>Data Visualization</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1><span class="section-number">5.5.4 </span>Data Visualization<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="foxglove">
+<h2>Foxglove Visualization<a class="headerlink" href="#foxglove" title="Link to this heading"></a></h2>
+<p><strong>Use Foxglove Studio to visualize robot topic data in real time.</strong></p>
+<p>The robot runs <code class="docutils literal notranslate"><span class="pre">foxglove_bridge</span></code> to publish topic data via WebSocket; the host PC runs the Foxglove client to subscribe and visualize. Both must be on the same network.</p>
+<section id="id2">
+<h3>Install Foxglove<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>Install Foxglove <strong>Desktop</strong> or use the <strong>Web</strong> version on the host PC; either can be used with any account:</p>
+<ul class="simple">
+<li><p>Desktop: <a class="reference external" href="https://foxglove.dev/download">https://foxglove.dev/download</a></p></li>
+<li><p>Web: <a class="reference external" href="https://app.foxglove.dev">https://app.foxglove.dev</a></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When using the web version to connect to the robot (plain <code class="docutils literal notranslate"><span class="pre">ws://</span></code> connection), the browser may block the connection due to security policies; in that case, select <strong>Enable insecure scripts</strong> in the top-right corner of the page.</p>
+</div>
+<a class="reference internal image-reference" href="../../_images/foxglove_web_insecure_scripts.png"><img alt="Enable insecure scripts" class="align-center" src="../../_images/foxglove_web_insecure_scripts.png" style="width: 60%;" />
+</a>
+</section>
+<section id="foxglove-bridge">
+<h3>Launch foxglove_bridge<a class="headerlink" href="#foxglove-bridge" title="Link to this heading"></a></h3>
+<p>Launch <code class="docutils literal notranslate"><span class="pre">foxglove_bridge</span></code> on the development computing unit (PC2, 10.0.1.41; pre-installed in the environment):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Source environment variables</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>~/aimdk/install/setup.bash
+
+<span class="c1"># Launch foxglove_bridge (default configuration)</span>
+ros2<span class="w"> </span>launch<span class="w"> </span>foxglove_bridge<span class="w"> </span>foxglove_bridge_launch.xml
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3>Connect to the Robot<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>In the Foxglove Desktop / Web version on the host PC, open the console and select <strong>Open connection</strong>.</p>
+<a class="reference internal image-reference" href="../../_images/foxglove_open_connection.png"><img alt="Open connection" class="align-center" src="../../_images/foxglove_open_connection.png" style="width: 60%;" />
+</a>
+<p>Open Foxglove, click <strong>Open connection</strong> and select <strong>Foxglove WebSocket</strong>. Replace <code class="docutils literal notranslate"><span class="pre">localhost</span></code> in the default address <code class="docutils literal notranslate"><span class="pre">ws://localhost:8765</span></code> with the robot’s IP, then click <strong>Open</strong> to establish the connection.</p>
+<a class="reference internal image-reference" href="../../_images/foxglove_websocket_connect.png"><img alt="WebSocket connection" class="align-center" src="../../_images/foxglove_websocket_connect.png" style="width: 60%;" />
+</a>
+</section>
+<section id="id4">
+<h3>Add panel<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>After connecting, select <strong>Add panel</strong> in the top-right corner and choose the appropriate panel for the target topic – e.g., the 3D panel for LiDAR point cloud, or the transform tree for TF relationships.</p>
+<a class="reference internal image-reference" href="../../_images/visualization_add_panel.png"><img alt="Add panel" class="align-center" src="../../_images/visualization_add_panel.png" style="width: 35%;" />
+</a>
+</section>
+<section id="id5">
+<h3>Topic Settings<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>Click a panel to select its visualization settings on the left, such as the topic and reference frame.</p>
+<a class="reference internal image-reference" href="../../_images/visualization_topic_panel.png"><img alt="Topic visualization" class="align-center" src="../../_images/visualization_topic_panel.png" style="width: 60%;" />
+</a>
+</section>
+<section id="id6">
+<h3>Import Layout<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>Instead of adding panels manually, you can <strong>import a preset layout</strong> directly (<strong>URDF display is limited to the Desktop version</strong>). Click the <strong>Layout</strong> icon in the top-right corner of Foxglove:</p>
+<a class="reference internal image-reference" href="../../_images/foxglove_layout_icon.png"><img alt="Layout icon" class="align-center" src="../../_images/foxglove_layout_icon.png" style="width: 35%;" />
+</a>
+<p>Import the configuration file below (replace <code class="docutils literal notranslate"><span class="pre">$URDF_DIR</span></code> in the file with the actual local URDF path before use): <a class="reference download internal" download="" href="../../_downloads/548be94dfa24989781b5be6be43e7a1f/foxglove_layout.json"><code class="xref download docutils literal notranslate"><span class="pre">foxglove_layout.json</span></code></a></p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">foxglove_layout.json (click to expand)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;configById&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;Image!3uaqfl&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;cameraState&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;perspective&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;phi&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;target&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">0</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;targetOffset&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">0</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;targetOrientation&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">1</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;thetaOffset&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;fovy&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;near&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;far&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5000</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;followMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;follow-pose&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;scene&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">      </span><span class="nt">&quot;transforms&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">      </span><span class="nt">&quot;topics&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">      </span><span class="nt">&quot;layers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">      </span><span class="nt">&quot;publish&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;point&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;poseTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/move_base_simple/goal&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;pointTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/clicked_point&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;poseEstimateTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/initialpose&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;poseEstimateXDeviation&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;poseEstimateYDeviation&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;poseEstimateThetaDeviation&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.26179939</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;synchronize&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;imageMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;imageTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/aima/hal/sensor/rgb_head_front_center/rgb_image/compressed&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;calibrationTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/aima/hal/sensor/rgb_head_front_center/camera_info&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;TransformTree!1x6xlz3&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">    </span><span class="nt">&quot;3D!4h2shil&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;cameraState&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">7.169718448166827</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;perspective&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;phi&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">51.81818181819366</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;target&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">0</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;targetOffset&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="mf">1.925555282550379</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">-0.29000302203140244</span><span class="p">,</span>
+<span class="w">          </span><span class="mf">-3.7627255213825705e-17</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;targetOrientation&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="mi">1</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">&quot;thetaOffset&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">111.27272727272965</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;fovy&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;near&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;far&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5000</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;followMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;follow-pose&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;scene&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;transforms&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;visible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">&quot;ignoreColladaUpAxis&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;meshUpAxis&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;z_up&quot;</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;transforms&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">      </span><span class="nt">&quot;topics&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;/aima/hal/sensor/lidar_chest_front/lidar_pointcloud&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;visible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;colorField&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;intensity&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;colorMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;colormap&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;colorMap&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;turbo&quot;</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">&quot;/perception/debug/obstacle_cluster&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;visible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">&quot;/aima/hal/sensor/rgb_head_rear/camera_info&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;visible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">&quot;/aima/hal/sensor/rgb_head_front_center/rgb_image/compressed&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;visible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;cameraInfoTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/aima/hal/sensor/rgb_head_front_center/camera_info&quot;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;layers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;grid&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;visible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;drawBehind&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;instanceId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;d3834cc3-4c3e-40a9-8929-a318e6037634&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;layerId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;foxglove.Grid&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;divisions&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;lineWidth&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;color&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#248eff&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;position&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">0</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="nt">&quot;rotation&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="mi">0</span>
+<span class="w">          </span><span class="p">]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">&quot;44530a1b-44f8-4bf8-beb2-0a9e2df95e96&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;controlMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;transforms&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;jointStatesTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;displayMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;fallbackColor&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#ffffff&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;showAxis&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;axisScale&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;showOutlines&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;opacity&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;visible&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;instanceId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;44530a1b-44f8-4bf8-beb2-0a9e2df95e96&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;layerId&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;foxglove.Urdf&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;URDF&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;sourceType&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;filePath&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;filePath&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;$URDF_DIR/x2_ultra.urdf&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;parameter&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;topic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;framePrefix&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;order&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;publish&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;point&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;poseTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/move_base_simple/goal&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;pointTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/clicked_point&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;poseEstimateTopic&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/initialpose&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;poseEstimateXDeviation&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;poseEstimateYDeviation&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;poseEstimateThetaDeviation&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.26179939</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;synchronize&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;imageMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">      </span><span class="nt">&quot;followTf&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;base_link&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;globalVariables&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;globalVariable&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;userNodes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">  </span><span class="nt">&quot;playbackConfig&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;speed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;layout&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;direction&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;row&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;first&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;first&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Image!3uaqfl&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;second&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TransformTree!1x6xlz3&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;direction&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;column&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;second&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3D!4h2shil&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</details><p>This layout simultaneously displays LiDAR point cloud, URDF, interaction camera, and TF live data:</p>
+<a class="reference internal image-reference" href="../../_images/foxglove_layout_view.png"><img alt="Display after importing the layout" class="align-center" src="../../_images/foxglove_layout_view.png" style="width: 60%;" />
+</a>
+<p>For more configuration options, see the <a class="reference external" href="https://docs.foxglove.dev/docs">Foxglove documentation</a>.</p>
+</section>
+<section id="id7">
+<h3>Mapping and Relocalization<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>Perception topics such as elevation map and dynamic obstacles depend on mapping and relocalization being ready. Prerequisites:</p>
+<ol class="arabic simple">
+<li><p>The robot must be in stable standing mode.</p></li>
+<li><p>The following apps must be running (they usually start automatically with the system; verify with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">node</span> <span class="pre">list</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">slam</span></code> — Mapping and relocalization</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">map_manager</span></code> — Map management</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">perception</span></code> — Perception</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pnc</span></code> — Planning and control</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">auto_integrated</span></code> — Navigation integration</p></li>
+</ul>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not enter the autonomous development mode in developer mode, otherwise the above apps may not start automatically, resulting in no data on perception topics.</p>
+</div>
+<p>If the prerequisites are not met, the relevant topics will publish no data. You can verify as follows:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check if nodes are running</span>
+ros2<span class="w"> </span>node<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;slam|perception|pnc&quot;</span>
+
+<span class="c1"># Check if topics have data (should show continuous output)</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/perception/grid_map
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id8">
+<h3>Perception Visualization Topics<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Topic Name</p></th>
+<th class="head"><p>Message Type</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>QoS</p></th>
+<th class="head"><p>Frequency</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/perception/debug/left_fisheye_detection_viz</span></code></p></td>
+<td><p><a class="reference external" href="https://docs.ros.org/en/humble/p/sensor_msgs/msg/Image.html"><code class="docutils literal notranslate"><span class="pre">sensor_msgs/Image</span></code></a></p></td>
+<td><p>Left fisheye image instance segmentation visualization (for debugging, to understand what the robot recognizes)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RELIABLE</span></code>+<code class="docutils literal notranslate"><span class="pre">VOLATILE</span></code></p></td>
+<td><p>10Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/perception/debug/obstacle_semantic</span></code></p></td>
+<td><p><a class="reference external" href="https://docs.ros.org/en/humble/p/sensor_msgs/msg/PointCloud2.html"><code class="docutils literal notranslate"><span class="pre">sensor_msgs/PointCloud2</span></code></a></p></td>
+<td><p>Semantic point cloud (obstacle avoidance input; distinguishes traversable / obstacle / pedestrian)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RELIABLE</span></code>+<code class="docutils literal notranslate"><span class="pre">VOLATILE</span></code></p></td>
+<td><p>10Hz</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/perception/grid_map</span></code></p></td>
+<td><p><a class="reference external" href="https://docs.ros.org/en/humble/p/grid_map_msgs/msg/GridMap.html"><code class="docutils literal notranslate"><span class="pre">grid_map_msgs/GridMap</span></code></a></p></td>
+<td><p>Elevation map (terrain traversability; identifies steps / pits / slopes)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RELIABLE</span></code>+<code class="docutils literal notranslate"><span class="pre">VOLATILE</span></code></p></td>
+<td><p>10Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/perception/debug/obstacle_polygon</span></code></p></td>
+<td><p><a class="reference external" href="https://docs.ros.org/en/humble/p/visualization_msgs/msg/MarkerArray.html"><code class="docutils literal notranslate"><span class="pre">visualization_msgs/MarkerArray</span></code></a></p></td>
+<td><p>Dynamic obstacles (dynamic obstacle avoidance; tracks moving people / objects)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RELIABLE</span></code>+<code class="docutils literal notranslate"><span class="pre">VOLATILE</span></code></p></td>
+<td><p>10Hz</p></td>
+</tr>
+</tbody>
+</table>
+<p>All topics QoS: <code class="docutils literal notranslate"><span class="pre">history=keep_last,</span> <span class="pre">depth=10,</span> <span class="pre">reliability=reliable,</span> <span class="pre">durability=volatile</span></code></p>
+<section id="perception-coordinate-system">
+<h4>Coordinate System<a class="headerlink" href="#perception-coordinate-system" title="Link to this heading"></a></h4>
+<p>Robot component frames follow the ROS standard <strong>FLU convention</strong> (X forward, Y left, Z up). See <a class="reference internal" href="../../about_agibot_X2/coordinate_system.html"><span class="std std-doc">Coordinate System</span></a>. This chapter involves two key frames:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Frame</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Characteristics</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">map</span></code></p></td>
+<td><p>Global world frame, established during SLAM mapping</p></td>
+<td><p>Fixed; Z axis points up, x/y in the horizontal plane; used by elevation map and dynamic obstacles</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gravity_aligned_base_link</span></code></p></td>
+<td><p>Robot body frame (gravity-aligned)</p></td>
+<td><p>Translates and rotates with the robot; X axis points forward, Y axis points left, Z axis points up; used by semantic point cloud</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Relationship</strong>: <code class="docutils literal notranslate"><span class="pre">map</span></code> is the fixed world reference frame; <code class="docutils literal notranslate"><span class="pre">gravity_aligned_base_link</span></code> moves with the robot. The robot’s position and orientation in <code class="docutils literal notranslate"><span class="pre">map</span></code> can be queried via the TF transform <code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">→</span> <span class="pre">gravity_aligned_base_link</span></code>, for example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Query the robot&#39;s pose in the global map (translation=position, rotation=orientation)</span>
+ros2<span class="w"> </span>run<span class="w"> </span>tf2_ros<span class="w"> </span>tf2_echo<span class="w"> </span>map<span class="w"> </span>gravity_aligned_base_link
+</pre></div>
+</div>
+<p><strong>Impact on visualization data</strong>:</p>
+<ul class="simple">
+<li><p>Coordinates of topics such as elevation map and dynamic obstacles are relative to <code class="docutils literal notranslate"><span class="pre">map</span></code>; their directions are fixed in the world and do not change with the robot’s heading.</p></li>
+<li><p>Coordinates of the semantic point cloud are relative to <code class="docutils literal notranslate"><span class="pre">gravity_aligned_base_link</span></code>; they change with the robot’s heading (the X axis always points forward).</p></li>
+<li><p>To convert coordinates between the two frames, use TF (<code class="docutils literal notranslate"><span class="pre">tf2_ros</span></code> / <code class="docutils literal notranslate"><span class="pre">tf2_geometry_msgs</span></code>).</p></li>
+</ul>
+</section>
+<section id="id9">
+<h4>Image Instance Segmentation Visualization<a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
+<p>Visualizes instance segmentation results on the left fisheye image, including class names, confidence scores, bounding boxes, and segmentation masks.</p>
+<a class="reference internal image-reference" href="../../_images/viz_segmentation.png"><img alt="Image Instance Segmentation Visualization" class="align-center" src="../../_images/viz_segmentation.png" style="width: 60%;" />
+</a>
+</section>
+<hr class="docutils" />
+<section id="id10">
+<h4>Semantic Point Cloud<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
+<p>Point cloud within the current sensor FOV. <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> is <code class="docutils literal notranslate"><span class="pre">gravity_aligned_base_link</span></code> (robot body frame, X axis points forward, see <a class="reference internal" href="#perception-coordinate-system">Coordinate System</a> above). Colors are used to distinguish semantic categories (BGR values):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Semantic Category</p></th>
+<th class="head"><p>BGR</p></th>
+<th class="head"><p>Color</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Traversable Area</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[237,</span> <span class="pre">177,</span> <span class="pre">32]</span></code></p></td>
+<td><p>Blue<span style="display:inline-block;width:16px;height:16px;background:rgb(32,177,237);border:1px solid #888;vertical-align:middle"></span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Static Obstacle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[126,</span> <span class="pre">47,</span> <span class="pre">142]</span></code></p></td>
+<td><p>Purple<span style="display:inline-block;width:16px;height:16px;background:rgb(142,47,126);border:1px solid #888;vertical-align:middle"></span></p></td>
+</tr>
+<tr class="row-even"><td><p>Pedestrian</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[119,</span> <span class="pre">172,</span> <span class="pre">48]</span></code></p></td>
+<td><p>Green<span style="display:inline-block;width:16px;height:16px;background:rgb(48,172,119);border:1px solid #888;vertical-align:middle"></span></p></td>
+</tr>
+</tbody>
+</table>
+<p>Colors are stored in the <code class="docutils literal notranslate"><span class="pre">rgb</span></code> field of <code class="docutils literal notranslate"><span class="pre">PointCloud2</span></code> (a <code class="docutils literal notranslate"><span class="pre">float32</span></code> bit-cast to <code class="docutils literal notranslate"><span class="pre">uint32</span></code> in <code class="docutils literal notranslate"><span class="pre">0x00RRGGBB</span></code> format). For the unpacking method, see <a class="reference external" href="https://github.com/ros2/common_interfaces/blob/humble/sensor_msgs_py/sensor_msgs_py/point_cloud2.py">ROS2 sensor_msgs_py/point_cloud2.py</a>.</p>
+<a class="reference internal image-reference" href="../../_images/viz_semantic_pointcloud.png"><img alt="Semantic Point Cloud" class="align-center" src="../../_images/viz_semantic_pointcloud.png" style="width: 60%;" />
+</a>
+</section>
+<hr class="docutils" />
+<section id="id11">
+<h4>Elevation Map<a class="headerlink" href="#id11" title="Link to this heading"></a></h4>
+<p>Elevation grid map generated from current sensor input, <code class="docutils literal notranslate"><span class="pre">frame_id</span></code> is <code class="docutils literal notranslate"><span class="pre">map</span></code> (frame origin and orientation are fixed; see <a class="reference internal" href="#perception-coordinate-system">Coordinate System</a> above), resolution 0.05 m, size 8 m × 8 m (160 × 160 cells). The map is a <strong>sliding window</strong> that follows the robot: each frame centers the window on the robot’s position (<code class="docutils literal notranslate"><span class="pre">info.pose.position</span></code> is the robot’s position in <code class="docutils literal notranslate"><span class="pre">map</span></code>), so the robot is always at the center of the map. The actual coverage is approximately ±4 m around the robot; cell data outside the window is discarded. Note that what translates is the map window (visible area), not the coordinate frame itself — cell coordinates are always absolute <code class="docutils literal notranslate"><span class="pre">map</span></code> coordinates and do not change with robot movement. Contains three layers:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Message Type</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">elevation_map</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Cell height value (z in <code class="docutils literal notranslate"><span class="pre">map</span></code> frame, unit m), fused from sensor point clouds frame by frame; unobserved cells are <code class="docutils literal notranslate"><span class="pre">NaN</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">variance_map</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Elevation variance, reflecting the uncertainty of the cell’s height estimate; unobserved cells are <code class="docutils literal notranslate"><span class="pre">NaN</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_map</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Semantic type, takes <code class="docutils literal notranslate"><span class="pre">SemanticType</span></code> enum values: traversable area=<code class="docutils literal notranslate"><span class="pre">1</span></code>, static obstacle=<code class="docutils literal notranslate"><span class="pre">2</span></code>, pedestrian=<code class="docutils literal notranslate"><span class="pre">3</span></code>, other obstacle=<code class="docutils literal notranslate"><span class="pre">4</span></code>; unobserved cells are <code class="docutils literal notranslate"><span class="pre">NaN</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The semantic value of each cell is accumulated from multiple observations: new observations update the cell’s semantic confidence, and cells unobserved for a long time gradually lose confidence. Message parsing uses <code class="docutils literal notranslate"><span class="pre">GridMapRosConverter::fromMessage</span></code>; see the <a class="reference external" href="https://github.com/ANYbotics/grid_map">grid_map_ros official documentation</a>.</p>
+<a class="reference internal image-reference" href="../../_images/viz_elevation_map.png"><img alt="Elevation Map" class="align-center" src="../../_images/viz_elevation_map.png" style="width: 60%;" />
+</a>
+</section>
+<hr class="docutils" />
+<section id="id12">
+<h4>Dynamic Obstacles<a class="headerlink" href="#id12" title="Link to this heading"></a></h4>
+<p>Each obstacle corresponds to 4 markers, distinguished by namespace (<code class="docutils literal notranslate"><span class="pre">ns</span></code>) and type (<code class="docutils literal notranslate"><span class="pre">type</span></code>):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Marker namespace (<code class="docutils literal notranslate"><span class="pre">ns</span></code>)</p></th>
+<th class="head"><p>Type (<code class="docutils literal notranslate"><span class="pre">type</span></code>)</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cylinder</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CYLINDER</span></code> (3)</p></td>
+<td><p>Obstacle center position, stored in <code class="docutils literal notranslate"><span class="pre">marker.pose.position</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arrow</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ARROW</span></code> (0)</p></td>
+<td><p>Obstacle velocity: direction stored in <code class="docutils literal notranslate"><span class="pre">marker.pose.orientation</span></code>, speed magnitude stored in <code class="docutils literal notranslate"><span class="pre">marker.scale.x</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TEXT_VIEW_FACING</span></code> (9)</p></td>
+<td><p>Obstacle ID and speed magnitude, stored in <code class="docutils literal notranslate"><span class="pre">marker.text</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">polygon</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LINE_STRIP</span></code> (4)</p></td>
+<td><p>2D bounding polygon vertices, stored in <code class="docutils literal notranslate"><span class="pre">marker.points</span></code> (last vertex repeats the first to close the polygon)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The 4 markers of each obstacle share the same color, assigned automatically by obstacle ID. This differs from the semantic point cloud, which is colored by category.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">markers</span></code> array of each <code class="docutils literal notranslate"><span class="pre">MarkerArray</span></code> message is constructed in the following order:</p>
+<ol class="arabic simple">
+<li><p>First, 4 markers with <code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">=</span> <span class="pre">DELETEALL</span></code> (3) are appended, one for each of the above namespaces, to clear the previous frame</p></li>
+<li><p>Then, for each obstacle, 4 markers with <code class="docutils literal notranslate"><span class="pre">action</span> <span class="pre">=</span> <span class="pre">ADD</span></code> (0) are appended in order (<code class="docutils literal notranslate"><span class="pre">cylinder</span></code> → <code class="docutils literal notranslate"><span class="pre">arrow</span></code> → <code class="docutils literal notranslate"><span class="pre">text</span></code> → <code class="docutils literal notranslate"><span class="pre">polygon</span></code>) to redraw the current frame</p></li>
+</ol>
+<p>Thus each message contains a complete frame; subscribers can simply replace with the latest frame without cross-frame accumulation. The topic refreshes at 10 Hz. All markers’ <code class="docutils literal notranslate"><span class="pre">header.frame_id</span></code> is <code class="docutils literal notranslate"><span class="pre">map</span></code> (global world frame; see <a class="reference internal" href="#perception-coordinate-system">Coordinate System</a> above), and <code class="docutils literal notranslate"><span class="pre">header.stamp</span></code> is the current frame timestamp. Unlike the elevation map, dynamic obstacle coordinates are absolute <code class="docutils literal notranslate"><span class="pre">map</span></code> coordinates and <strong>do not translate or clip with robot movement</strong> — any obstacle observed by the sensors is placed in <code class="docutils literal notranslate"><span class="pre">map</span></code>; the robot’s position is not encoded in the message (query via TF).</p>
+<p>In the image, the thin cylinders represent obstacle center points (<code class="docutils literal notranslate"><span class="pre">cylinder</span></code> markers), and the outer polygons represent obstacle outlines (<code class="docutils literal notranslate"><span class="pre">polygon</span></code> markers).</p>
+<a class="reference internal image-reference" href="../../_images/viz_dynamic_obstacles.jpg"><img alt="Dynamic Obstacles" class="align-center" src="../../_images/viz_dynamic_obstacles.jpg" style="width: 60%;" />
+</a>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="rsview">
+<h2>RSView Visualization<a class="headerlink" href="#rsview" title="Link to this heading"></a></h2>
+<p>RSView is a LiDAR data visualization tool provided by RoboSense. It displays E1R point cloud data in real time and also supports offline playback from <code class="docutils literal notranslate"><span class="pre">.pcap</span></code> files.</p>
+<section id="id13">
+<h3>Software Features<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Real-time data display over Ethernet</p></li>
+<li><p>Save live data recordings as PCAP files</p></li>
+<li><p>Playback from recorded PCAP files (<code class="docutils literal notranslate"><span class="pre">.pcapng</span></code> format not supported)</p></li>
+<li><p>Multiple visualization modes: distance, time, horizontal angle, reflectivity, laser beam ID, etc.</p></li>
+<li><p>Display point data in table format</p></li>
+<li><p>Export point cloud data as CSV files</p></li>
+<li><p>Distance measurement tool</p></li>
+<li><p>Display multiple consecutive frames of playback data simultaneously</p></li>
+<li><p>Crop display</p></li>
+</ol>
+</section>
+<section id="id14">
+<h3>Install RSView<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p>RSView runs on <strong>Windows 64-bit</strong> and <strong>Ubuntu 18.04 and above</strong>.</p>
+<p>Download the latest version from the RoboSense website: <a class="reference external" href="https://www.robosense.cn/resources-160">https://www.robosense.cn/resources-160</a></p>
+<blockquote>
+<div><p>No installation required; extract the archive and run the executable. Do not use paths containing Chinese characters.</p>
+</div></blockquote>
+</section>
+<section id="id15">
+<h3>Online Mode<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p><strong>On the integrated X2 robot, RSView online mode is unavailable</strong> – use Foxglove / RViz instead to view the point cloud in real time. There are two reasons:</p>
+<ul class="simple">
+<li><p><strong>Unicast</strong>: the E1R point cloud on the robot is unicast, sent only to the robot itself (e.g., <code class="docutils literal notranslate"><span class="pre">10.11.1.1</span></code>); other computers on the same subnet cannot receive this data.</p></li>
+<li><p><strong>Ports occupied</strong>: the MSOP / DIFOP ports (<code class="docutils literal notranslate"><span class="pre">6699</span></code> / <code class="docutils literal notranslate"><span class="pre">7788</span></code>) are exclusively bound by the robot’s HAL driver, so RSView cannot bind to them.</p></li>
+</ul>
+</div>
+<p><strong>The correct way to view the point cloud in real time</strong>: the HAL driver converts the LiDAR UDP data into ROS topics in real time. Simply subscribe in the Foxglove 3D panel (or RViz) – same source data, same real-time performance, zero changes, no disruption to the robot:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/aima/hal/sensor/lidar_chest_front/lidar_pointcloud   # sensor_msgs/PointCloud2
+</pre></div>
+</div>
+<p>See the <strong>Add Panel</strong> / <strong>Import Layout</strong> sections in “Foxglove Visualization” above for usage. For offline analysis of recorded data only, see “Offline Playback (PCAP files)” below.</p>
+</section>
+<section id="id16">
+<h3>Offline Playback<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Capture packets on the LiDAR network interface using <code class="docutils literal notranslate"><span class="pre">dumpcap</span></code>:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>dumpcap<span class="w"> </span>-i<span class="w"> </span>sensor0<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;udp port 6699 or udp port 7788&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-w<span class="w"> </span>~/lidar_capture.pcap
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>In RSView, select <strong>File → Open PCAP File</strong> from the top-left menu, choose the recorded <code class="docutils literal notranslate"><span class="pre">.pcap</span></code> file, and select the corresponding sensor type for playback.</p></li>
+</ol>
+<a class="reference internal image-reference" href="../../_images/rsview.png"><img alt="RSView offline playback" class="align-center" src="../../_images/rsview.png" style="width: 60%;" />
+</a>
+</section>
+</section>
+<hr class="docutils" />
+<section id="rviz">
+<h2>RViz Visualization<a class="headerlink" href="#rviz" title="Link to this heading"></a></h2>
+<p>RViz subscribes to robot topics directly via DDS, enabling real-time observation of the robot model, motion behavior, TF, LiDAR point cloud, maps, and more.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>RViz relies on direct DDS network connectivity and <strong>currently only supports wired connections</strong> (no VPN / wireless). See <a class="reference internal" href="../../quick_start/prerequisites.html#network-connection"><span class="std std-ref">Network Connection</span></a> for network port configuration.</p>
+</div>
+<p>After completing the wired connection per <a class="reference internal" href="../../quick_start/prerequisites.html#network-connection"><span class="std std-ref">Network Connection</span></a> and setting <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> to match the robot, launch RViz2:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+rviz2
+</pre></div>
+</div>
+<p>TF, LiDAR point cloud, maps, motion behavior, etc. are all subscribed directly via DDS with no additional publishing required. <strong>To view the URDF (robot model)</strong>, open a separate terminal and publish <code class="docutils literal notranslate"><span class="pre">robot_description</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>install/local_setup.bash
+ros2<span class="w"> </span>run<span class="w"> </span>robot_state_publisher<span class="w"> </span>robot_state_publisher<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ros-args<span class="w"> </span>-p<span class="w"> </span>robot_description:<span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>
+<span class="w">      </span>sed<span class="w"> </span><span class="s2">&quot;s#filename=\&quot;\\./meshes/#filename=\&quot;file://</span><span class="nv">$URDF_DIR</span><span class="s2">/meshes/#g&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span><span class="s2">&quot;</span><span class="nv">$URDF_DIR</span><span class="s2">/x2_ultra.urdf&quot;</span>
+<span class="w">    </span><span class="k">)</span><span class="s2">&quot;</span><span class="w">  </span><span class="c1"># Replace $URDF_DIR with the actual URDF file path</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id17">
+<h2>System Status, Logs, and Communication Visualization<a class="headerlink" href="#id17" title="Link to this heading"></a></h2>
+<p>A robot debugging TUI tool. SSH-friendly, no GUI required. A unified menu-driven Textual app that consolidates the most commonly viewed debugging information on-site, without depending on RViz / Foxglove – works in a plain terminal.</p>
+<section id="id18">
+<h3>Key Features<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>System Status Dashboard (dash)</strong></p>
+<p>Five real-time panels showing the status of the five major subsystems:</p>
+<ul class="simple">
+<li><p>MC Action: current motion behavior (e.g., <code class="docutils literal notranslate"><span class="pre">STAND_DEFAULT</span></code> / <code class="docutils literal notranslate"><span class="pre">LOCOMOTION_DEFAULT</span></code>) and running / transition status</p></li>
+<li><p>System: SystemState business status (e.g., <code class="docutils literal notranslate"><span class="pre">IN_READY</span></code> / <code class="docutils literal notranslate"><span class="pre">IN_MOVE</span></code>)</p></li>
+<li><p>Faults / HDS: active diagnostic codes, alert codes, post-proc signal count, and the most recent code</p></li>
+<li><p>PMU / Battery: PMU temperature, Orin voltage / current, battery capacity, error bits</p></li>
+<li><p>Orin: Jetson Orin CPU / GPU / MEM / temperature, published by a separate orin-monitor process</p></li>
+</ul>
+</li>
+<li><p><strong>Log Aggregation (logs)</strong></p>
+<p>Consolidates multiple log sources into a single TUI page with real-time viewing, historical queries, and filtering:</p>
+<ul class="simple">
+<li><p>ROS 2 node logs: <code class="docutils literal notranslate"><span class="pre">~/.ros/log/&lt;latest_session&gt;/</span></code> (default source; skip with <code class="docutils literal notranslate"><span class="pre">--no-ros</span></code>)</p></li>
+<li><p>Other log files: add with <code class="docutils literal notranslate"><span class="pre">--add-path</span> <span class="pre">FILE</span></code></p></li>
+<li><p>Optional subscription: <code class="docutils literal notranslate"><span class="pre">/rosout</span></code> (<code class="docutils literal notranslate"><span class="pre">--rosout</span></code>, real-time mode only)</p></li>
+<li><p>Automatically parses multiple timestamp formats and normalizes time zones</p></li>
+<li><p>Supports queries such as <code class="docutils literal notranslate"><span class="pre">--since</span> <span class="pre">10m</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;yesterday</span> <span class="pre">18:00&quot;</span></code>, and absolute timestamps</p></li>
+<li><p>Supports a filter DSL, e.g., <code class="docutils literal notranslate"><span class="pre">level&gt;=WARN</span> <span class="pre">node~=slam</span> <span class="pre">connect</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Communication Visualization (comm)</strong></p>
+<p>Displays topics / services in the current ROS graph; hidden topics are filtered by default, consistent with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code>. Supports on-demand frequency measurement for selected topics with zero subscription overhead at startup and automatic QoS matching to the publisher.</p>
+</li>
+<li><p><strong>Faults / HDS (faults)</strong></p>
+<p>Dedicated screen for the health diagnostics system:</p>
+<ul class="simple">
+<li><p>Live: real-time display of Diag / Alert / PostProc data</p></li>
+<li><p>History: query historical faults via <code class="docutils literal notranslate"><span class="pre">GetHdsEventHistory</span></code>, with filtering by time window, state, and diagnostic code, plus pagination</p></li>
+</ul>
+</li>
+<li><p><strong>Orin Monitor Publisher (orin-monitor)</strong></p>
+<p>An independent ROS 2 node that collects Jetson Orin resource metrics (CPU / GPU / MEM / temperature, etc.) and publishes them as <code class="docutils literal notranslate"><span class="pre">diagnostic_msgs/DiagnosticArray</span></code> to <code class="docutils literal notranslate"><span class="pre">/orin/stats</span></code>. Collection is based on psutil + tegrastats; data can be consumed by dash, bag recording, or other nodes.</p>
+</li>
+</ul>
+<p>Unified entry: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">robotop</span> <span class="pre">robotop</span></code> without arguments opens the menu; use arrow keys to select a screen, Enter to enter, <code class="docutils literal notranslate"><span class="pre">q</span></code> in a sub-screen returns to the menu, <code class="docutils literal notranslate"><span class="pre">q</span></code> in the menu exits, <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> force-quits from anywhere. Direct subcommands are also available: <code class="docutils literal notranslate"><span class="pre">robotop</span> <span class="pre">dash</span></code> / <code class="docutils literal notranslate"><span class="pre">robotop</span> <span class="pre">logs</span> <span class="pre">--since</span> <span class="pre">1h</span></code>, etc.</p>
+</section>
+<section id="id19">
+<h3>Installation<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<p>The workspace dependencies already include <code class="docutils literal notranslate"><span class="pre">aimdk_msgs</span></code>, <code class="docutils literal notranslate"><span class="pre">rclpy</span></code>, and <code class="docutils literal notranslate"><span class="pre">diagnostic_msgs</span></code>. Install the runtime Python packages to the user directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>typer<span class="w"> </span>textual<span class="w"> </span>dateparser
+</pre></div>
+</div>
+<p>Build:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/aimdk
+colcon<span class="w"> </span>build<span class="w"> </span>--packages-select<span class="w"> </span>robotop
+<span class="nb">source</span><span class="w"> </span>~/aimdk/install/setup.bash
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>Note</strong>: the <code class="docutils literal notranslate"><span class="pre">dash</span></code> Orin card requires a separate <code class="docutils literal notranslate"><span class="pre">orin_monitor_node</span></code> running in the background to publish <code class="docutils literal notranslate"><span class="pre">/orin/stats</span></code>; otherwise it will show stale:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>orin_monitor_node
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="id20">
+<h3>Command Overview<a class="headerlink" href="#id20" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">robotop</span></code> or <code class="docutils literal notranslate"><span class="pre">robotop</span> <span class="pre">menu</span></code></p></td>
+<td><p>Top-level menu, unified entry point</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">robotop</span> <span class="pre">dash</span></code></p></td>
+<td><p>System status panel (MC / System / Faults / PMU / Orin)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">robotop</span> <span class="pre">logs</span></code></p></td>
+<td><p>Aggregate ROS / app logs, real-time or historical</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">robotop</span> <span class="pre">comm</span></code></p></td>
+<td><p>Topic / service listing + on-demand frequency measurement</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">robotop</span> <span class="pre">faults</span></code></p></td>
+<td><p>HDS diagnostics / alerts live table; <code class="docutils literal notranslate"><span class="pre">--history</span></code> uses GetHdsEventHistory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">robotop</span> <span class="pre">orin-monitor</span></code></p></td>
+<td><p>Publish <code class="docutils literal notranslate"><span class="pre">/orin/stats</span></code> (<code class="docutils literal notranslate"><span class="pre">diagnostic_msgs/DiagnosticArray</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w">                          </span><span class="c1"># Enter menu (recommended)</span>
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>&lt;subcmd&gt;<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w">       </span><span class="c1"># Go directly to a screen</span>
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>orin_monitor_node<span class="w">                </span><span class="c1"># Standalone node, suitable for systemd</span>
+</pre></div>
+</div>
+</section>
+<section id="dash">
+<h3>dash – System Status<a class="headerlink" href="#dash" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>dash
+</pre></div>
+</div>
+<p>Five cards:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Card</p></th>
+<th class="head"><p>Data Source</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MC Action</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/GetMcAction</span></code></p></td>
+<td><p>Current MC mode + status (RUNNING / TRANSITION / IDLE)</p></td>
+</tr>
+<tr class="row-odd"><td><p>System</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/GetSystemState</span></code></p></td>
+<td><p>Business status name (IN_READY / IN_MOVE, etc.)</p></td>
+</tr>
+<tr class="row-even"><td><p>Faults / HDS</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/aima/hds/{diag_code_list,alert_code_list,post_proc/signal}</span></code></p></td>
+<td><p>Active diag / alert count + most recent code</p></td>
+</tr>
+<tr class="row-odd"><td><p>PMU / Battery</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/aima/hal/pmu/state</span></code></p></td>
+<td><p>PMU temperature, voltage / current, battery capacity, error bits</p></td>
+</tr>
+<tr class="row-even"><td><p>Orin</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/orin/stats</span></code></p></td>
+<td><p>Requires orin_monitor_node to be running first</p></td>
+</tr>
+</tbody>
+</table>
+<p>Keys: <code class="docutils literal notranslate"><span class="pre">q</span></code> returns to menu, <code class="docutils literal notranslate"><span class="pre">r</span></code> refreshes immediately, <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> force-quits. A card showing <code class="docutils literal notranslate"><span class="pre">[stale]</span></code> indicates the corresponding data source is not connected.</p>
+</section>
+<section id="logs">
+<h3>logs – Log Aggregation<a class="headerlink" href="#logs" title="Link to this heading"></a></h3>
+<p><strong>Real-time (default)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>logs<span class="w"> </span>--follow
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>--rosout<span class="w">                          </span><span class="c1"># Add /rosout subscription</span>
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>--add-path<span class="w"> </span>~/.aima/log/aima.log<span class="w">   </span><span class="c1"># Add AIMA logs</span>
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>--no-ros<span class="w">                          </span><span class="c1"># Skip ROS session log source</span>
+</pre></div>
+</div>
+<p>Default source: the latest <code class="docutils literal notranslate"><span class="pre">.log</span></code> file in the most recent ROS session (<code class="docutils literal notranslate"><span class="pre">~/.ros/log/&lt;latest_session&gt;/&lt;latest&gt;.log</span></code>). Other logs such as AIMA and AIMRT must be explicitly added with <code class="docutils literal notranslate"><span class="pre">--add-path</span></code>.</p>
+<p><strong>Historical Queries</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>logs<span class="w"> </span>--since<span class="w"> </span>1h
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>logs<span class="w"> </span>--since<span class="w"> </span>7d<span class="w"> </span>--level<span class="w"> </span>WARN
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>logs<span class="w"> </span>--since<span class="w"> </span><span class="s2">&quot;2026-06-04 14:00&quot;</span><span class="w"> </span>--until<span class="w"> </span><span class="s2">&quot;2026-06-04 16:00&quot;</span>
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>logs<span class="w"> </span>--since<span class="w"> </span>30m<span class="w"> </span>--grep<span class="w"> </span><span class="s2">&quot;fall&quot;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--since</span></code> / <code class="docutils literal notranslate"><span class="pre">--until</span></code> support: relative (<code class="docutils literal notranslate"><span class="pre">30s</span></code> / <code class="docutils literal notranslate"><span class="pre">10m</span></code> / <code class="docutils literal notranslate"><span class="pre">1h</span></code> / <code class="docutils literal notranslate"><span class="pre">2d</span></code>), <code class="docutils literal notranslate"><span class="pre">now</span></code>, natural language (<code class="docutils literal notranslate"><span class="pre">&quot;yesterday</span> <span class="pre">18:00&quot;</span></code>), and absolute timestamps (<code class="docutils literal notranslate"><span class="pre">&quot;2026-06-04</span> <span class="pre">14:00&quot;</span></code>).</p>
+<p><strong>TUI Key Bindings</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td><p>Enter the top filter input field</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Esc</span></code></p></td>
+<td><p>Exit the filter field and return to the log area</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Enter</span></code></p></td>
+<td><p>Apply the current filter</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ctrl+L</span></code></p></td>
+<td><p>Clear screen</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
+<td><p>Quit</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Filter DSL</strong>: top input field, space-separated, all terms must match.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Expression</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">connect</span></code></p></td>
+<td><p>Message contains both “error” and “connect” (case-insensitive)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">level=ERROR</span></code></p></td>
+<td><p>Level exactly equals ERROR</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">level&gt;=WARN</span></code></p></td>
+<td><p>WARN and above (DEBUG &lt; INFO &lt; WARN &lt; ERROR &lt; FATAL)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">node~=slam</span></code></p></td>
+<td><p>Source contains “slam”</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">source~=aima</span></code></p></td>
+<td><p>Same as above (alias for <code class="docutils literal notranslate"><span class="pre">node~=</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="faults-hds">
+<h3>faults – HDS Faults<a class="headerlink" href="#faults-hds" title="Link to this heading"></a></h3>
+<p><strong>Live (default)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>faults
+</pre></div>
+</div>
+<p>Three tabs correspond to: Diag (<code class="docutils literal notranslate"><span class="pre">/aima/hds/diag_code_list</span></code>), Alert (<code class="docutils literal notranslate"><span class="pre">/aima/hds/alert_code_list</span></code>), PostProc (<code class="docutils literal notranslate"><span class="pre">/aima/hds/post_proc/signal</span></code>).</p>
+<p><strong>History</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>faults<span class="w"> </span>--history<span class="w"> </span>--since<span class="w"> </span>1h
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>faults<span class="w"> </span>--history<span class="w"> </span>--since<span class="w"> </span>1d<span class="w"> </span>--state<span class="w"> </span>active
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>faults<span class="w"> </span>--history<span class="w"> </span>--diag-code<span class="w"> </span>0x6300000001
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>faults<span class="w"> </span>--history<span class="w"> </span>--alert-code<span class="w"> </span>battery_low<span class="w"> </span>--asc
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--since</span></code> / <code class="docutils literal notranslate"><span class="pre">--until</span></code></p></td>
+<td><p>Time window, same parsing rules as logs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--state</span> <span class="pre">all/active/recovered</span></code></p></td>
+<td><p>State filter</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--diag-code</span> <span class="pre">N</span></code></p></td>
+<td><p>Filter by diagnostic code (repeatable)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--alert-code</span> <span class="pre">STR</span></code></p></td>
+<td><p>Filter by alert string (repeatable)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--limit</span> <span class="pre">N</span></code></p></td>
+<td><p>Maximum entries returned (default 200)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--asc</span></code></p></td>
+<td><p>Chronological order (default: newest first)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="comm">
+<h3>comm – Communication Visualization<a class="headerlink" href="#comm" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>comm<span class="w">                    </span><span class="c1"># Same as ros2 topic list by default</span>
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>robotop<span class="w"> </span>comm<span class="w"> </span>--include-hidden<span class="w">   </span><span class="c1"># Show all, including _* hidden paths</span>
+</pre></div>
+</div>
+<p>Two tabs: Topics (columns M / topic / type / pub / sub / hz / count) and Services (columns service / type).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">m</span></code></p></td>
+<td><p>Toggle frequency measurement: start subscribing + counting / stop and destroy subscription</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">M</span></code></p></td>
+<td><p>Stop frequency measurement for all topics at once</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td><p>Enter the top filter bar (substring match on name or type)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Esc</span></code></p></td>
+<td><p>Exit filter and return to the table</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">r</span></code></p></td>
+<td><p>Re-enumerate immediately</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">q</span></code></p></td>
+<td><p>Quit</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="orin-monitor-orin-publisher">
+<h3>orin-monitor – Orin Resource Publisher<a class="headerlink" href="#orin-monitor-orin-publisher" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>orin_monitor_node<span class="w">               </span><span class="c1"># 1 Hz, default</span>
+ros2<span class="w"> </span>run<span class="w"> </span>robotop<span class="w"> </span>orin_monitor_node<span class="w"> </span>--rate<span class="w"> </span><span class="m">2</span><span class="w">      </span><span class="c1"># 2 Hz</span>
+</pre></div>
+</div>
+<p>Collection is based on psutil + tegrastats. Published to <code class="docutils literal notranslate"><span class="pre">/orin/stats</span></code> as <code class="docutils literal notranslate"><span class="pre">diagnostic_msgs/msg/DiagnosticArray</span></code>. Keys include: <code class="docutils literal notranslate"><span class="pre">cpu_pct_avg</span></code>, <code class="docutils literal notranslate"><span class="pre">cpu_cores</span></code>, <code class="docutils literal notranslate"><span class="pre">cpu_pct_core_0..N</span></code>, <code class="docutils literal notranslate"><span class="pre">gpu_pct</span></code>, <code class="docutils literal notranslate"><span class="pre">mem_used_mb</span></code>, <code class="docutils literal notranslate"><span class="pre">mem_total_mb</span></code>, <code class="docutils literal notranslate"><span class="pre">mem_pct</span></code>, <code class="docutils literal notranslate"><span class="pre">temp_cpu</span></code>, <code class="docutils literal notranslate"><span class="pre">temp_gpu</span></code>, <code class="docutils literal notranslate"><span class="pre">temp_thermal</span></code>, <code class="docutils literal notranslate"><span class="pre">power_total_mw</span></code>.</p>
+<p>Persistent operation (tmux):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tmux<span class="w"> </span>new<span class="w"> </span>-d<span class="w"> </span>-s<span class="w"> </span>orin<span class="w"> </span><span class="s1">&#39;source /opt/ros/humble/setup.bash &amp;&amp; source ~/aimdk/install/setup.bash &amp;&amp; ros2 run robotop orin_monitor_node&#39;</span>
+<span class="c1"># View output: tmux attach -t orin  (Ctrl-b d to detach without killing the process)</span>
+<span class="c1"># Stop: tmux kill-session -t orin</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="navigation.html" class="btn btn-neutral float-left" title="5.5.3 Navigation (Optional)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../system_state/index.html" class="btn btn-neutral float-right" title="5.6 System Modes and Developer Modes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025 Shanghai AgiBot Innovation Technology Co.,Ltd. All Rights Reserved.</p>
+  </div>
+
+  <div role="contentinfo" class="beian"><p>
+	<a href="https://beian.miit.gov.cn" target="_blank">沪ICP备2023019007号-2</a><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=31011502401815" target="_blank"><img with="16" height="16" src=../../_static/beian-icon.png alt="beian"></img>沪公网安备31011502401815号</a></p></div>
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

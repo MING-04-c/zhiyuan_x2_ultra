@@ -1,0 +1,1137 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5.5.3 导航（选装） &mdash; AimDK_X2 1.1.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/tippy.css?v=c6278a58" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=636b8ff5" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/all.min.css?v=4b521257" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=96d012e1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/zh_search_splitter.js?v=6ac4cd0d"></script>
+      <script src="../../_static/js/code_highlight.js?v=990330ad"></script>
+      <script src="../../_static/translations.js?v=beaddf03"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script defer="defer" src="../../_static/js/@popperjs/core@2?v=a8c9358f"></script>
+      <script defer="defer" src="../../_static/js/tippy.js@6?v=37ef8ba7"></script>
+      <script defer="defer" src="../../_static/tippy/Interface/perception/navigation.5d165711-9f64-4967-8d29-28fc51eddf08.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="5.5.4 数据可视化" href="visualization.html" />
+    <link rel="prev" title="5.5.2 SLAM（选装）" href="SLAM.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AimDK_X2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../about_agibot_X2/index.html">1 <i class='fa-brands fa-bilibili'></i> 关于 AgiBot X2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/part_name.html">1.1 产品简介</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/part_name.html#x2-ultra">1.1.1 旗舰版（X2 Ultra）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/part_name.html#x2-edu">1.1.2 X2 EDU（人人造版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/part_name.html#x2-ultra-new-version">1.1.3 旗舰焕新版（X2 Ultra(new version)）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/robot_specifications.html">1.2 机器人具体参数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/robot_specifications.html#x2">1.2.1 X2 系列参数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/onboard_computer.html">1.3 计算单元</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/onboard_computer.html#id2">1.3.1 标配计算单元</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/onboard_computer.html#id3">1.3.2 开发计算单元具体参数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html">1.4 用户调试接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html#x2-ultra">1.4.1 X2 Ultra（旗舰版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html#x2-ultra-new-version">1.4.2 X2 Ultra(new version)（旗舰焕新版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html#x2-edu">1.4.3 X2 EDU（人人造版）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/SDK_interface.html">1.5 二次开发接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html">1.6 灵犀X2 传感器说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id1">1.6.1 传感器能力及视场角示意图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id2">1.6.2 传感器具体参数</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id3">激光雷达</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#rgbd">RGBD摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#rgb">前视双目RGB摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id4">前视交互RGB摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id5">后视RGB摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id6">触摸传感器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#imu">独立惯性传感器（IMU）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#gnss">GNSS模块</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html">1.7 关节活动范围说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id2">1.7.1 手臂可保证活动空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id3">1.7.2 腿部可保证活动空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id4">1.7.3 头部可保证活动空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id5">1.7.4 腰部活动空间</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/coordinate_system.html">1.8 坐标系</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/coordinate_system.html#urdf">1.8.1 URDF 与出厂标定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/coordinate_system.html#factory-calibration">1.8.2 出厂标定参数</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation_guide/index.html">2 <i class='fa-regular fa-map'></i> 操作指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/start_up_guide.html">2.1 开机指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/start_up_guide.html#sdk">2.1.1 吊起开机（需移位机）(SDK推荐使用)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/start_up_guide.html#id2">2.1.2 平躺站起开机（无需移位机）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/start_up_guide.html#id3">2.1.3 坐下站起开机（无需移位机）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/robot_connection.html">2.2 机器人手机APP连接（Agibot Go APP）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/robot_connection.html#id1">2.2.1 下载地址</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/robot_connection.html#ios">iOS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/robot_connection.html#android">Android</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/robot_connection.html#id2">操作步骤</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/remote_controller.html">2.3 遥控手柄连接</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/remote_controller.html#id2">2.3.1 操作步骤</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/shutdown.html">2.4 关机指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/shutdown.html#id2">2.4.1 辅助躺下机器人（无需移位机）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-1">Step 1: 进入站姿预备模式（位控站立）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-2">Step 2: 平躺机器人</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-3">Step 3: 进入零力矩模式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-5">Step 5：将机器人按图示指引装箱</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/shutdown.html#id3">2.4.2 坐下关机（无需移位机）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id4">Step 1：遥控机器人坐下</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id5">Step 2：进入零力矩模式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id6">Step 3：关机</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id7">Step 4: 将机器人按图示指引装箱</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_sdk/index.html">3 <i class='fa fa-cloud-arrow-down'></i> 获取SDK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick_start/index.html">4 <i class='fa fa-rocket'></i> 快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/prerequisites.html">4.1 阅读用户使用指南，熟悉相关术语及安全注意事项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/prerequisites.html#id2">4.2 选择开发模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#sdk">4.2.1 开发计算单元直接使用 SDK（快速上手，仅旗舰版 / 旗舰焕新版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#id3">4.2.2 开发计算单元上使用容器开发（推荐，仅旗舰版 / 旗舰焕新版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#id4">4.2.3 上位机/外接算力包 + 跨机组网</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/prerequisites.html#network-connection">4.3 网络连接</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#x2-ultra-x2-ultra-new-version">4.3.1 X2 Ultra 旗舰版 / X2 Ultra(new version) 旗舰焕新版</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#x2-edu">4.3.2 X2 EDU 人人造版</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/container_dev.html">4.4 在容器中开发</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id2">4.4.1 准备文件</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#id3">构建前必查：镜像源可达性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#etc-subgid">构建前必查：<code class="docutils literal notranslate"><span class="pre">/etc/subgid</span></code> 尾随空格</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#dockerfile">Dockerfile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#run-sh">run.sh</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id4">4.4.2 构建镜像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id5">4.4.3 启动容器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id6">4.4.4 进入容器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id7">4.4.5 构建并运行</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/run_example.html">4.5 首次运行前：构建 SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/run_example.html#aimdk-run">4.6 运行一个代码示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/run_example.html#id1">4.6.1 获取机器人的当前状态</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/run_example.html#id2">4.6.2 控制机器人挥手</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/code_sample.html">4.7 代码编写</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id2">4.7.1 项目概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#sdk">4.7.2 在现有SDK工作空间中添加示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id3">了解现有结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#python">添加新的Python示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id4">4.7.3 编写控制代码</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id5">创建机器人控制类</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id6">添加主程序入口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id7">注册到构建系统</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id8">4.7.4 构建与运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id9">构建项目</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id10">运行项目</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id11">4.7.5 代码解析</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id12">机器人控制类</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id13">4.7.6 扩展与优化</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id14">添加更多动作和交互</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id15">添加参数配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id16">添加错误处理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id17">添加更多交互功能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id18">4.7.7 遇到问题时排查解决</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id19">4.7.8 下一步学习</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id20">4.7.9 小结</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">5 <i class='fa fa-plug'></i> 接口说明</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../control_mod/index.html">5.1 控制模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/modeswitch.html">5.1.1 运动模式切换</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id3">查询运动模式服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id4">设置运动模式服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id5">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id6">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/locomotion.html">5.1.2 走跑控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id2">控制功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id3">走跑控制话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id5">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id6">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/MC_control.html">5.1.3 MC控制信号设置</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id1">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id2">系统预置的输入源</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id3">仲裁流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id4">输入源管理服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id5">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id6">注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/mc_status.html">5.1.4 运控状态查询</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/mc_status.html#id2">运控状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/mc_status.html#id3">状态字段说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/upper_body_control.html">5.1.5 上肢控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id2">话题接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id3">关节索引</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id4">使用流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id5">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/preset_motion.html">5.1.6 预设动作控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id2">预设动作控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id3">预设动作状态查询服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#priority-protection">预设动作的优先级与打断机制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id4">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id5">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/linkcraft.html">5.1.7 灵创动作</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/linkcraft.html#linkcraft">关于 LinkCraft</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/linkcraft.html#id2">接口说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/linkcraft.html#id3">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/endeffector.html">5.1.8 末端执行器控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id2">控制方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id3">底层控制接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id6">手部状态信息话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id7">查询手部类型服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id8">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id9">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/joint_control.html">5.1.9 关节控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id2">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id5">关节控制话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id6">关节状态查询服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id7">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id8">安全注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../interactor/index.html">5.2 交互模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../interactor/voice.html">5.2.1 语音控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id2">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id6">音量控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id7">语音合成服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id8">音频文件播放服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#audio-playback-raw">音频流播放功能集</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#mic-receiver-vad">MIC音频流采集话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id9">麦克风控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id10">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/voice.html#id11">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../interactor/screen.html">5.2.2 屏幕控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id3">表情播放状态查询话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id4">表情播放服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id5">视频播放服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id6">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/screen.html#id7">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../interactor/lights.html">5.2.3 灯带控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/lights.html#id2">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/lights.html#id3">灯带控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/lights.html#led-state-topic">灯带状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/lights.html#id5">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../interactor/linksoul.html">5.2.4 灵心云交互</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/linksoul.html#linksoul">关于 LinkSoul</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/linksoul.html#id2">技术架构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interactor/linksoul.html#id3">使用步骤</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../FASM/index.html">5.3 故障与系统管理模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../FASM/fault.html">5.3.1 故障处理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id3">话题接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id6">服务接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id8">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../FASM/sudo.html">5.3.2 权限管理 （待上线）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FASM/diag_codes.html">5.3.3 诊断码参考表</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id2">如何使用本表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id3">告警级别说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#robot-sig">后处理信号（robot_sig）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id4">高危故障速览</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id6">PDU（驱动控制单元）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id9">健康管理模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#ecat-ethercat">硬件抽象层（ECAT，EtherCAT 关节控制）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id10">感知模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id11">硬件抽象层（传感器）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#slam">SLAM 模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id12">导航模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id13">运控模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id14">交互模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id15">状态管理模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id16">建图模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id17">定位模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id18">硬件抽象层（电源）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../hal/index.html">5.4 硬件抽象模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../hal/sensor.html">5.4.1 传感器接口</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id6">标准传感器消息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#imu">IMU话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id7">头部触摸状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#rgb">后视RGB相机话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#stereo-camera-topics">双目相机话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#interface-rgbd-camera">深度相机话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#interface-lidar">Lidar话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#gnss">GNSS话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id8">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id9">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../hal/pmu.html">5.4.2 电源管理单元 (PMU)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../hal/pmu.html#id1">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/pmu.html#id5">电源管理话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/pmu.html#id6">安全注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">5.5 感知模块（选装）</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="vision.html">5.5.1 视觉(待开放)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SLAM.html">5.5.2 SLAM（选装）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="SLAM.html#id1">地图构建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SLAM.html#id2">地图获取</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SLAM.html#id3">重定位</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SLAM.html#map-params-lookup">地图标识与坐标的获取</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SLAM.html#id5">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">5.5.3 导航（选装）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">导航任务话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">接口说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nav-coordinate-conversion">坐标转换</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="visualization.html">5.5.4 数据可视化</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="visualization.html#foxglove">Foxglove 可视化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="visualization.html#rsview">RSView 可视化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="visualization.html#rviz">RViz 可视化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="visualization.html#id17">系统状态、日志、通信可视化</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../system_state/index.html">5.6 系统模式与开发者模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id2">5.6.1 查询系统状态</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../system_state/index.html#id3">系统状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../system_state/index.html#id4">查询系统模式服务</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id5">5.6.2 进入开发者模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id6">5.6.3 编程示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id7">5.6.4 技术细节</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id8">5.6.5 安全注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../example/index.html">6 <i class='fa fa-code'></i> 示例代码</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../example/Python.html">6.1 Python接口使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-migrate-system-state">6.1.1 进入开发者模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-mc-action">6.1.2 获取机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-set-mc-action">6.1.3 设置机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-preset-motion">6.1.4 设置机器人动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-hand-control">6.1.5 夹爪控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-omnihand-control">6.1.6 灵巧手控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-omnihand-touch">6.1.7 灵巧手触觉数据（T2.1支持）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-set-mc-input-source">6.1.8 注册二开输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-mc-input-source">6.1.9 获取当前输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-locomotion">6.1.10 机器人走跑控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-motocontrol">6.1.11 关节电机控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-joint-control">机器人关节控制示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-keyboard">6.1.12 键盘控制机器人</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-take-photo">6.1.13 拍照</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-cameras">6.1.14 相机推流示例集</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-echo-camera-rgbd">深度相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-echo-camera-stereo">双目相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-echo-camera-head-rear">头部后置单目相机数据订阅</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-head-touch-sensor">6.1.15 头部触摸传感器数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-lidar-data">6.1.16 激光雷达数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-imu-data">6.1.17 IMU数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-video">6.1.18 播放视频</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-audio">6.1.19 音频文件播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-tts">6.1.20 TTS (文字转语音)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-mic-receiver">6.1.21 麦克风数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-mic-raw-receiver">6.1.22 麦克风原始流式数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-mic-source">6.1.23 获取当前麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-set-mic-source">6.1.24 切换麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-audio-stream">6.1.25 原始流式音频播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-emoji">6.1.26 表情控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-slam">6.1.27 地图构建</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-relocate">6.1.28 使用地图进行重定位</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-map">6.1.29 获取已存储的地图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-navigation">6.1.30 导航</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-linkcraft-action">6.1.31 播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-linkcraft-action-multi">6.1.32 群控播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-lights">6.1.33 LED灯带控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-gnss-data">6.1.34 GNSS定位数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-upper-body-control">6.1.35 上肢控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-hds-diagnostics">6.1.36 订阅 HDS 诊断信息 / 查询历史事件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../example/Cpp.html">6.2 C++接口使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-migrate-system-state">6.2.1 进入开发者模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-mc-action">6.2.2 获取机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-set-mc-action">6.2.3 设置机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-preset-motion">6.2.4 设置机器人动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-hand-control">6.2.5 夹爪控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-omnihand-control">6.2.6 灵巧手控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-omnihand-touch">6.2.7 灵巧手触觉数据（T2.1支持）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-set-mc-input-source">6.2.8 注册二开输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-mc-input-source">6.2.9 获取当前输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-locomotion">6.2.10 机器人走跑控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-motocontrol">6.2.11 关节电机控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-joint-control">机器人关节控制示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-keyboard">6.2.12 键盘控制机器人</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-take-photo">6.2.13 拍照</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-cameras">6.2.14 相机推流示例集</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-camera-rgbd">深度相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-camera-stereo">双目相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-camera-head-rear">头部后置单目相机数据订阅</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-head-touch-sensor">6.2.15 头部触摸传感器数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-lidar-data">6.2.16 激光雷达数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-imu-data">6.2.17 IMU数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-video">6.2.18 播放视频</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-audio">6.2.19 音频文件播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-tts">6.2.20 TTS (文字转语音)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-mic-receiver">6.2.21 麦克风数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-mic-raw-receiver">6.2.22 麦克风原始流式数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-mic-source">6.2.23 获取当前麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-set-mic-source">6.2.24 切换麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-audio-stream">6.2.25 原始流式音频播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-emoji">6.2.26 表情控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-slam">6.2.27 地图构建</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-relocate">6.2.28 使用地图进行重定位</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-map">6.2.29 获取已存储的地图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-navigation">6.2.30 导航</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-linkcraft-action">6.2.31 播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-linkcraft-action-multi">6.2.32 群控播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-lights">6.2.33 LED灯带控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-gnss-data">6.2.34 GNSS定位数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-upper-body-control">6.2.35 上肢控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-hds-diagnostics">6.2.36 订阅 HDS 诊断信息 / 查询历史事件</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq/index.html">7 <i class='fa-regular fa-circle-question'></i> FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq/temp_works.html">8 <i class='fa fa-gears'></i> 特殊过渡方案声明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../faq/temp_works.html#agent-only-voice">8.1 关闭 X2 自带的交互能力，开发您自己的语音系统</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../faq/temp_works.html#id2">8.1.1 临时关闭内置交互系统操作步骤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../faq/temp_works.html#id3">8.1.2 恢复内置交互系统操作步骤</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../faq/temp_works.html#v0-7-xmcaction">8.2 机器人运动状态精简，v0.7.x及之前的部分McAction状态码不再支持</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../end_notes.html">9 <i class='fa fa-triangle-exclamation'></i> 二次开发边界与声明</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sim_rl/index.html"><i class='fa fa-laptop-code'></i> 仿真与强化学习</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../rl_index.html">X2 RL Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../rl_contents.html">1 使用说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id2">1.1 环境依赖</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id3">1.2 快速使用</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#rl">1.3 运行 RL 模型示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id7">1.4 目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id8">1.5 模型部署</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id9">1.6 通信协议</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../sim_index.html">X2 Sim + MC Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../sim_contents.html">1 X2 MuJoCo 运控仿真</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#id1">1.1 目录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-components">1.2 软件组成</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-prerequisites">1.3 前置条件</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-prepare-files">1.4 准备软件目录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-local-setup">1.5 方案一：本地部署</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#docker">1.6 方案二：Docker 部署</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-verify">1.7 验证运动控制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-stop">1.8 停止环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-faq">1.9 常见问题</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html"><i class='fa fa-scroll'></i> 版本更新记录</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v1-1-0">Changelog v1.1.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id2">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id3">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id4">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v1-0-0">Changelog v1.0.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id5">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id6">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id7">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-9-0">Changelog v0.9.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id8">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id9">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id10">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-8-2">Changelog v0.8.2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id11">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id12">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id13">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-8-1">Changelog v0.8.1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id14">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id15">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id16">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-8-0">Changelog v0.8.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id17">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id18">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id19">迭代优化掉的功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id20">其他更新</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../feedback.html"><i class='fa-regular fa-envelope'></i> AimDK使用问题反馈</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AimDK_X2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">5 </span><i class='fa fa-plug'></i> 接口说明</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">5.5 </span>感知模块（选装）</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5.5.3 </span>导航（选装）</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1><span class="section-number">5.5.3 </span>导航（选装）<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p><strong>导航模块提供路径规划与自主导航接口，支持机器人在已知地图中执行点到点导航任务，并支持暂停、恢复、停止等任务控制操作。</strong></p>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p><strong>本处为选装组件, 如需使用本页面所述功能接口, 请联系售后技术支持</strong></p>
+</div>
+<section id="id2">
+<h2>导航任务话题<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>话题名称</p></th>
+<th class="head"><p>数据类型</p></th>
+<th class="head"><p>描述</p></th>
+<th class="head"><p>QoS</p></th>
+<th class="head"><p>频率</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/aima/te/pnc_task_request</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PncTaskRequest</span></code></p></td>
+<td><p>发布导航任务请求（开始/暂停/恢复/停止）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEST_EFFORT</span></code>+<code class="docutils literal notranslate"><span class="pre">VOLATILE</span></code></p></td>
+<td><p>用户发送（按需）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/aima/pnc/pnc_task_response</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PncTaskResponse</span></code></p></td>
+<td><p>导航任务执行结果反馈</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEST_EFFORT</span></code>+<code class="docutils literal notranslate"><span class="pre">TRANSIENT_LOCAL</span></code></p></td>
+<td><p>事件驱动（任务状态变化时）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/task_master/state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TaskMasterState</span></code></p></td>
+<td><p>任务引擎状态（主状态、子状态、SLAM 状态、导览/领航任务状态）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEST_EFFORT</span></code>+<code class="docutils literal notranslate"><span class="pre">TRANSIENT_LOCAL</span></code></p></td>
+<td><p>1Hz</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id3">
+<h3>前置条件<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>使用导航功能前，需确保以下条件就绪：</p>
+<ol class="arabic simple">
+<li><p><strong>已完成重定位</strong>：机器人已在地图中完成定位（通过 <code class="docutils literal notranslate"><span class="pre">start_relocalization:&lt;map_id&gt;</span></code> 指令触发，详见 <a class="reference internal" href="SLAM.html"><span class="std std-doc">SLAM</span></a>）</p></li>
+<li><p><strong>已设置当前工作地图</strong>：导航请求中的 <code class="docutils literal notranslate"><span class="pre">map_id</span></code> 需与重定位所用的地图 ID 一致（重定位流程会自动加载目标地图并建立定位；若导航时指定其他 <code class="docutils literal notranslate"><span class="pre">map_id</span></code>，PNC 会加载该地图数据但定位坐标系仍停留在重定位地图上，导致导航异常）。<code class="docutils literal notranslate"><span class="pre">map_id</span></code> 必须为有效已建图的地图 ID</p></li>
+<li><p><strong>运动控制模式为稳定站立（<code class="docutils literal notranslate"><span class="pre">STAND_DEFAULT</span></code>）或走跑（<code class="docutils literal notranslate"><span class="pre">LOCOMOTION_DEFAULT</span></code>）</strong>：机器人需处于可接收走跑指令的模式，否则导航任务将被阻断。稳定站立与走跑模式为一体化设计，导航下发的速度指令会驱动二者内部自动切换（详见 <a class="reference internal" href="../control_mod/modeswitch.html"><span class="std std-doc">运动模式切换</span></a>）</p></li>
+</ol>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">PncTaskRequest</span></code> ros2-msg &#64; task_engine/msg/PncTaskRequest.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 导航任务请求</span>
+<span class="c1"># 话题名称: /aima/te/pnc_task_request</span>
+
+<span class="n">MessageHeader</span><span class="w"> </span><span class="n">header</span>
+
+<span class="n">uint8</span><span class="w"> </span><span class="n">task_type</span><span class="w">                             </span><span class="c1"># 任务类型，见枚举定义 TASK_TYPE</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">task_request</span><span class="w">                          </span><span class="c1"># 任务请求，见枚举定义 TASK_REQUEST</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">pnc_mode</span><span class="w">                              </span><span class="c1"># PNC 模式（0: NORMAL，开启避障；1: NO_PERCEPTION，关闭避障）</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">task_id</span><span class="w">                              </span><span class="c1"># 任务 ID，暂停/恢复/停止时需与开始时保持一致</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">map_id</span><span class="w">                               </span><span class="c1"># 地图 ID</span>
+<span class="n">geometry_msgs</span><span class="o">/</span><span class="n">PoseStamped</span><span class="w"> </span><span class="n">target_pose</span><span class="w">       </span><span class="c1"># 目标位姿</span>
+<span class="n">geometry_msgs</span><span class="o">/</span><span class="n">Pose2D</span><span class="o">[]</span><span class="w"> </span><span class="n">reference_line</span><span class="w">       </span><span class="c1"># 指引线（仅考虑 x, y），target_pose 设置为目标姿态（yaw）</span>
+<span class="n">float64</span><span class="w"> </span><span class="n">target_pose_radius</span><span class="w">                  </span><span class="c1"># 目标范围半径（单位：m），最小有效值 0.25</span>
+<span class="n">float32</span><span class="w"> </span><span class="n">max_forward_speed</span><span class="w">                   </span><span class="c1"># 最大运行速度（单位：m/s，默认 0.8）</span>
+
+<span class="n">geometry_msgs</span><span class="o">/</span><span class="n">Pose2D</span><span class="o">[]</span><span class="w"> </span><span class="n">trajectory_pos</span><span class="w">       </span><span class="c1"># （预留）群控参数</span>
+<span class="n">geometry_msgs</span><span class="o">/</span><span class="n">Twist</span><span class="o">[]</span><span class="w"> </span><span class="n">trajectory_vel</span><span class="w">        </span><span class="c1"># （预留）群控参数</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">play_timestamp</span><span class="w">                       </span><span class="c1"># （预留）群控参数</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">time_duration</span><span class="w">                        </span><span class="c1"># （预留）群控参数</span>
+
+<span class="c1"># 64 byte 保留字段</span>
+<span class="n">char</span><span class="p">[</span><span class="mi">64</span><span class="p">]</span><span class="w"> </span><span class="n">reserve_info</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">task_type</span></code> 可用值（<code class="docutils literal notranslate"><span class="pre">TASK_TYPE</span></code> 枚举定义）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举名</p></th>
+<th class="head"><p>数值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_TYPE_PLANNING_NAVI_TO_POSE_2D</span></code></p></td>
+<td><p>2</p></td>
+<td><p>规划导航至二维位姿</p></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<div><p>其他枚举值仅供内部使用。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">task_request</span></code> 可用值（<code class="docutils literal notranslate"><span class="pre">TASK_REQUEST</span></code> 枚举定义）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举名</p></th>
+<th class="head"><p>数值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_REQUEST_NONE</span></code></p></td>
+<td><p>0</p></td>
+<td><p>无请求</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_REQUEST_START</span></code></p></td>
+<td><p>1</p></td>
+<td><p>开始导航任务</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_REQUEST_STOP</span></code></p></td>
+<td><p>2</p></td>
+<td><p>停止导航，任务状态清除</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_REQUEST_PAUSE</span></code></p></td>
+<td><p>3</p></td>
+<td><p>暂停导航，机器人原地停止，状态保留</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_REQUEST_RESUME</span></code></p></td>
+<td><p>4</p></td>
+<td><p>恢复已暂停的导航任务</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_REQUEST_STATUS_INQUIRY</span></code></p></td>
+<td><p>5</p></td>
+<td><p>查询当前任务状态</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</section>
+</section>
+<section id="id4">
+<h2>接口说明<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h3>开始导航<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>设置目标位姿、地图 ID、避障模式和速度，发起导航任务。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>PncTaskRequest.task_type = TASK_TYPE_PLANNING_NAVI_TO_POSE_2D
+PncTaskRequest.task_request = TASK_REQUEST_START
+PncTaskRequest.task_id = xxx          // 任务 ID（毫秒时间戳）
+PncTaskRequest.map_id = xxxx          // 实际所用地图 ID
+PncTaskRequest.pnc_mode = 0           // 0: NORMAL（开启避障），1: NO_PERCEPTION（关闭避障）
+PncTaskRequest.max_forward_speed = 0.5 // 最大前进速度（m/s）
+PncTaskRequest.target_pose = ...      // 目标点位姿
+PncTaskRequest.target_pose_radius = 0.5 // 到点精度控制（m）
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>暂停导航<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>暂停当前导航任务，机器人原地停止，任务状态保留。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PncTaskRequest</span><span class="o">.</span><span class="n">task_type</span> <span class="o">=</span> <span class="n">TASK_TYPE_PLANNING_NAVI_TO_POSE_2D</span>
+<span class="n">PncTaskRequest</span><span class="o">.</span><span class="n">task_request</span> <span class="o">=</span> <span class="n">TASK_REQUEST_PAUSE</span>
+<span class="n">PncTaskRequest</span><span class="o">.</span><span class="n">task_id</span> <span class="o">=</span> <span class="n">xxx</span>          <span class="o">//</span> <span class="n">与开始导航时一致的任务</span> <span class="n">ID</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>恢复导航<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>恢复已暂停的导航任务，机器人继续执行之前的导航目标。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PncTaskRequest</span><span class="o">.</span><span class="n">task_type</span> <span class="o">=</span> <span class="n">TASK_TYPE_PLANNING_NAVI_TO_POSE_2D</span>
+<span class="n">PncTaskRequest</span><span class="o">.</span><span class="n">task_request</span> <span class="o">=</span> <span class="n">TASK_REQUEST_RESUME</span>
+<span class="n">PncTaskRequest</span><span class="o">.</span><span class="n">task_id</span> <span class="o">=</span> <span class="n">xxx</span>          <span class="o">//</span> <span class="n">与开始导航时一致的任务</span> <span class="n">ID</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>停止导航<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>停止当前导航任务，任务状态清除。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PncTaskRequest</span><span class="o">.</span><span class="n">task_type</span> <span class="o">=</span> <span class="n">TASK_TYPE_PLANNING_NAVI_TO_POSE_2D</span>
+<span class="n">PncTaskRequest</span><span class="o">.</span><span class="n">task_request</span> <span class="o">=</span> <span class="n">TASK_REQUEST_STOP</span>
+<span class="n">PncTaskRequest</span><span class="o">.</span><span class="n">task_id</span> <span class="o">=</span> <span class="n">xxx</span>          <span class="o">//</span> <span class="n">与开始导航时一致的任务</span> <span class="n">ID</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>提醒：</strong> <code class="docutils literal notranslate"><span class="pre">map_id</span></code> 是用户必填字段（获取方式见 <a class="reference internal" href="SLAM.html#map-params-lookup"><span class="std std-ref">地图标识与坐标的获取</span></a>），暂停/恢复/停止时 <code class="docutils literal notranslate"><span class="pre">task_id</span></code> 需与开始导航时保持一致。</p>
+</div></blockquote>
+</section>
+<section id="id9">
+<h3>获取导航任务执行结果<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>订阅 <code class="docutils literal notranslate"><span class="pre">/aima/pnc/pnc_task_response</span></code> 话题，获取导航任务的执行结果。该话题仅在任务状态变化时发布一次（如 RUNNING/FAILED/FINISHED/PAUSED）。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">PncTaskResponse</span></code> ros2-msg &#64; task_engine/msg/PncTaskResponse.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 导航任务执行结果</span>
+<span class="c1"># 话题名称: /aima/pnc/pnc_task_response</span>
+
+<span class="n">MessageHeader</span><span class="w"> </span><span class="n">header</span>
+
+<span class="n">uint8</span><span class="w"> </span><span class="n">task_type</span><span class="w">                             </span><span class="c1"># 任务类型，见枚举定义 TASK_TYPE</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">task_id</span><span class="w">                              </span><span class="c1"># 任务 ID（同请求时的 task_id）</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">map_id</span><span class="w">                               </span><span class="c1"># 地图 ID</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">task_status</span><span class="w">                           </span><span class="c1"># 任务状态，见枚举定义 TASK_STATUS</span>
+
+<span class="c1"># 64 byte 保留字段</span>
+<span class="n">char</span><span class="p">[</span><span class="mi">64</span><span class="p">]</span><span class="w"> </span><span class="n">reserve_info</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">task_status</span></code> 可用值（<code class="docutils literal notranslate"><span class="pre">TASK_STATUS</span></code> 枚举定义）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举名</p></th>
+<th class="head"><p>数值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_STATUS_UNKONW</span></code></p></td>
+<td><p>0</p></td>
+<td><p>未知状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_STATUS_RUNNING</span></code></p></td>
+<td><p>1</p></td>
+<td><p>任务执行中</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_STATUS_FAILED</span></code></p></td>
+<td><p>2</p></td>
+<td><p>任务失败</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_STATUS_PAUSED</span></code></p></td>
+<td><p>3</p></td>
+<td><p>任务已暂停</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_STATUS_FINISHED</span></code></p></td>
+<td><p>4</p></td>
+<td><p>任务已完成</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TASK_STATUS_RECOVERY_TIMEOUT</span></code></p></td>
+<td><p>22</p></td>
+<td><p>恢复超时</p></td>
+</tr>
+<tr class="row-even"><td><p>其他状态</p></td>
+<td><p>10-31</p></td>
+<td><p>详见 <code class="docutils literal notranslate"><span class="pre">PncTaskResponse.msg</span></code> 定义</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p><strong>导航任务可能被自动中断</strong></p>
+<p>当机器人检测到严重系统故障时（如摔倒、系统故障等），导航任务可能被自动中断。机器人会播放 TTS 语音提示：“抱歉，检测到系统存在故障，不能进行自主导航任务了。请前往客户端查看故障原因。”</p>
+<p>如需程序化获知导航任务是否被中断，可通过以下方式：</p>
+<ul class="simple">
+<li><p>订阅 <code class="docutils literal notranslate"><span class="pre">/aima/pnc/pnc_task_response</span></code> 话题，观察 <code class="docutils literal notranslate"><span class="pre">task_status</span></code> 是否变为 <code class="docutils literal notranslate"><span class="pre">FAILED</span></code></p></li>
+<li><p>订阅 <code class="docutils literal notranslate"><span class="pre">/task_master/state</span></code> 话题，观察 <code class="docutils literal notranslate"><span class="pre">main_state</span></code> 是否从 <code class="docutils literal notranslate"><span class="pre">PILOT</span></code> 变为 <code class="docutils literal notranslate"><span class="pre">IDLE</span></code></p></li>
+</ul>
+</div>
+</section>
+<section id="id10">
+<h3>获取任务引擎状态<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>订阅 <code class="docutils literal notranslate"><span class="pre">/task_master/state</span></code> 话题，获取任务引擎的整体状态。该话题为<strong>周期发布</strong>，持续更新任务引擎的状态机状态。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">TaskMasterState</span></code> ros2-msg &#64; task_engine/msg/TaskMasterState.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 任务引擎状态</span>
+<span class="c1"># 话题名称: /task_master/state</span>
+
+<span class="n">uint8</span><span class="w"> </span><span class="n">main_state</span><span class="w">                          </span><span class="c1"># 主状态，见枚举定义 TM_MAIN_STATE</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">sub_state</span><span class="w">                           </span><span class="c1"># 子状态，见枚举定义 TM_SUB_STATE</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">slam_state</span><span class="w">                          </span><span class="c1"># SLAM 状态，见枚举定义 SLAM_STATE</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">loc_map_id</span><span class="w">                         </span><span class="c1"># 当前定位地图 ID（仅 slam_state=LOCALIZATION 时有效）</span>
+<span class="n">string</span><span class="w"> </span><span class="n">loc_map_name</span><span class="w">                       </span><span class="c1"># 当前定位地图名称（仅 slam_state=LOCALIZATION 时有效）</span>
+
+<span class="n">FixLineIntroState</span><span class="w"> </span><span class="n">fix_line_intro_state</span><span class="w">    </span><span class="c1"># 导览任务状态（仅 main_state=FIX_LINE_INTRO 时有效）</span>
+<span class="n">PilotState</span><span class="w"> </span><span class="n">pilot_state</span><span class="w">                    </span><span class="c1"># 领航任务状态（仅 main_state=PILOT 时有效）</span>
+
+<span class="c1"># 保留信息</span>
+<span class="n">string</span><span class="w"> </span><span class="n">reserve_info</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">main_state</span></code> 可用值（<code class="docutils literal notranslate"><span class="pre">TM_MAIN_STATE</span></code> 枚举定义）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举名</p></th>
+<th class="head"><p>数值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TM_MAIN_STATE_IDLE</span></code></p></td>
+<td><p>0</p></td>
+<td><p>空闲状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TM_MAIN_STATE_RELOCALIZATION</span></code></p></td>
+<td><p>1</p></td>
+<td><p>重定位中</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TM_MAIN_STATE_MAPPING</span></code></p></td>
+<td><p>2</p></td>
+<td><p>建图中</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TM_MAIN_STATE_FIX_LINE_INTRO</span></code></p></td>
+<td><p>3</p></td>
+<td><p>导览任务执行中</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TM_MAIN_STATE_RECORDING_PATH</span></code></p></td>
+<td><p>4</p></td>
+<td><p>录制路径中</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TM_MAIN_STATE_PILOT</span></code></p></td>
+<td><p>5</p></td>
+<td><p>领航任务执行中</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">sub_state</span></code> 可用值（<code class="docutils literal notranslate"><span class="pre">TM_SUB_STATE</span></code> 枚举定义）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举名</p></th>
+<th class="head"><p>数值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TM_SUB_STATE_NONE</span></code></p></td>
+<td><p>0</p></td>
+<td><p>无子状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TM_SUB_STATE_RESUME</span></code></p></td>
+<td><p>1</p></td>
+<td><p>长程任务运行中</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TM_SUB_STATE_PAUSE</span></code></p></td>
+<td><p>2</p></td>
+<td><p>长程任务暂停中</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">slam_state</span></code> 可用值（<code class="docutils literal notranslate"><span class="pre">SLAM_STATE</span></code> 枚举定义）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举名</p></th>
+<th class="head"><p>数值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SLAM_STATE_IDLE</span></code></p></td>
+<td><p>0</p></td>
+<td><p>SLAM 空闲</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SLAM_STATE_RELOCALIZATION</span></code></p></td>
+<td><p>1</p></td>
+<td><p>SLAM 重定位中</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SLAM_STATE_MAPPING</span></code></p></td>
+<td><p>2</p></td>
+<td><p>SLAM 建图中</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SLAM_STATE_LOCALIZATION</span></code></p></td>
+<td><p>3</p></td>
+<td><p>SLAM 定位中</p></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">FixLineIntroState</span></code> ros2-msg &#64; task_engine/msg/FixLineIntroState.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 导览任务状态</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">fix_line_intro_state</span><span class="w">              </span><span class="c1"># 导览任务状态，见枚举定义 TM_FIX_LINE_INTRO_STATE</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">set_task_id</span><span class="w">                      </span><span class="c1"># 用户预设置任务的 ID（若未设置过则为 0）</span>
+<span class="n">string</span><span class="w"> </span><span class="n">set_task_name</span><span class="w">                    </span><span class="c1"># 用户预设置任务的别名（若未设置过则为空）</span>
+<span class="n">string</span><span class="w"> </span><span class="n">task_name</span><span class="w">                        </span><span class="c1"># 任务别名</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">task_id</span><span class="w">                          </span><span class="c1"># 任务 ID（创建任务时生成）</span>
+<span class="n">string</span><span class="w"> </span><span class="n">map_name</span><span class="w">                         </span><span class="c1"># 地图别名（仅任务依赖地图时有效）</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">map_id</span><span class="w">                           </span><span class="c1"># 地图 ID（创建地图时生成）</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">rest_site_number</span><span class="w">                 </span><span class="c1"># 剩余讲解点数量（不包含当前讲解点）</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">cur_target_id</span><span class="w">                    </span><span class="c1"># 当前目标点位 ID</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">fix_line_intro_state</span></code> 可用值（<code class="docutils literal notranslate"><span class="pre">TM_FIX_LINE_INTRO_STATE</span></code> 枚举定义）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举名</p></th>
+<th class="head"><p>数值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TM_FIX_LINE_INTRO_STATE_NAVI_TO_NEXT_SITE</span></code></p></td>
+<td><p>0</p></td>
+<td><p>导航到下一个讲解点</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TM_FIX_LINE_INTRO_STATE_SITE_ACTIONS</span></code></p></td>
+<td><p>1</p></td>
+<td><p>执行当前讲解点动作</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TM_FIX_LINE_INTRO_STATE_NAVI_RETURN</span></code></p></td>
+<td><p>2</p></td>
+<td><p>导航返回待机点</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TM_FIX_LINE_INTRO_STATE_NAVI_TO_TARGET_POI</span></code></p></td>
+<td><p>3</p></td>
+<td><p>导航到目标 POI</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TM_FIX_LINE_INTRO_STATE_POI_ACTIONS</span></code></p></td>
+<td><p>4</p></td>
+<td><p>执行 POI 动作</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TM_FIX_LINE_INTRO_STATE_STANDBY_ACTIONS</span></code></p></td>
+<td><p>5</p></td>
+<td><p>待机动作</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PilotState</span></code> ros2-msg &#64; task_engine/msg/PilotState.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 领航任务状态</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">pilot_state</span><span class="w">                       </span><span class="c1"># 领航任务状态，见枚举定义 TM_PILOT_STATE</span>
+<span class="n">string</span><span class="w"> </span><span class="n">target_name</span><span class="w">                      </span><span class="c1"># 目标点别名（导航至 POI 时为 POI 别名，导航至讲解点时为讲解点别名）</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">target_id</span><span class="w">                        </span><span class="c1"># 目标点 ID</span>
+<span class="n">string</span><span class="w"> </span><span class="n">intro_task_name</span><span class="w">                  </span><span class="c1"># 讲解任务别名（仅导航至讲解任务创建的讲解点时有效）</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">intro_task_id</span><span class="w">                    </span><span class="c1"># 讲解任务 ID</span>
+<span class="n">string</span><span class="w"> </span><span class="n">map_name</span><span class="w">                         </span><span class="c1"># 地图别名（仅任务依赖地图时有效）</span>
+<span class="n">uint64</span><span class="w"> </span><span class="n">map_id</span><span class="w">                           </span><span class="c1"># 地图 ID（创建地图时生成）</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pilot_state</span></code> 可用值（<code class="docutils literal notranslate"><span class="pre">TM_PILOT_STATE</span></code> 枚举定义）：</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>枚举名</p></th>
+<th class="head"><p>数值</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TM_PILOT_STATE_NAVI_TO_TARGET</span></code></p></td>
+<td><p>0</p></td>
+<td><p>导航到目标点</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TM_PILOT_STATE_TARGET_ACTIONS</span></code></p></td>
+<td><p>1</p></td>
+<td><p>执行目标点动作</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TM_PILOT_STATE_NAVI_RETURN</span></code></p></td>
+<td><p>2</p></td>
+<td><p>导航返回</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TM_PILOT_STATE_STANDBY_ACTIONS</span></code></p></td>
+<td><p>3</p></td>
+<td><p>待机动作</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="nav-coordinate-conversion">
+<h2>坐标转换<a class="headerlink" href="#nav-coordinate-conversion" title="Link to this heading"></a></h2>
+<p>导航接口中 <code class="docutils literal notranslate"><span class="pre">target_pose</span></code> 使用的是 <strong>Map 世界坐标</strong>（单位：米）。如果目标点来源于地图像素坐标，需要先将像素坐标转换为世界坐标。</p>
+<p>像素坐标可从地图信息文件中获取，路径为：<code class="docutils literal notranslate"><span class="pre">/agibot/data/var/MapManagerModule/&lt;map_id&gt;/grid_map_info.txt</span></code></p>
+<p>该文件包含三行：</p>
+<ul class="simple">
+<li><p>第一行：分辨率（1m 对应的 pixel 数，例如 20）</p></li>
+<li><p>第二行：地图起点像素坐标（建图原点 <code class="docutils literal notranslate"><span class="pre">origin.u</span></code>, <code class="docutils literal notranslate"><span class="pre">origin.v</span></code>）</p></li>
+<li><p>第三行：图像长宽（pixel）</p></li>
+</ul>
+<p><strong>像素坐标 → 世界坐标转换公式：</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">pixel_u</span> <span class="o">-</span> <span class="n">origin_u</span><span class="p">)</span> <span class="o">/</span> <span class="n">resolution</span>
+<span class="n">y</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">pixel_v</span> <span class="o">-</span> <span class="n">origin_v</span><span class="p">)</span> <span class="o">/</span> <span class="n">resolution</span>
+</pre></div>
+</div>
+<p>其中 <code class="docutils literal notranslate"><span class="pre">resolution</span></code> 为第一行的分辨率，<code class="docutils literal notranslate"><span class="pre">origin_u</span></code> / <code class="docutils literal notranslate"><span class="pre">origin_v</span></code> 为第二行的起点像素坐标。转换后的 <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> 即可作为 <code class="docutils literal notranslate"><span class="pre">target_pose.pose.position</span></code> 使用。</p>
+</section>
+<section id="id11">
+<h2>编程示例<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<p>详细的编程示例和代码说明请参考：</p>
+<ul class="simple">
+<li><p><strong>Python 示例（导航）</strong>：<a class="reference internal" href="../../example/Python.html#py-navigation"><span class="std std-ref">导航</span></a></p></li>
+<li><p><strong>C++ 示例（导航）</strong>：<a class="reference internal" href="../../example/Cpp.html#cpp-navigation"><span class="std std-ref">导航</span></a></p></li>
+</ul>
+<div class="admonition caution">
+<p class="admonition-title">小心</p>
+<p>ROS的服务(service)机制在跨板通信时存在一些待优化问题, <strong>二次开发时请参考例程添加异常处理、快速重试等保护机制</strong></p>
+<p>机器人处于<strong>稳定站立 / 走跑模式</strong>时, <strong>请勿批量快速启动 ROS 节点(建议不超过 2 个/秒)</strong>, 短时间内大量节点参与 DDS 发现会造成通信拥塞、影响运控实时性, 存在机器人失稳摔倒风险</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="SLAM.html" class="btn btn-neutral float-left" title="5.5.2 SLAM（选装）" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="visualization.html" class="btn btn-neutral float-right" title="5.5.4 数据可视化" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2025 智元创新（上海）科技股份有限公司。</p>
+  </div>
+
+  <div role="contentinfo" class="beian"><p>
+	<a href="https://beian.miit.gov.cn" target="_blank">沪ICP备2023019007号-2</a><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=31011502401815" target="_blank"><img with="16" height="16" src=../../_static/beian-icon.png alt="beian"></img>沪公网安备31011502401815号</a></p></div>
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

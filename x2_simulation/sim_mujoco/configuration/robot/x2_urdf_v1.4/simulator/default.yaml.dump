@@ -242,7 +242,7 @@ aimrt:
 MujocoSimModule:
   gui_executor: gui_work_thread
   sim_executor: sim_work_thread
-  simulation_model: /workspace/sim_mujoco/bin/..//configuration/robot/x2_urdf_v1.4/scene.xml
+  simulation_model: /workspace/sim_mujoco/bin/..//configuration/robot/x2_urdf_v1.4/scene_retail.xml
   robot_model: /workspace/sim_mujoco/bin/..//configuration/robot/x2_urdf_v1.4/model_info/default.yaml
   SubscriberManager:
     subscriber_cfg_list:

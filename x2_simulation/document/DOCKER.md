@@ -7,7 +7,7 @@
 在**电脑的普通终端**执行：
 
 ```bash
-cd /home/robot/project/zhiyuan/main/x2_simulation
+cd /home/robot/project/zhiyuan/main/x2_simulation &&
 ./run_docker.sh
 ```
 
@@ -22,14 +22,13 @@ docker run --rm --runtime=nvidia --gpus all lingxi-x2-ebv:v1.0 nvidia-smi -L
 在电脑的**图形桌面终端**执行下面整块命令。已有 `x2-sim` 在运行时，先按文末步骤退出旧容器。
 
 ```bash
-cd /home/robot/project/zhiyuan/main/x2_simulation &&
 docker run --rm -it --name x2-sim \
   --runtime=nvidia --gpus all \
   --network host --ipc host \
   -e NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics,display \
   -e DISPLAY -e QT_X11_NO_MITSHM=1 \
   -e XAUTHORITY=/tmp/x2-xauthority -e "XAUTHLOCALHOSTNAME=$(hostname)" \
-  -v "$PWD:/workspace" \
+  --mount type=bind,source=/home/robot/project/zhiyuan/main/x2_simulation,target=/workspace \
   -v "${XAUTHORITY:-$HOME/.Xauthority}:/tmp/x2-xauthority:ro" \
   -v /tmp/.X11-unix:/tmp/.X11-unix:ro \
   -v x2-sim-data:/agibot/data/var \
@@ -38,12 +37,18 @@ docker run --rm -it --name x2-sim \
 
 进入容器后执行 `glxinfo -B | grep 'OpenGL renderer'`。看到 `NVIDIA GeForce RTX 3050` 就可以用下方命令启动 MuJoCo。`llvmpipe` 表示当前仍在用 CPU 渲染。
 
+### 检查项目目录
+
+看到 `root@robotomen:/workspace#` 后，在**容器内**执行 `ls /workspace`。应直接看到 `sim_mujoco`、`mc` 和 `aimdk`。
+
+如果看到的是一层 `x2_simulation`，说明宿主机的 `main` 被挂载到了 `/workspace`。这会让仿真和运控的 `cd` 命令报错，也会导致 `/workspace/aimdk/install/local_setup.bash` 找不到。先在原终端按 `Ctrl+C` 停止正在运行的运控和仿真，再在**宿主机终端**执行 `docker stop x2-sim`，然后用上面的启动命令创建容器。NVIDIA 命令使用了 `x2_simulation` 的绝对挂载路径。
+
 ### 另开一个容器终端
 
 看到 `root@robotomen:/workspace#`，就已经进了容器。要再开一个容器终端，例如用来跑运控，在电脑上**另开一个普通终端**执行：
 
 ```bash
-docker exec -it x2-sim bash
+docker exec -it -e ROS_LOCALHOST_ONLY=1 x2-sim bash
 ```
 
 ## 容器内常用命令
@@ -56,26 +61,41 @@ ls              # 看目录里有哪些文件
 cd /workspace   # 回到项目目录
 ```
 
-**启动仿真**。菜单出现后按回车，默认选 v1.4.0 OmniPicker 的 `x2_urdf_v1.4`。原来的模型还可以在菜单里选择。完整流程和 Python 示例见 [simulation](simulation.md)。
+### 第一个容器终端启动仿真
+
+下面两种场景选一个。启动菜单按回车，默认选带 OmniPicker 双夹爪的 `x2_urdf_v1.4`。完整流程见 [仿真指南](simulation.md)。
+
+**普通空场景**
 
 ```bash
-cd /workspace/sim_mujoco/bin
-./start_sim.sh -s
+cd /workspace/sim_mujoco/bin &&
+ROS_LOCALHOST_ONLY=1 ./start_sim.sh -s
 ```
 
-**启动运控**。等仿真窗口打开后，在第二个容器终端执行，再选与仿真相同的名称。
+**零售练习场**，包含收银台、货架和外围边框。
 
 ```bash
-cd /workspace/mc/bin
-unset AGIBOT_SOFTWARE_HOME
-./em_run.sh -s
+cd /workspace/sim_mujoco/bin &&
+ROS_LOCALHOST_ONLY=1 ./start_sim.sh -s -w retail
 ```
 
-**查询运控状态**。仿真和运控都启动后，在第三个容器终端执行。
+### 第二个容器终端启动运控
+
+等仿真窗口打开后，另开一个终端进入同一个容器。执行下面的命令，再选与仿真相同的型号。零售练习场选 `x2_urdf_v1.4`。
 
 ```bash
-source /opt/ros/humble/setup.bash
-source /workspace/aimdk/install/local_setup.bash
+cd /workspace/mc/bin &&
+unset AGIBOT_SOFTWARE_HOME &&
+ROS_LOCALHOST_ONLY=1 ./em_run.sh -s
+```
+
+### 第三个容器终端查询运控状态
+
+仿真和运控都启动后，在第三个容器终端执行下面的命令。
+
+```bash
+source /opt/ros/humble/setup.bash &&
+source /workspace/aimdk/install/local_setup.bash &&
 ros2 run py_examples get_mc_action
 ```
 
@@ -83,18 +103,11 @@ ros2 run py_examples get_mc_action
 
 **在电脑上保存，回到现有容器就可以用新文件。** 电脑上的 `/home/robot/project/zhiyuan/main/x2_simulation` 和容器里的 `/workspace` 是同一个工作目录，所有子目录里的新增、修改和删除都会立即可见。
 
-**例如改了 MuJoCo 的 YAML 或 XML。** 在电脑的 VS Code 里保存。回到正在跑 MuJoCo 的容器终端，按 `Ctrl+C` 停掉旧仿真，然后运行：
-
-```bash
-cd /workspace/sim_mujoco/bin
-./start_sim.sh -s
-```
-
-启动时选回你要用的模型，MuJoCo 就会读取保存后的配置。
+**例如改了 MuJoCo 的 YAML 或 XML。** 在电脑的 VS Code 里保存。回到正在跑 MuJoCo 的容器终端，按 `Ctrl+C` 停掉旧仿真，再用[同一个场景的启动命令](#第一个容器终端启动仿真)重启。零售练习场的命令带 `-w retail`。
 
 - 改了 Python 例程逻辑，结束旧例程，再运行原来的 `ros2 run` 命令。
 - 改了运控配置，结束旧运控，再运行 `./em_run.sh -s` 并选型号。
-- 改了 ROS 消息、服务定义或 Python 命令入口，按 [AimDK 构建步骤](../example/README.md#在容器里构建)重新编译。
+- 改了 ROS 消息、服务定义或 Python 命令入口，按 [AimDK 构建步骤](aimdk.md#在容器里构建)重新编译。
 
 `find /workspace -type f -mmin -10` 只在你想查看最近改过哪些文件时使用。同步由目录挂载自动完成。
 

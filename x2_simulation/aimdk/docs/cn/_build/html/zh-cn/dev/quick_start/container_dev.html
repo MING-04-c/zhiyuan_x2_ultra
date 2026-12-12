@@ -1,0 +1,1014 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.4 在容器中开发 &mdash; AimDK_X2 1.1.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/tippy.css?v=c6278a58" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=636b8ff5" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/all.min.css?v=4b521257" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=96d012e1"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/zh_search_splitter.js?v=6ac4cd0d"></script>
+      <script src="../_static/js/code_highlight.js?v=990330ad"></script>
+      <script src="../_static/translations.js?v=beaddf03"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script defer="defer" src="../_static/js/@popperjs/core@2?v=a8c9358f"></script>
+      <script defer="defer" src="../_static/js/tippy.js@6?v=37ef8ba7"></script>
+      <script defer="defer" src="../_static/tippy/quick_start/container_dev.88128b05-dbbd-4d20-8fa7-2eed9fb6b195.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="4.5 首次运行前：构建 SDK" href="run_example.html" />
+    <link rel="prev" title="4.1 阅读用户使用指南，熟悉相关术语及安全注意事项" href="prerequisites.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AimDK_X2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../about_agibot_X2/index.html">1 <i class='fa-brands fa-bilibili'></i> 关于 AgiBot X2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../about_agibot_X2/part_name.html">1.1 产品简介</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/part_name.html#x2-ultra">1.1.1 旗舰版（X2 Ultra）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/part_name.html#x2-edu">1.1.2 X2 EDU（人人造版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/part_name.html#x2-ultra-new-version">1.1.3 旗舰焕新版（X2 Ultra(new version)）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../about_agibot_X2/robot_specifications.html">1.2 机器人具体参数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/robot_specifications.html#x2">1.2.1 X2 系列参数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../about_agibot_X2/onboard_computer.html">1.3 计算单元</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/onboard_computer.html#id2">1.3.1 标配计算单元</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/onboard_computer.html#id3">1.3.2 开发计算单元具体参数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../about_agibot_X2/user_debug_interface.html">1.4 用户调试接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/user_debug_interface.html#x2-ultra">1.4.1 X2 Ultra（旗舰版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/user_debug_interface.html#x2-ultra-new-version">1.4.2 X2 Ultra(new version)（旗舰焕新版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/user_debug_interface.html#x2-edu">1.4.3 X2 EDU（人人造版）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../about_agibot_X2/SDK_interface.html">1.5 二次开发接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html">1.6 灵犀X2 传感器说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html#id1">1.6.1 传感器能力及视场角示意图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html#id2">1.6.2 传感器具体参数</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html#id3">激光雷达</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html#rgbd">RGBD摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html#rgb">前视双目RGB摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html#id4">前视交互RGB摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html#id5">后视RGB摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html#id6">触摸传感器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html#imu">独立惯性传感器（IMU）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../about_agibot_X2/sensor_fov.html#gnss">GNSS模块</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../about_agibot_X2/joint_name_and_limit.html">1.7 关节活动范围说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/joint_name_and_limit.html#id2">1.7.1 手臂可保证活动空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/joint_name_and_limit.html#id3">1.7.2 腿部可保证活动空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/joint_name_and_limit.html#id4">1.7.3 头部可保证活动空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/joint_name_and_limit.html#id5">1.7.4 腰部活动空间</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../about_agibot_X2/coordinate_system.html">1.8 坐标系</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/coordinate_system.html#urdf">1.8.1 URDF 与出厂标定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../about_agibot_X2/coordinate_system.html#factory-calibration">1.8.2 出厂标定参数</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../operation_guide/index.html">2 <i class='fa-regular fa-map'></i> 操作指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../operation_guide/start_up_guide.html">2.1 开机指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../operation_guide/start_up_guide.html#sdk">2.1.1 吊起开机（需移位机）(SDK推荐使用)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operation_guide/start_up_guide.html#id2">2.1.2 平躺站起开机（无需移位机）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../operation_guide/start_up_guide.html#id3">2.1.3 坐下站起开机（无需移位机）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../operation_guide/robot_connection.html">2.2 机器人手机APP连接（Agibot Go APP）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../operation_guide/robot_connection.html#id1">2.2.1 下载地址</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/robot_connection.html#ios">iOS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/robot_connection.html#android">Android</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/robot_connection.html#id2">操作步骤</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../operation_guide/remote_controller.html">2.3 遥控手柄连接</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../operation_guide/remote_controller.html#id2">2.3.1 操作步骤</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../operation_guide/shutdown.html">2.4 关机指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../operation_guide/shutdown.html#id2">2.4.1 辅助躺下机器人（无需移位机）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/shutdown.html#step-1">Step 1: 进入站姿预备模式（位控站立）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/shutdown.html#step-2">Step 2: 平躺机器人</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/shutdown.html#step-3">Step 3: 进入零力矩模式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/shutdown.html#step-5">Step 5：将机器人按图示指引装箱</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../operation_guide/shutdown.html#id3">2.4.2 坐下关机（无需移位机）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/shutdown.html#id4">Step 1：遥控机器人坐下</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/shutdown.html#id5">Step 2：进入零力矩模式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/shutdown.html#id6">Step 3：关机</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../operation_guide/shutdown.html#id7">Step 4: 将机器人按图示指引装箱</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../get_sdk/index.html">3 <i class='fa fa-cloud-arrow-down'></i> 获取SDK</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">4 <i class='fa fa-rocket'></i> 快速开始</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="prerequisites.html">4.1 阅读用户使用指南，熟悉相关术语及安全注意事项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="prerequisites.html#id2">4.2 选择开发模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prerequisites.html#sdk">4.2.1 开发计算单元直接使用 SDK（快速上手，仅旗舰版 / 旗舰焕新版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prerequisites.html#id3">4.2.2 开发计算单元上使用容器开发（推荐，仅旗舰版 / 旗舰焕新版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prerequisites.html#id4">4.2.3 上位机/外接算力包 + 跨机组网</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="prerequisites.html#network-connection">4.3 网络连接</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="prerequisites.html#x2-ultra-x2-ultra-new-version">4.3.1 X2 Ultra 旗舰版 / X2 Ultra(new version) 旗舰焕新版</a></li>
+<li class="toctree-l3"><a class="reference internal" href="prerequisites.html#x2-edu">4.3.2 X2 EDU 人人造版</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4.4 在容器中开发</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">4.4.1 准备文件</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">构建前必查：镜像源可达性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#etc-subgid">构建前必查：<code class="docutils literal notranslate"><span class="pre">/etc/subgid</span></code> 尾随空格</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dockerfile">Dockerfile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run-sh">run.sh</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">4.4.2 构建镜像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">4.4.3 启动容器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">4.4.4 进入容器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">4.4.5 构建并运行</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="run_example.html">4.5 首次运行前：构建 SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run_example.html#aimdk-run">4.6 运行一个代码示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="run_example.html#id1">4.6.1 获取机器人的当前状态</a></li>
+<li class="toctree-l3"><a class="reference internal" href="run_example.html#id2">4.6.2 控制机器人挥手</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="code_sample.html">4.7 代码编写</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="code_sample.html#id2">4.7.1 项目概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="code_sample.html#sdk">4.7.2 在现有SDK工作空间中添加示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id3">了解现有结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#python">添加新的Python示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="code_sample.html#id4">4.7.3 编写控制代码</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id5">创建机器人控制类</a></li>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id6">添加主程序入口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id7">注册到构建系统</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="code_sample.html#id8">4.7.4 构建与运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id9">构建项目</a></li>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id10">运行项目</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="code_sample.html#id11">4.7.5 代码解析</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id12">机器人控制类</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="code_sample.html#id13">4.7.6 扩展与优化</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id14">添加更多动作和交互</a></li>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id15">添加参数配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id16">添加错误处理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="code_sample.html#id17">添加更多交互功能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="code_sample.html#id18">4.7.7 遇到问题时排查解决</a></li>
+<li class="toctree-l3"><a class="reference internal" href="code_sample.html#id19">4.7.8 下一步学习</a></li>
+<li class="toctree-l3"><a class="reference internal" href="code_sample.html#id20">4.7.9 小结</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../Interface/index.html">5 <i class='fa fa-plug'></i> 接口说明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Interface/control_mod/index.html">5.1 控制模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/control_mod/modeswitch.html">5.1.1 运动模式切换</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/modeswitch.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/modeswitch.html#id3">查询运动模式服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/modeswitch.html#id4">设置运动模式服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/modeswitch.html#id5">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/modeswitch.html#id6">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/control_mod/locomotion.html">5.1.2 走跑控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/locomotion.html#id2">控制功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/locomotion.html#id3">走跑控制话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/locomotion.html#id5">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/locomotion.html#id6">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/control_mod/MC_control.html">5.1.3 MC控制信号设置</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/MC_control.html#id1">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/MC_control.html#id2">系统预置的输入源</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/MC_control.html#id3">仲裁流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/MC_control.html#id4">输入源管理服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/MC_control.html#id5">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/MC_control.html#id6">注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/control_mod/mc_status.html">5.1.4 运控状态查询</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/mc_status.html#id2">运控状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/mc_status.html#id3">状态字段说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/control_mod/upper_body_control.html">5.1.5 上肢控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/upper_body_control.html#id2">话题接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/upper_body_control.html#id3">关节索引</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/upper_body_control.html#id4">使用流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/upper_body_control.html#id5">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/control_mod/preset_motion.html">5.1.6 预设动作控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/preset_motion.html#id2">预设动作控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/preset_motion.html#id3">预设动作状态查询服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/preset_motion.html#priority-protection">预设动作的优先级与打断机制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/preset_motion.html#id4">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/preset_motion.html#id5">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/control_mod/linkcraft.html">5.1.7 灵创动作</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/linkcraft.html#linkcraft">关于 LinkCraft</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/linkcraft.html#id2">接口说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/linkcraft.html#id3">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/control_mod/endeffector.html">5.1.8 末端执行器控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/endeffector.html#id2">控制方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/endeffector.html#id3">底层控制接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/endeffector.html#id6">手部状态信息话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/endeffector.html#id7">查询手部类型服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/endeffector.html#id8">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/endeffector.html#id9">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/control_mod/joint_control.html">5.1.9 关节控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/joint_control.html#id2">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/joint_control.html#id5">关节控制话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/joint_control.html#id6">关节状态查询服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/joint_control.html#id7">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/control_mod/joint_control.html#id8">安全注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Interface/interactor/index.html">5.2 交互模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/interactor/voice.html">5.2.1 语音控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/voice.html#id2">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/voice.html#id6">音量控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/voice.html#id7">语音合成服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/voice.html#id8">音频文件播放服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/voice.html#audio-playback-raw">音频流播放功能集</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/voice.html#mic-receiver-vad">MIC音频流采集话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/voice.html#id9">麦克风控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/voice.html#id10">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/voice.html#id11">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/interactor/screen.html">5.2.2 屏幕控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/screen.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/screen.html#id3">表情播放状态查询话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/screen.html#id4">表情播放服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/screen.html#id5">视频播放服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/screen.html#id6">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/screen.html#id7">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/interactor/lights.html">5.2.3 灯带控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/lights.html#id2">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/lights.html#id3">灯带控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/lights.html#led-state-topic">灯带状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/lights.html#id5">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/interactor/linksoul.html">5.2.4 灵心云交互</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/linksoul.html#linksoul">关于 LinkSoul</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/linksoul.html#id2">技术架构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/interactor/linksoul.html#id3">使用步骤</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Interface/FASM/index.html">5.3 故障与系统管理模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/FASM/fault.html">5.3.1 故障处理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/fault.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/fault.html#id3">话题接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/fault.html#id6">服务接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/fault.html#id8">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/FASM/sudo.html">5.3.2 权限管理 （待上线）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/FASM/diag_codes.html">5.3.3 诊断码参考表</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id2">如何使用本表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id3">告警级别说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#robot-sig">后处理信号（robot_sig）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id4">高危故障速览</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id6">PDU（驱动控制单元）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id9">健康管理模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#ecat-ethercat">硬件抽象层（ECAT，EtherCAT 关节控制）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id10">感知模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id11">硬件抽象层（传感器）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#slam">SLAM 模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id12">导航模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id13">运控模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id14">交互模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id15">状态管理模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id16">建图模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id17">定位模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/FASM/diag_codes.html#id18">硬件抽象层（电源）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Interface/hal/index.html">5.4 硬件抽象模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/hal/sensor.html">5.4.1 传感器接口</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#id6">标准传感器消息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#imu">IMU话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#id7">头部触摸状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#rgb">后视RGB相机话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#stereo-camera-topics">双目相机话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#interface-rgbd-camera">深度相机话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#interface-lidar">Lidar话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#gnss">GNSS话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#id8">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/sensor.html#id9">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/hal/pmu.html">5.4.2 电源管理单元 (PMU)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/pmu.html#id1">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/pmu.html#id5">电源管理话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/hal/pmu.html#id6">安全注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Interface/perception/index.html">5.5 感知模块（选装）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/perception/vision.html">5.5.1 视觉(待开放)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/perception/SLAM.html">5.5.2 SLAM（选装）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/SLAM.html#id1">地图构建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/SLAM.html#id2">地图获取</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/SLAM.html#id3">重定位</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/SLAM.html#map-params-lookup">地图标识与坐标的获取</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/SLAM.html#id5">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/perception/navigation.html">5.5.3 导航（选装）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/navigation.html#id2">导航任务话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/navigation.html#id4">接口说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/navigation.html#nav-coordinate-conversion">坐标转换</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/navigation.html#id11">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/perception/visualization.html">5.5.4 数据可视化</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/visualization.html#foxglove">Foxglove 可视化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/visualization.html#rsview">RSView 可视化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/visualization.html#rviz">RViz 可视化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/perception/visualization.html#id17">系统状态、日志、通信可视化</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Interface/system_state/index.html">5.6 系统模式与开发者模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/system_state/index.html#id2">5.6.1 查询系统状态</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/system_state/index.html#id3">系统状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Interface/system_state/index.html#id4">查询系统模式服务</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/system_state/index.html#id5">5.6.2 进入开发者模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/system_state/index.html#id6">5.6.3 编程示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/system_state/index.html#id7">5.6.4 技术细节</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Interface/system_state/index.html#id8">5.6.5 安全注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../example/index.html">6 <i class='fa fa-code'></i> 示例代码</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../example/Python.html">6.1 Python接口使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-migrate-system-state">6.1.1 进入开发者模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-get-mc-action">6.1.2 获取机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-set-mc-action">6.1.3 设置机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-preset-motion">6.1.4 设置机器人动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-hand-control">6.1.5 夹爪控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-omnihand-control">6.1.6 灵巧手控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-omnihand-touch">6.1.7 灵巧手触觉数据（T2.1支持）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-set-mc-input-source">6.1.8 注册二开输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-get-mc-input-source">6.1.9 获取当前输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-locomotion">6.1.10 机器人走跑控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-motocontrol">6.1.11 关节电机控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../example/Python.html#py-joint-control">机器人关节控制示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-keyboard">6.1.12 键盘控制机器人</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-take-photo">6.1.13 拍照</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-echo-cameras">6.1.14 相机推流示例集</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../example/Python.html#py-echo-camera-rgbd">深度相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../example/Python.html#py-echo-camera-stereo">双目相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../example/Python.html#py-echo-camera-head-rear">头部后置单目相机数据订阅</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-echo-head-touch-sensor">6.1.15 头部触摸传感器数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-echo-lidar-data">6.1.16 激光雷达数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-echo-imu-data">6.1.17 IMU数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-play-video">6.1.18 播放视频</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-play-audio">6.1.19 音频文件播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-play-tts">6.1.20 TTS (文字转语音)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-mic-receiver">6.1.21 麦克风数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-mic-raw-receiver">6.1.22 麦克风原始流式数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-get-mic-source">6.1.23 获取当前麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-set-mic-source">6.1.24 切换麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-play-audio-stream">6.1.25 原始流式音频播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-play-emoji">6.1.26 表情控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-slam">6.1.27 地图构建</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-relocate">6.1.28 使用地图进行重定位</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-get-map">6.1.29 获取已存储的地图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-navigation">6.1.30 导航</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-play-linkcraft-action">6.1.31 播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-play-linkcraft-action-multi">6.1.32 群控播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-play-lights">6.1.33 LED灯带控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-echo-gnss-data">6.1.34 GNSS定位数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-upper-body-control">6.1.35 上肢控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Python.html#py-hds-diagnostics">6.1.36 订阅 HDS 诊断信息 / 查询历史事件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../example/Cpp.html">6.2 C++接口使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-migrate-system-state">6.2.1 进入开发者模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-get-mc-action">6.2.2 获取机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-set-mc-action">6.2.3 设置机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-preset-motion">6.2.4 设置机器人动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-hand-control">6.2.5 夹爪控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-omnihand-control">6.2.6 灵巧手控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-omnihand-touch">6.2.7 灵巧手触觉数据（T2.1支持）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-set-mc-input-source">6.2.8 注册二开输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-get-mc-input-source">6.2.9 获取当前输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-locomotion">6.2.10 机器人走跑控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-motocontrol">6.2.11 关节电机控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../example/Cpp.html#cpp-joint-control">机器人关节控制示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-keyboard">6.2.12 键盘控制机器人</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-take-photo">6.2.13 拍照</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-echo-cameras">6.2.14 相机推流示例集</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../example/Cpp.html#cpp-echo-camera-rgbd">深度相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../example/Cpp.html#cpp-echo-camera-stereo">双目相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../example/Cpp.html#cpp-echo-camera-head-rear">头部后置单目相机数据订阅</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-echo-head-touch-sensor">6.2.15 头部触摸传感器数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-echo-lidar-data">6.2.16 激光雷达数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-echo-imu-data">6.2.17 IMU数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-play-video">6.2.18 播放视频</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-play-audio">6.2.19 音频文件播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-play-tts">6.2.20 TTS (文字转语音)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-mic-receiver">6.2.21 麦克风数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-mic-raw-receiver">6.2.22 麦克风原始流式数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-get-mic-source">6.2.23 获取当前麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-set-mic-source">6.2.24 切换麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-play-audio-stream">6.2.25 原始流式音频播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-play-emoji">6.2.26 表情控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-slam">6.2.27 地图构建</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-relocate">6.2.28 使用地图进行重定位</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-get-map">6.2.29 获取已存储的地图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-navigation">6.2.30 导航</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-play-linkcraft-action">6.2.31 播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-play-linkcraft-action-multi">6.2.32 群控播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-play-lights">6.2.33 LED灯带控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-echo-gnss-data">6.2.34 GNSS定位数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-upper-body-control">6.2.35 上肢控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../example/Cpp.html#cpp-hds-diagnostics">6.2.36 订阅 HDS 诊断信息 / 查询历史事件</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/index.html">7 <i class='fa-regular fa-circle-question'></i> FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq/temp_works.html">8 <i class='fa fa-gears'></i> 特殊过渡方案声明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../faq/temp_works.html#agent-only-voice">8.1 关闭 X2 自带的交互能力，开发您自己的语音系统</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../faq/temp_works.html#id2">8.1.1 临时关闭内置交互系统操作步骤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/temp_works.html#id3">8.1.2 恢复内置交互系统操作步骤</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/temp_works.html#v0-7-xmcaction">8.2 机器人运动状态精简，v0.7.x及之前的部分McAction状态码不再支持</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../end_notes.html">9 <i class='fa fa-triangle-exclamation'></i> 二次开发边界与声明</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../sim_rl/index.html"><i class='fa fa-laptop-code'></i> 仿真与强化学习</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../rl_index.html">X2 RL Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../rl_contents.html">1 使用说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../rl_contents.html#id2">1.1 环境依赖</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../rl_contents.html#id3">1.2 快速使用</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../rl_contents.html#rl">1.3 运行 RL 模型示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../rl_contents.html#id7">1.4 目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../rl_contents.html#id8">1.5 模型部署</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../rl_contents.html#id9">1.6 通信协议</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sim_index.html">X2 Sim + MC Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../sim_contents.html">1 X2 MuJoCo 运控仿真</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../sim_contents.html#id1">1.1 目录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../sim_contents.html#sim-components">1.2 软件组成</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../sim_contents.html#sim-prerequisites">1.3 前置条件</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../sim_contents.html#sim-prepare-files">1.4 准备软件目录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../sim_contents.html#sim-local-setup">1.5 方案一：本地部署</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../sim_contents.html#docker">1.6 方案二：Docker 部署</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../sim_contents.html#sim-verify">1.7 验证运动控制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../sim_contents.html#sim-stop">1.8 停止环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../sim_contents.html#sim-faq">1.9 常见问题</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html"><i class='fa fa-scroll'></i> 版本更新记录</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#changelog-v1-1-0">Changelog v1.1.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id2">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id3">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id4">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#changelog-v1-0-0">Changelog v1.0.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id5">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id6">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id7">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#changelog-v0-9-0">Changelog v0.9.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id8">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id9">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id10">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#changelog-v0-8-2">Changelog v0.8.2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id11">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id12">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id13">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#changelog-v0-8-1">Changelog v0.8.1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id14">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id15">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id16">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#changelog-v0-8-0">Changelog v0.8.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id17">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id18">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id19">迭代优化掉的功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id20">其他更新</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../feedback.html"><i class='fa-regular fa-envelope'></i> AimDK使用问题反馈</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AimDK_X2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">4 </span><i class='fa fa-rocket'></i> 快速开始</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4.4 </span>在容器中开发</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1><span class="section-number">4.4 </span>在容器中开发<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>本节仅适用于 <strong>X2 Ultra（旗舰版）</strong> 与 <strong>X2 Ultra(new version)（旗舰焕新版）</strong>。<strong>X2 EDU（人人造版）无开发计算单元，不适用本节。</strong></p>
+</div>
+<p><strong>使用容器隔离开发环境，避免污染机器人主系统、便于多版本并存。</strong></p>
+<p>容器通过 bind-mount 直接挂载宿主机（即开发计算单元）的 SDK 目录，在开发计算单元上的修改会实时同步到容器内，编译产物亦然。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p><strong>在开发计算单元上开发时，自 v1.2.0 起二开程序须在容器内构建与运行</strong>，非容器开发模式（在开发计算单元宿主机上直接使用 SDK）的权限将受限，系统软件包（<code class="docutils literal notranslate"><span class="pre">apt</span></code> / <code class="docutils literal notranslate"><span class="pre">pip</span></code> 等）的安装仅支持在容器开发模式下进行。</p>
+<p>v1.1.0 两种模式均可用，属过渡版本。若二开程序目前仍直接跑在开发计算单元宿主机上，请在 v1.1.0 期间按本章完成迁移：</p>
+<ol class="arabic simple">
+<li><p>按下文构建镜像并启动容器；</p></li>
+<li><p>把二开程序源码放到 SDK 目录 <code class="docutils literal notranslate"><span class="pre">/home/agi/aimdk</span></code> 下（该目录已挂载进容器，宿主机与容器内是同一份文件）；</p></li>
+<li><p>在容器内重新构建 SDK 与二开程序，把宿主机上手动装过的依赖改为写进 Dockerfile 或在容器内安装；</p></li>
+<li><p>在容器内运行并确认功能与非容器模式一致。</p></li>
+</ol>
+</div>
+<hr class="docutils" />
+<section id="id2">
+<h2><span class="section-number">4.4.1 </span>准备文件<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>在开发计算单元上创建一个目录存放镜像相关脚本，例如 <code class="docutils literal notranslate"><span class="pre">~/aimdk-image/</span></code>：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/aimdk-image
+<span class="nb">cd</span><span class="w"> </span>~/aimdk-image
+</pre></div>
+</div>
+<p>下面两份文件需手动保存到该目录中。</p>
+<section id="id3">
+<h3>构建前必查：镜像源可达性<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>下面的 Dockerfile 全部使用国内镜像源。构建前确认四行都返回 <code class="docutils literal notranslate"><span class="pre">200</span></code>：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>u<span class="w"> </span><span class="k">in</span><span class="w"> </span>https://ngc.nju.edu.cn/v2/nvidia/l4t-base/tags/list<span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>https://mirrors.aliyun.com/ubuntu-ports/dists/jammy/Release<span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>https://mirrors.aliyun.com/ros2/ubuntu/dists/jammy/Release<span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>https://pypi.tuna.tsinghua.edu.cn/simple/<span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nb">printf</span><span class="w"> </span><span class="s2">&quot;%-58s %s\n&quot;</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$u</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-56<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">&quot;</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">&#39;%{http_code}&#39;</span><span class="w"> </span>-m<span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$u</span><span class="s2">&quot;</span><span class="k">)</span><span class="s2">&quot;</span>
+<span class="k">done</span>
+</pre></div>
+</div>
+</section>
+<section id="etc-subgid">
+<h3>构建前必查：<code class="docutils literal notranslate"><span class="pre">/etc/subgid</span></code> 尾随空格<a class="headerlink" href="#etc-subgid" title="Link to this heading"></a></h3>
+<p>rootless podman 建容器靠 <code class="docutils literal notranslate"><span class="pre">/etc/subgid</span></code> 授权做 GID 映射。若某行<strong>行尾带了尾随空格</strong>，解析器会<strong>整行丢弃</strong>，导致该 GID 授权失效——而报错只点名那个 GID（如 <code class="docutils literal notranslate"><span class="pre">gid</span> <span class="pre">range</span> <span class="pre">...</span> <span class="pre">-&gt;</span> <span class="pre">[1000-1001)</span> <span class="pre">not</span> <span class="pre">allowed</span></code>），极具误导性。<strong>换机器 / 刷机后容易复发</strong>，构建前先查：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>-A<span class="w"> </span>/etc/subgid
+</pre></div>
+</div>
+<p>看有没有 <code class="docutils literal notranslate"><span class="pre">$</span></code> 前带空格 / tab 的行。正常应是 <code class="docutils literal notranslate"><span class="pre">agi:1000:1$</span></code>（<code class="docutils literal notranslate"><span class="pre">1</span></code> 直接到 <code class="docutils literal notranslate"><span class="pre">$</span></code>，无空格）。若看到 <code class="docutils literal notranslate"><span class="pre">agi:1000:1</span> <span class="pre">$</span></code> 这种坏行，修复：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;s/[[:space:]]*$//&#39;</span><span class="w"> </span>/etc/subgid
+cat<span class="w"> </span>-A<span class="w"> </span>/etc/subgid<span class="w">   </span><span class="c1"># Recheck; the bad line should become agi:1000:1$</span>
+podman<span class="w"> </span>system<span class="w"> </span>migrate
+</pre></div>
+</div>
+<p>修完再继续构建。</p>
+</section>
+<section id="dockerfile">
+<h3>Dockerfile<a class="headerlink" href="#dockerfile" title="Link to this heading"></a></h3>
+<p>将以下内容保存为 <code class="docutils literal notranslate"><span class="pre">~/aimdk-image/Dockerfile</span></code>。可直接用下面的 <code class="docutils literal notranslate"><span class="pre">cat</span></code> 命令写入（<code class="docutils literal notranslate"><span class="pre">EOF</span></code> 必须加单引号，避免 <code class="docutils literal notranslate"><span class="pre">$(...)</span></code> 被提前展开）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>~/aimdk-image/Dockerfile<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+<span class="s"># Pull the base image via the NJU NGC mirror; nvcr.io is often unreachable in China.</span>
+<span class="s">FROM ngc.nju.edu.cn/nvidia/l4t-base:r36.2.0</span>
+
+<span class="s">LABEL agi.image.purpose=&quot;ROS Humble base, no CUDA bundled (mount /usr/local/cuda + /usr/lib/.../libcudnn,libnvinfer at runtime)&quot;</span>
+<span class="s">LABEL agi.image.base=&quot;l4t-base:r36.2.0&quot;</span>
+<span class="s">LABEL agi.image.note=&quot;Mount /opt/ros, CUDA toolkit, cuDNN/TensorRT shared libs from host at runtime&quot;</span>
+
+<span class="s">ENV DEBIAN_FRONTEND=noninteractive</span>
+<span class="s">ENV TZ=Asia/Shanghai</span>
+
+<span class="s"># Point the container&#39;s system apt at the Aliyun ubuntu-ports mirror: the base image</span>
+<span class="s"># defaults to ports.ubuntu.com, which is slow in China, and the hundreds of megabytes</span>
+<span class="s"># of build-essential / cmake / OpenCV dependencies below all come from this source.</span>
+<span class="s"># Also disable the NVIDIA L4T apt source; this image installs no l4t packages.</span>
+<span class="s">RUN for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do \</span>
+<span class="s">        [ -f &quot;$f&quot; ] || continue; \</span>
+<span class="s">        sed -i -E \</span>
+<span class="s">            -e &#39;s@https?://ports\.ubuntu\.com/ubuntu-ports@https://mirrors.aliyun.com/ubuntu-ports@g&#39; \</span>
+<span class="s">            -e &#39;s@https?://(archive|security)\.ubuntu\.com/ubuntu@https://mirrors.aliyun.com/ubuntu@g&#39; \</span>
+<span class="s">            &quot;$f&quot;; \</span>
+<span class="s">    done &amp;&amp; \</span>
+<span class="s">    if [ -f /etc/apt/sources.list.d/nvidia-l4t-apt-source.list ]; then \</span>
+<span class="s">        sed -i -E &#39;s@^[[:space:]]*deb@# deb@&#39; /etc/apt/sources.list.d/nvidia-l4t-apt-source.list; \</span>
+<span class="s">    fi &amp;&amp; \</span>
+<span class="s">    grep -rhE &#39;^[[:space:]]*deb &#39; /etc/apt/sources.list /etc/apt/sources.list.d/ 2&gt;/dev/null</span>
+
+<span class="s"># Install ROS 2 apt source and ros-humble-ros-core to pull in system-level</span>
+<span class="s"># dependencies (libspdlog1, libtinyxml2-9, python3-packaging, etc.).</span>
+<span class="s"># /opt/ros is overridden by a host bind-mount at runtime.</span>
+<span class="s"># The ROS apt source uses the Aliyun mirror, reachable from within China.</span>
+<span class="s"># The genuine ROS 2 GPG key is fetched by fingerprint F42ED6FBAB17C654 from a keyserver;</span>
+<span class="s"># do NOT use mirrors.aliyun.com/ros/ros.key (it lacks the ROS 2 key and causes NO_PUBKEY).</span>
+<span class="s"># Before using a keyserver, install dirmngr and create /root/.gnupg (absent in the base</span>
+<span class="s"># image), otherwise gpg fails with &quot;No dirmngr&quot;.</span>
+<span class="s">RUN apt-get update &amp;&amp; \</span>
+<span class="s">    apt-get install -y --no-install-recommends \</span>
+<span class="s">        curl gnupg2 dirmngr lsb-release ca-certificates &amp;&amp; \</span>
+<span class="s">    mkdir -p /root/.gnupg &amp;&amp; chmod 700 /root/.gnupg &amp;&amp; \</span>
+<span class="s">    echo &quot;standard-resolver&quot; &gt;&gt; /root/.gnupg/dirmngr.conf &amp;&amp; \</span>
+<span class="s">    echo &quot;disable-ipv6&quot; &gt;&gt; /root/.gnupg/dirmngr.conf &amp;&amp; \</span>
+<span class="s">    gpg --no-default-keyring --keyring /usr/share/keyrings/ros-archive-keyring.gpg \</span>
+<span class="s">        --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys F42ED6FBAB17C654 &amp;&amp; \</span>
+<span class="s">    echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] https://mirrors.aliyun.com/ros2/ubuntu $(lsb_release -cs) main&quot; \</span>
+<span class="s">        &gt; /etc/apt/sources.list.d/ros2.list &amp;&amp; \</span>
+<span class="s">    apt-get update &amp;&amp; \</span>
+<span class="s">    apt-get install -y --no-install-recommends ros-humble-ros-core &amp;&amp; \</span>
+<span class="s">    apt-get install -y --no-install-recommends \</span>
+<span class="s">        usbutils iproute2 tini python3-pip \</span>
+<span class="s">        build-essential binutils git \</span>
+<span class="s">        python3-opencv python3-numpy \</span>
+<span class="s">        libjpeg-dev libpng-dev libtiff-dev \</span>
+<span class="s">        libavcodec-dev libavformat-dev libavutil-dev libswscale-dev \</span>
+<span class="s">        libgtk-3-dev \</span>
+<span class="s">        openssh-client \</span>
+<span class="s">        libboost-python1.74.0 \</span>
+<span class="s">        bluez \</span>
+<span class="s">        cmake ninja-build \</span>
+<span class="s">        python3-colcon-common-extensions \</span>
+<span class="s">        libcurl4-openssl-dev \</span>
+<span class="s">        libncurses-dev \</span>
+<span class="s">        pkg-config &amp;&amp; \</span>
+<span class="s">    printf &#39;%s\n&#39; \</span>
+<span class="s">        &#39;[global]&#39; \</span>
+<span class="s">        &#39;index-url = https://pypi.tuna.tsinghua.edu.cn/simple&#39; \</span>
+<span class="s">        &#39;extra-index-url = https://mirrors.aliyun.com/pypi/simple/&#39; \</span>
+<span class="s">        &#39;                  https://mirrors.cloud.tencent.com/pypi/simple/&#39; \</span>
+<span class="s">        &#39;timeout = 60&#39; \</span>
+<span class="s">        &#39;retries = 5&#39; \</span>
+<span class="s">        &gt; /etc/pip.conf &amp;&amp; \</span>
+<span class="s">    pip3 install --no-cache-dir -U pip packaging &amp;&amp; \</span>
+<span class="s">    pip3 install --no-cache-dir &quot;scikit-build-core&lt;0.10&quot; nanobind &amp;&amp; \</span>
+<span class="s">    pip3 install --no-cache-dir --no-build-isolation ruckig==0.15.3 &amp;&amp; \</span>
+<span class="s">    cd /opt &amp;&amp; \</span>
+<span class="s">    ( timeout 900 git clone --depth 1 -b 4.8.0 https://gitee.com/mirrors/opencv.git opencv-4.8.0 || \</span>
+<span class="s">      ( echo &quot;gitee clone failed, falling back to a GitHub mirror in China&quot; &amp;&amp; rm -rf /opt/opencv-4.8.0 &amp;&amp; \</span>
+<span class="s">        curl -fSL --retry 3 --retry-delay 5 -m 1800 -o /tmp/opencv-4.8.0.tar.gz \</span>
+<span class="s">             https://gh-proxy.com/https://github.com/opencv/opencv/archive/refs/tags/4.8.0.tar.gz &amp;&amp; \</span>
+<span class="s">        tar -xzf /tmp/opencv-4.8.0.tar.gz -C /opt &amp;&amp; rm -f /tmp/opencv-4.8.0.tar.gz ) ) &amp;&amp; \</span>
+<span class="s">    cd /opt/opencv-4.8.0 &amp;&amp; mkdir -p build &amp;&amp; cd build &amp;&amp; \</span>
+<span class="s">    cmake -DCMAKE_BUILD_TYPE=Release \</span>
+<span class="s">          -DCMAKE_INSTALL_PREFIX=/usr/local \</span>
+<span class="s">          -DBUILD_PYTHON_SUPPORT=OFF \</span>
+<span class="s">          -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF \</span>
+<span class="s">          -DWITH_GTK=ON \</span>
+<span class="s">          -DBUILD_LIST=core,imgproc,imgcodecs,videoio,highgui,calib3d,features2d,photo,video,objdetect \</span>
+<span class="s">          -DOPENCV_GENERATE_PKGCONFIG=ON .. &amp;&amp; \</span>
+<span class="s">    make -j$(nproc) &amp;&amp; make install &amp;&amp; \</span>
+<span class="s">    rm -rf /opt/opencv-4.8.0 &amp;&amp; \</span>
+<span class="s">    rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*</span>
+
+<span class="s"># Auto-source the host-mounted ROS setup in interactive shells.</span>
+<span class="s">RUN echo &#39;if [ -f /opt/ros/humble/setup.bash ]; then source /opt/ros/humble/setup.bash; fi&#39; \</span>
+<span class="s">        &gt;&gt; /etc/bash.bashrc</span>
+
+<span class="s"># Make the dynamic linker aware of the host-mounted CUDA paths.</span>
+<span class="s">RUN echo &quot;/usr/local/cuda/lib64&quot;        &gt; /etc/ld.so.conf.d/cuda.conf &amp;&amp; \</span>
+<span class="s">    echo &quot;/usr/local/cuda/targets/aarch64-linux/lib&quot; &gt;&gt; /etc/ld.so.conf.d/cuda.conf</span>
+
+<span class="s">WORKDIR /home/agi</span>
+
+<span class="s"># tini handles PID 1 signal forwarding.</span>
+<span class="s">ENTRYPOINT [&quot;/usr/bin/tini&quot;, &quot;--&quot;]</span>
+<span class="s">CMD [&quot;sleep&quot;, &quot;infinity&quot;]</span>
+<span class="s">EOF</span>
+</pre></div>
+</div>
+</section>
+<section id="run-sh">
+<h3>run.sh<a class="headerlink" href="#run-sh" title="Link to this heading"></a></h3>
+<p>将以下内容保存为 <code class="docutils literal notranslate"><span class="pre">~/aimdk-image/run.sh</span></code>，并赋予执行权限 <code class="docutils literal notranslate"><span class="pre">chmod</span> <span class="pre">+x</span> <span class="pre">run.sh</span></code>。可直接用下面的 <code class="docutils literal notranslate"><span class="pre">cat</span></code> 命令写入：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>&gt;<span class="w"> </span>~/aimdk-image/run.sh<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+<span class="s">#!/bin/bash</span>
+<span class="s"># Launch agi/aimdk-dev:dev with host ROS, CUDA, cuDNN/TRT and aima mounted in.</span>
+<span class="s">set -euo pipefail</span>
+
+<span class="s">IMAGE=&quot;${IMAGE:-agi/aimdk-dev:dev}&quot;</span>
+<span class="s">NAME=&quot;${NAME:-aimdk-dev}&quot;</span>
+
+<span class="s"># ---- helper: only add a -v mount if the host source exists ----</span>
+<span class="s"># Usage: m &lt;src&gt; &lt;dst&gt; [opts:ro|rw|rslave]   (default ro)</span>
+<span class="s">MOUNTS=()</span>
+<span class="s">m() {</span>
+<span class="s">  local src=&quot;$1&quot; dst=&quot;$2&quot; opts=&quot;${3:-ro}&quot;</span>
+<span class="s">  if [ -e &quot;$src&quot; ]; then</span>
+<span class="s">    MOUNTS+=(&quot;-v&quot; &quot;$src:$dst:$opts&quot;)</span>
+<span class="s">  else</span>
+<span class="s">    echo &quot;  mount $src NOT present, skipping&quot; &gt;&amp;2</span>
+<span class="s">  fi</span>
+<span class="s">}</span>
+
+<span class="s"># Host GIDs to add to the container (groups owning device nodes).</span>
+<span class="s">HOST_GIDS=(</span>
+<span class="s">  20    # dialout - /dev/ttyUSB*</span>
+<span class="s">  29    # audio   - /dev/snd</span>
+<span class="s">  44    # video   - /dev/nvmap, /dev/nvhost-* (required by CUDA)</span>
+<span class="s">  106   # input   - /dev/input/event*</span>
+<span class="s">  109   # render  - /dev/dri/renderD*</span>
+<span class="s">  995   # debug   - /dev/nvhost-dbg-*</span>
+<span class="s">  1000  # run     - /agibot/data/var/MapManagerModule</span>
+<span class="s">)</span>
+
+<span class="s"># Translate host GIDs to container-side GIDs via the rootless ID mapping.</span>
+<span class="s">declare -a GROUP_ADDS</span>
+<span class="s">MAP_RAW=$(podman info --format &#39;{{.Host.IDMappings.GIDMap}}&#39;)</span>
+<span class="s">for HG in &quot;${HOST_GIDS[@]}&quot;; do</span>
+<span class="s">  CG=$(echo &quot;$MAP_RAW&quot; | grep -oE &#39;\{[0-9]+ &#39;&quot;$HG&quot;&#39; [0-9]+\}&#39; | head -1 \</span>
+<span class="s">       | grep -oE &#39;^\{[0-9]+&#39; | tr -d &#39;{&#39;)</span>
+<span class="s">  if [ -z &quot;$CG&quot; ]; then</span>
+<span class="s">    echo &quot;GID $HG not mapped in /etc/subgid, skipping&quot; &gt;&amp;2</span>
+<span class="s">  else</span>
+<span class="s">    GROUP_ADDS+=(&quot;--group-add&quot; &quot;$CG&quot;)</span>
+<span class="s">    echo &quot;  $HG (host) -&gt; $CG (container)&quot; &gt;&amp;2</span>
+<span class="s">  fi</span>
+<span class="s">done</span>
+
+<span class="s"># Enumerate userspace CUDA shared libraries to bind-mount (cuDNN, TensorRT, cuBLAS, cuFFT, ...).</span>
+<span class="s">for f in /usr/lib/aarch64-linux-gnu/libcudnn*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libnvinfer*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libnvonnxparser*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libnvparsers*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libnvcaffe_parser*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libcublas*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libcufft*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libcurand*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libcusolver*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libcusparse*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libcupti*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libnpp*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libnvjpeg*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libnvToolsExt*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libnvrtc*.so* ; do</span>
+<span class="s">  m &quot;$f&quot; &quot;$f&quot;</span>
+<span class="s">done</span>
+<span class="s">echo &quot;  CUDA libs to bind-mount: $(ls /usr/lib/aarch64-linux-gnu/libcuda*.so* 2&gt;/dev/null | wc -l) files&quot; &gt;&amp;2</span>
+
+<span class="s"># ncurses dev files (headers, link-time .so symlinks, pkg-config) for the keyboard example.</span>
+<span class="s">for f in /usr/include/curses.h /usr/include/ncurses*.h /usr/include/term.h \</span>
+<span class="s">         /usr/include/termcap.h /usr/include/unctrl.h /usr/include/eti.h \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/libncurses*.so* /usr/lib/aarch64-linux-gnu/libtinfo*.so* \</span>
+<span class="s">         /usr/lib/aarch64-linux-gnu/pkgconfig/ncurses*.pc /usr/lib/aarch64-linux-gnu/pkgconfig/tinfo*.pc; do</span>
+<span class="s">  m &quot;$f&quot; &quot;$f&quot;</span>
+<span class="s">done</span>
+
+<span class="s"># Python include dirs (numpy, ...) that the host /opt/ros CMake configs reference by absolute path.</span>
+<span class="s">while read -r d; do</span>
+<span class="s">  m &quot;$d&quot; &quot;$d&quot;</span>
+<span class="s">done &lt; &lt;(grep -rhoE &#39;/[A-Za-z0-9_./+-]*(dist|site)-packages/[A-Za-z0-9_./+-]*include&#39; \</span>
+<span class="s">           --include=&#39;*.cmake&#39; /opt/ros/humble/share 2&gt;/dev/null | sort -u)</span>
+
+<span class="s"># Extract AGIBOT_* env vars from the firmware-managed bashrc into an env-file.</span>
+<span class="s">AGIBOT_BASHRC=&quot;/home/agi/.aima/env/bashrc&quot;</span>
+<span class="s">ENV_FILE=$(mktemp /tmp/aimdk-env.XXXXXX)</span>
+<span class="s">trap &#39;rm -f &quot;$ENV_FILE&quot;&#39; EXIT</span>
+<span class="s">if [ -r &quot;$AGIBOT_BASHRC&quot; ]; then</span>
+<span class="s">  sed -nE &quot;s/^export (AGIBOT_[A-Z_]+)=&#39;(.*)&#39;\$/\1=\2/p&quot; &quot;$AGIBOT_BASHRC&quot; &gt; &quot;$ENV_FILE&quot;</span>
+<span class="s">  echo &quot;  AGIBOT env vars: $(wc -l &lt; &quot;$ENV_FILE&quot;) loaded from $AGIBOT_BASHRC&quot; &gt;&amp;2</span>
+<span class="s">else</span>
+<span class="s">  echo &quot;  $AGIBOT_BASHRC not readable, skipping AGIBOT_* env&quot; &gt;&amp;2</span>
+<span class="s">fi</span>
+
+<span class="s"># Remove any existing container with the same name.</span>
+<span class="s">if podman ps -a --format &#39;{{.Names}}&#39; | grep -qx &quot;$NAME&quot;; then</span>
+<span class="s">  echo &quot;stopping &amp; removing old $NAME...&quot;</span>
+<span class="s">  podman rm -f &quot;$NAME&quot; &gt;/dev/null</span>
+<span class="s">fi</span>
+
+<span class="s"># If the DDS config exported by the firmware exists, mount it at the container path</span>
+<span class="s"># referenced by FASTRTPS_DEFAULT_PROFILES_FILE (shared discovery with the robot).</span>
+<span class="s">m /home/agi/.aima/env/ros_dds_configuration.xml /etc/ros_dds_configuration.xml</span>
+
+<span class="s"># ---- single fixed mount: the SDK dir is always present and must be rw ----</span>
+<span class="s">m /home/agi/aimdk /home/agi/aimdk rw</span>
+
+<span class="s">echo &quot;starting $NAME from $IMAGE...&quot;</span>
+<span class="s">podman run -d --name &quot;$NAME&quot; \</span>
+<span class="s">  --ipc=host --network=host --pid=host \</span>
+<span class="s">  --device nvidia.com/gpu=all \</span>
+<span class="s">  &quot;${GROUP_ADDS[@]}&quot; \</span>
+<span class="s">  -e HOME=/home/agi \</span>
+<span class="s">  -e FASTRTPS_DEFAULT_PROFILES_FILE=/etc/ros_dds_configuration.xml \</span>
+<span class="s">  -e PATH=/opt/ros/humble/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \</span>
+<span class="s">  -e LD_LIBRARY_PATH=/usr/local/lib:/usr/local/cuda/lib64:/opt/ros/humble/lib:/host-libs/aarch64-linux-gnu \</span>
+<span class="s">  --env-file &quot;$ENV_FILE&quot; \</span>
+<span class="s">  -v /etc/machine-id:/etc/machine-id:ro \</span>
+<span class="s">  -v /usr/lib/aarch64-linux-gnu:/host-libs/aarch64-linux-gnu:ro \</span>
+<span class="s">  -v /opt/ros:/opt/ros:ro \</span>
+<span class="s">  -v /usr/local/bin/aima:/usr/local/bin/aima:ro \</span>
+<span class="s">  -v /dev:/dev:rslave \</span>
+<span class="s">  -v /run/dbus:/run/dbus:rslave \</span>
+<span class="s">  &quot;${MOUNTS[@]}&quot; \</span>
+<span class="s">  &quot;$IMAGE&quot;</span>
+<span class="s">EOF</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2><span class="section-number">4.4.2 </span>构建镜像<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/aimdk-image
+podman<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>agi/aimdk-dev:dev<span class="w"> </span>.
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h2><span class="section-number">4.4.3 </span>启动容器<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/aimdk-image
+./run.sh
+</pre></div>
+</div>
+<p>脚本会自动完成：</p>
+<ul class="simple">
+<li><p>清理同名旧容器</p></li>
+<li><p>把宿主机 <code class="docutils literal notranslate"><span class="pre">dialout</span></code>、<code class="docutils literal notranslate"><span class="pre">audio</span></code>、<code class="docutils literal notranslate"><span class="pre">video</span></code>、<code class="docutils literal notranslate"><span class="pre">input</span></code>、<code class="docutils literal notranslate"><span class="pre">render</span></code>、<code class="docutils literal notranslate"><span class="pre">debug</span></code> 等组转译到容器侧 GID 并 <code class="docutils literal notranslate"><span class="pre">--group-add</span></code> 加入容器</p></li>
+<li><p>挂载 <code class="docutils literal notranslate"><span class="pre">/opt/ros</span></code>、CUDA 工具链、cuDNN/TensorRT 等共享库</p></li>
+<li><p>挂载 <code class="docutils literal notranslate"><span class="pre">/dev</span></code>，支持访问 USB、声卡、输入设备、外接存储</p></li>
+<li><p>挂载 SDK 目录 <code class="docutils literal notranslate"><span class="pre">/home/agi/aimdk</span></code> 到容器内同名路径（读写）</p></li>
+<li><p>若存在 DDS 配置 <code class="docutils literal notranslate"><span class="pre">/home/agi/.aima/env/ros_dds_configuration.xml</span></code>，挂到容器内 <code class="docutils literal notranslate"><span class="pre">/etc/ros_dds_configuration.xml</span></code>（与机器人共享话题发现）</p></li>
+<li><p>其余宿主路径（CUDA 库、ncurses 开发文件等）<strong>存在才挂</strong>（<code class="docutils literal notranslate"><span class="pre">m()</span></code> 函数），缺失自动跳过，跨设备可移植</p></li>
+<li><p>启动一个长驻容器 <code class="docutils literal notranslate"><span class="pre">aimdk-dev</span></code>，使用 <code class="docutils literal notranslate"><span class="pre">--ipc=host</span> <span class="pre">--network=host</span> <span class="pre">--pid=host</span></code> 与宿主机共享命名空间</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>默认镜像名 <code class="docutils literal notranslate"><span class="pre">agi/aimdk-dev:dev</span></code>、容器名 <code class="docutils literal notranslate"><span class="pre">aimdk-dev</span></code>，可通过环境变量 <code class="docutils literal notranslate"><span class="pre">IMAGE</span></code> / <code class="docutils literal notranslate"><span class="pre">NAME</span></code> 覆盖：</p>
+<p>IMAGE=agi/aimdk-dev:dev NAME=my-dev ./run.sh</p>
+</div>
+</section>
+<section id="id6">
+<h2><span class="section-number">4.4.4 </span>进入容器<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>podman<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>aimdk-dev<span class="w"> </span>bash
+
+<span class="c1"># 容器交互 shell 已自动 source /opt/ros/humble/setup.bash</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>list<span class="w">   </span><span class="c1"># 应能看到机器人话题</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h2><span class="section-number">4.4.5 </span>构建并运行<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>容器内的 <code class="docutils literal notranslate"><span class="pre">/home/agi/aimdk</span></code> 与宿主机同名目录是同一份文件。在容器中按标准流程构建：</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>若此前在宿主机上构建过，需先清理旧产物再构建，否则会报 <code class="docutils literal notranslate"><span class="pre">gmake:</span> <span class="pre">/usr/local/bin/cmake:</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code>（旧产物中记录的 cmake 路径在容器内不存在）：</p>
+<p>rm -rf ~/aimdk/build ~/aimdk/install ~/aimdk/log</p>
+<p>该目录宿主机与容器内是同一份文件，清理后宿主机侧亦需重新构建。</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 非上位机/外接算力包时此步可跳过</span>
+<span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+
+<span class="c1"># 进入 SDK 目录构建（上位机模式请将 SDK 放至 ~/aimdk）</span>
+<span class="nb">cd</span><span class="w"> </span>~/aimdk<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>colcon<span class="w"> </span>build
+
+<span class="c1"># 加载构建产物</span>
+<span class="nb">source</span><span class="w"> </span>install/local_setup.bash
+</pre></div>
+</div>
+<p>之后可前往 <a class="reference internal" href="run_example.html"><span class="std std-doc">运行一个代码示例</span></a> 继续。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="prerequisites.html" class="btn btn-neutral float-left" title="4.1 阅读用户使用指南，熟悉相关术语及安全注意事项" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="run_example.html" class="btn btn-neutral float-right" title="4.5 首次运行前：构建 SDK" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2025 智元创新（上海）科技股份有限公司。</p>
+  </div>
+
+  <div role="contentinfo" class="beian"><p>
+	<a href="https://beian.miit.gov.cn" target="_blank">沪ICP备2023019007号-2</a><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=31011502401815" target="_blank"><img with="16" height="16" src=../_static/beian-icon.png alt="beian"></img>沪公网安备31011502401815号</a></p></div>
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

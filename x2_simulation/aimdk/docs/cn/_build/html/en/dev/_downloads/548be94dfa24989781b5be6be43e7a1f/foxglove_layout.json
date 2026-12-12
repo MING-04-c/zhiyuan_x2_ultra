@@ -1,0 +1,176 @@
+{
+  "configById": {
+    "Image!3uaqfl": {
+      "cameraState": {
+        "distance": 20,
+        "perspective": true,
+        "phi": 60,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 60,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {},
+      "layers": {},
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {
+        "imageTopic": "/aima/hal/sensor/rgb_head_front_center/rgb_image/compressed",
+        "calibrationTopic": "/aima/hal/sensor/rgb_head_front_center/camera_info"
+      }
+    },
+    "TransformTree!1x6xlz3": {},
+    "3D!4h2shil": {
+      "cameraState": {
+        "distance": 7.169718448166827,
+        "perspective": true,
+        "phi": 51.81818181819366,
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOffset": [
+          1.925555282550379,
+          -0.29000302203140244,
+          -3.7627255213825705e-17
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "thetaOffset": 111.27272727272965,
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {
+        "transforms": {
+          "visible": false
+        },
+        "ignoreColladaUpAxis": true,
+        "meshUpAxis": "z_up"
+      },
+      "transforms": {},
+      "topics": {
+        "/aima/hal/sensor/lidar_chest_front/lidar_pointcloud": {
+          "visible": true,
+          "colorField": "intensity",
+          "colorMode": "colormap",
+          "colorMap": "turbo"
+        },
+        "/perception/debug/obstacle_cluster": {
+          "visible": false
+        },
+        "/aima/hal/sensor/rgb_head_rear/camera_info": {
+          "visible": false
+        },
+        "/aima/hal/sensor/rgb_head_front_center/rgb_image/compressed": {
+          "visible": false,
+          "cameraInfoTopic": "/aima/hal/sensor/rgb_head_front_center/camera_info"
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": true,
+          "drawBehind": false,
+          "instanceId": "d3834cc3-4c3e-40a9-8929-a318e6037634",
+          "layerId": "foxglove.Grid",
+          "size": 10,
+          "divisions": 10,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "44530a1b-44f8-4bf8-beb2-0a9e2df95e96": {
+          "controlMode": "transforms",
+          "jointStatesTopic": "",
+          "displayMode": "auto",
+          "fallbackColor": "#ffffff",
+          "showAxis": false,
+          "axisScale": 1,
+          "showOutlines": true,
+          "opacity": 1,
+          "visible": true,
+          "instanceId": "44530a1b-44f8-4bf8-beb2-0a9e2df95e96",
+          "layerId": "foxglove.Urdf",
+          "label": "URDF",
+          "sourceType": "filePath",
+          "url": "",
+          "filePath": "$URDF_DIR/x2_ultra.urdf",
+          "parameter": "",
+          "topic": "",
+          "framePrefix": "",
+          "order": 1
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "synchronize": false,
+      "imageMode": {},
+      "followTf": "base_link"
+    }
+  },
+  "globalVariables": {
+    "globalVariable": 3
+  },
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "direction": "row",
+    "first": {
+      "first": "Image!3uaqfl",
+      "second": "TransformTree!1x6xlz3",
+      "direction": "column"
+    },
+    "second": "3D!4h2shil"
+  }
+}
