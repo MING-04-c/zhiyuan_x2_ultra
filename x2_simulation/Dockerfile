@@ -43,5 +43,18 @@ RUN mkdir -p /agibot/data/var \
         '    source /workspace/aimdk/install/local_setup.bash' \
         'fi' >> /root/.bashrc
 
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        libpcl-dev \
+        python3-opencv \
+        python3-yaml \
+        ros-humble-navigation2 \
+        ros-humble-octomap-server \
+        ros-humble-pcl-conversions \
+        ros-humble-rviz2 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m pip install --no-cache-dir 'numpy<2' 'mujoco==3.3.7' 'open3d-cpu==0.19.0'
+
 WORKDIR /workspace
 CMD ["bash"]

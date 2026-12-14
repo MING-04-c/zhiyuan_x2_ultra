@@ -2,6 +2,7 @@
 build/
 install/
 log/
+/x2_simulation/agibot_ws/maps/
 
 # Local editor and agent files
 .vscode/

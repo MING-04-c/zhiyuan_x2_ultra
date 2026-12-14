@@ -2,10 +2,13 @@
 
 ```text
 x2_simulation/
-├── Dockerfile                # ROS 2 Humble 和仿真运行依赖
+├── Dockerfile                # ROS 2 Humble、仿真、建图和导航依赖
 ├── run_docker.sh             # 启动容器并挂载项目
 ├── sim_mujoco/               # MuJoCo 程序、机器人模型和场景
 ├── mc/                       # 仿真用运控程序和配置
+├── agibot_ws/
+│   └── src/                  # 官方建图和导航源码
+│       └── sim_navigation/   # 本项目的虚拟雷达和仿真导航入口
 ├── aimdk/                    # 按官方 SDK 布局组织的 ROS 2 工作区
 │   ├── src/
 │   │   ├── aimdk_msgs/       # ROS 消息和服务接口
@@ -31,3 +34,4 @@ x2_simulation/
 - [启动 Docker 容器](document/DOCKER.md)
 - [启动仿真和运行控制示例](document/simulation.md)
 - [编译 AimDK 工作区](document/aimdk.md)
+- [建图与导航](document/navigation.md)

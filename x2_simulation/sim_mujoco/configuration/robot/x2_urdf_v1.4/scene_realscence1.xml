@@ -1,0 +1,23 @@
+<!-- 独立场景：地面 + 灯光 + 场地片段。估计版场地，非按实物复原。由 sim/site/gen_site.py 生成，勿手改。 -->
+<mujoco model="X2 realscence1">
+  <include file="X2-Ultra-omnipicker.xml"/>
+  <statistic center="0.85 -2.3 1" extent="6.7"/>
+  <visual>
+    <global offwidth="2048" offheight="2048" azimuth="210" elevation="-35"/>
+    <quality shadowsize="4096" offsamples="4"/>
+    <headlight ambient="0.38 0.38 0.38" diffuse="0.35 0.35 0.35" specular="0.05 0.05 0.05"/>
+    <map znear="0.005" zfar="80"/>
+    <rgba haze="0.08 0.08 0.09 1"/>
+  </visual>
+  <asset>
+    <texture name="site_sky" type="skybox" builtin="flat" rgb1="0.07 0.07 0.08" rgb2="0.07 0.07 0.08" width="32" height="32"/>
+  </asset>
+  <worldbody>
+    <light name="site_light_sun" directional="true" pos="0 0 8" dir="0.08 0.05 -1" diffuse="0.45 0.45 0.45" specular="0.05 0.05 0.05" castshadow="true"/>
+    <light name="site_light_aisle" pos="2.4 0 2.9" dir="0 0 -1" diffuse="0.25 0.25 0.25" specular="0 0 0" castshadow="false" attenuation="1 0 0"/>
+    <light name="site_light_front" pos="-2.0 1.0 2.9" dir="0 0 -1" diffuse="0.2 0.2 0.2" specular="0 0 0" castshadow="false"/>
+    <light name="site_light_promo" pos="3.0 -6.5 2.9" dir="0 0 -1" diffuse="0.2 0.2 0.2" specular="0 0 0" castshadow="false"/>
+    <geom name="floor" type="plane" size="0 0 0.05" rgba="0.30 0.32 0.34 1" friction="0.9 0.005 0.0001"/>
+  </worldbody>
+  <include file="realscence1/site_v0_fragment.xml"/>
+</mujoco>

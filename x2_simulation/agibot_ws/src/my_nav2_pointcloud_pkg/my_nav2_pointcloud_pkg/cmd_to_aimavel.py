@@ -37,6 +37,7 @@ class CmdVelToAimaVelocity(Node):
 
         self.declare_parameter('max_angular_speed', 1.0)
         self.declare_parameter('min_angular_speed', 0.1)
+        self.declare_parameter('min_in_place_angular_speed', 0.0)
 
         self.cmd_vel_topic = self.get_parameter('cmd_vel_topic').value
         self.output_topic = self.get_parameter('output_topic').value
@@ -56,6 +57,10 @@ class CmdVelToAimaVelocity(Node):
 
         self.max_angular_speed = float(self.get_parameter('max_angular_speed').value)
         self.min_angular_speed = float(self.get_parameter('min_angular_speed').value)
+        self.min_in_place_angular_speed = min(
+            self.max_angular_speed,
+            max(self.min_angular_speed, self.get_parameter('min_in_place_angular_speed').value),
+        )
 
         # ---------------- state ----------------
         self.forward_velocity = 0.0
@@ -181,7 +186,9 @@ class CmdVelToAimaVelocity(Node):
         # then apply startup threshold rule
         fwd = self.apply_deadband_and_min(fwd, self.min_forward_speed)
         lat = self.apply_deadband_and_min(lat, self.min_lateral_speed)
-        ang = self.apply_deadband_and_min(ang, self.min_angular_speed)
+        turning_in_place = fwd == 0.0 and lat == 0.0
+        minimum = self.min_in_place_angular_speed if turning_in_place else self.min_angular_speed
+        ang = self.apply_deadband_and_min(ang, minimum)
 
         self.forward_velocity = fwd
         self.lateral_velocity = lat

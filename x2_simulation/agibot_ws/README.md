@@ -344,63 +344,15 @@ ls -lh scans_*.pcd
 
 ## 7. 合并 PCD 地图
 
-仓库根目录的 `merge_pcd.py` 当前是空占位文件，而实际运行目录下的脚本又
-被 `.gitignore` 排除。为保证从 GitHub 新克隆后也能完成课程流程，可在 PCD
-目录创建下面的脚本：
+正常退出 FAST-LIO，等最后一批点云保存后运行工作区根目录的 `merge_pcd.py`。脚本读取本轮采集的 `scans_*.pcd`，按分片编号合并并做 5 cm 体素降采样。请让目录里只存放同一次建图的分片。
 
 ```bash
-cd "$AGIBOT_WS/src/spark-fast-lio/spark_fast_lio/PCD"
-nano merge_pcd.py
+PCD_DIR="$AGIBOT_WS/src/spark-fast-lio/spark_fast_lio/PCD"
+python3 "$AGIBOT_WS/merge_pcd.py" "$PCD_DIR"
+ls -lh "$PCD_DIR/map_merged.pcd"
 ```
 
-粘贴以下内容并保存：
-
-```python
-import glob
-import re
-
-import open3d as o3d
-
-
-def natural_key(path):
-    return [
-        int(text) if text.isdigit() else text
-        for text in re.split(r"(\d+)", path)
-    ]
-
-
-pcd_files = sorted(glob.glob("scans_*.pcd"), key=natural_key)
-if not pcd_files:
-    raise FileNotFoundError("当前目录没有 scans_*.pcd")
-
-merged = o3d.geometry.PointCloud()
-for filename in pcd_files:
-    print("loading", filename)
-    merged += o3d.io.read_point_cloud(filename)
-
-print("total raw points:", len(merged.points))
-merged = merged.voxel_down_sample(voxel_size=0.05)
-print("after voxel:", len(merged.points))
-merged.estimate_normals()
-
-o3d.io.write_point_cloud(
-    "map_merged.pcd",
-    merged,
-    write_ascii=False,
-    compressed=False,
-)
-print("saved map_merged.pcd")
-```
-
-运行合并：
-
-```bash
-python3 merge_pcd.py
-ls -lh map_merged.pcd
-```
-
-如果地图过大，可把 `voxel_size=0.05` 调大到 `0.10`；地图会更小、处理更快，
-但细节也会减少。
+`map_merged.pcd` 供下面的 OctoMap 和 NDT 使用。如果地图过大，可在合并命令末尾加 `--voxel-size 0.10`。地图会更小，细节也会减少。
 
 ## 8. 生成 Nav2 二维地图
 

@@ -1,5 +1,6 @@
 #include <lidar_localization/lidar_localization_component.hpp>
 #include <chrono>
+#include <cmath>
 
 PCLLocalization::PCLLocalization(const rclcpp::NodeOptions & options)
 : rclcpp_lifecycle::LifecycleNode("lidar_localization", options),
@@ -34,6 +35,10 @@ PCLLocalization::PCLLocalization(const rclcpp::NodeOptions & options)
   declare_parameter("initial_pose_qz", 0.0);
   declare_parameter("initial_pose_qw", 1.0);
   declare_parameter("use_odom", false);
+  declare_parameter("use_odom_tf_prior", false);
+  declare_parameter("odom_hold_seconds", 0.0);
+  declare_parameter("max_odom_position_correction", 0.35);
+  declare_parameter("max_odom_angle_correction", 0.30);
   declare_parameter("use_imu", false);
   declare_parameter("enable_debug", false);
   declare_parameter("enable_timer_publishing", false);
@@ -206,6 +211,10 @@ void PCLLocalization::initializeParameters()
   get_parameter("initial_pose_qz", initial_pose_qz_);
   get_parameter("initial_pose_qw", initial_pose_qw_);
   get_parameter("use_odom", use_odom_);
+  get_parameter("use_odom_tf_prior", use_odom_tf_prior_);
+  get_parameter("odom_hold_seconds", odom_hold_seconds_);
+  get_parameter("max_odom_position_correction", max_odom_position_correction_);
+  get_parameter("max_odom_angle_correction", max_odom_angle_correction_);
   get_parameter("use_imu", use_imu_);
   get_parameter("enable_debug", enable_debug_);
   get_parameter("enable_timer_publishing", enable_timer_publishing_);
@@ -337,9 +346,13 @@ void PCLLocalization::initialPoseReceived(const geometry_msgs::msg::PoseWithCova
   }
   initialpose_recieved_ = true;
   corrent_pose_with_cov_stamped_ptr_ = msg;
-  pose_pub_->publish(*corrent_pose_with_cov_stamped_ptr_);
+  map_to_odom_anchor_.reset();
+  last_matched_tf_.reset();
+  if (!use_odom_tf_prior_) {
+    pose_pub_->publish(*corrent_pose_with_cov_stamped_ptr_);
+  }
 
-  if(last_scan_ptr_) {
+  if (last_scan_ptr_ && !use_odom_tf_prior_) {
     cloudReceived(last_scan_ptr_);
   }
 
@@ -369,6 +382,8 @@ void PCLLocalization::mapReceived(const sensor_msgs::msg::PointCloud2::SharedPtr
   }
 
   map_recieved_ = true;
+  map_to_odom_anchor_.reset();
+  last_matched_tf_.reset();
   RCLCPP_INFO(get_logger(), "mapReceived end");
 }
 
@@ -464,6 +479,39 @@ void PCLLocalization::imuReceived(const sensor_msgs::msg::Imu::ConstSharedPtr ms
 
 }
 
+std::optional<tf2::Transform> PCLLocalization::lookupOdometryPose(const rclcpp::Time & stamp)
+{
+  try {
+    const auto transform = tfbuffer_.lookupTransform(
+      odom_frame_id_, base_frame_id_, stamp, rclcpp::Duration::from_seconds(0.1));
+    tf2::Transform odom_to_base;
+    tf2::fromMsg(transform.transform, odom_to_base);
+    return odom_to_base;
+  } catch (const tf2::TransformException & ex) {
+    RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+      "Could not get transform %s to %s: %s", base_frame_id_.c_str(), odom_frame_id_.c_str(), ex.what());
+    return std::nullopt;
+  }
+}
+
+// Keep the last accepted map correction while fresh odometry moves base_link.
+// Only a successful match can renew the deadline.
+void PCLLocalization::holdMapCorrection(const rclcpp::Time & stamp)
+{
+  if (!last_matched_tf_ || odom_hold_seconds_ <= 0.0) {
+    return;
+  }
+  const double age = (stamp - rclcpp::Time(last_matched_tf_->header.stamp)).seconds();
+  if (age <= 0.0 || age > odom_hold_seconds_) {
+    return;
+  }
+  auto held = *last_matched_tf_;
+  held.header.stamp = stamp;
+  broadcaster_.sendTransform(held);
+  RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 1000,
+    "Using odometry since last NDT match (%.2f s)", age);
+}
+
 void PCLLocalization::cloudReceived(const sensor_msgs::msg::PointCloud2::ConstSharedPtr msg)
 {
   if (!msg) {
@@ -521,10 +569,25 @@ void PCLLocalization::cloudReceived(const sensor_msgs::msg::PointCloud2::ConstSh
   pcl::PointCloud<pcl::PointXYZI>::Ptr tmp_ptr(new pcl::PointCloud<pcl::PointXYZI>(tmp));
   registration_->setInputSource(tmp_ptr);
 
-  Eigen::Affine3d affine;
-  tf2::fromMsg(corrent_pose_with_cov_stamped_ptr_->pose.pose, affine);
-
-  Eigen::Matrix4f init_guess = affine.matrix().cast<float>();
+  std::optional<tf2::Transform> odom_pose;
+  std::optional<tf2::Transform> predicted_pose;
+  Eigen::Affine3d guess;
+  tf2::fromMsg(corrent_pose_with_cov_stamped_ptr_->pose.pose, guess);
+  if (use_odom_tf_prior_) {
+    odom_pose = lookupOdometryPose(msg->header.stamp);
+    if (!odom_pose) {
+      return;
+    }
+    if (map_to_odom_anchor_) {
+      // MuJoCo supplies stable relative odometry. Keep the first aligned
+      // map-to-odom transform as a reference until the next explicit seed.
+      predicted_pose = map_to_odom_anchor_.value() * odom_pose.value();
+      geometry_msgs::msg::TransformStamped prediction;
+      prediction.transform = tf2::toMsg(*predicted_pose);
+      guess = tf2::transformToEigen(prediction);
+    }
+  }
+  const Eigen::Matrix4f init_guess = guess.matrix().cast<float>();
 
   pcl::PointCloud<pcl::PointXYZI>::Ptr output_cloud(new pcl::PointCloud<pcl::PointXYZI>);
   rclcpp::Clock system_clock;
@@ -536,16 +599,44 @@ void PCLLocalization::cloudReceived(const sensor_msgs::msg::PointCloud2::ConstSh
   double fitness_score = registration_->getFitnessScore();
   if (!has_converged) {
     RCLCPP_WARN(get_logger(), "The registration didn't converge.");
+    holdMapCorrection(msg->header.stamp);
     return;
   }
   if (fitness_score > score_threshold_) {
     RCLCPP_WARN(get_logger(), "The fitness score is over %lf.", score_threshold_);
+    if (use_odom_tf_prior_) {
+      holdMapCorrection(msg->header.stamp);
+      return;
+    }
   }
 
   Eigen::Matrix4f final_transformation = registration_->getFinalTransformation();
+  if (use_odom_tf_prior_ && (!std::isfinite(fitness_score) || !final_transformation.allFinite())) {
+    holdMapCorrection(msg->header.stamp);
+    return;
+  }
   Eigen::Matrix3d rot_mat = final_transformation.block<3, 3>(0, 0).cast<double>();
   Eigen::Quaterniond quat_eig(rot_mat);
   geometry_msgs::msg::Quaternion quat_msg = tf2::toMsg(quat_eig);
+  if (use_odom_tf_prior_) {
+    const tf2::Transform matched_pose(
+      tf2::Quaternion(quat_eig.x(), quat_eig.y(), quat_eig.z(), quat_eig.w()),
+      tf2::Vector3(final_transformation(0, 3), final_transformation(1, 3), final_transformation(2, 3)));
+    if (predicted_pose) {
+      const auto correction = predicted_pose->inverseTimes(matched_pose);
+      const double translation_error = correction.getOrigin().length();
+      const double angle_error = correction.getRotation().getAngleShortestPath();
+      if (translation_error > max_odom_position_correction_ || angle_error > max_odom_angle_correction_) {
+        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+          "Ignoring NDT pose inconsistent with odometry (%.3f m, %.3f rad)",
+          translation_error, angle_error);
+        holdMapCorrection(msg->header.stamp);
+        return;
+      }
+    } else {
+      map_to_odom_anchor_ = matched_pose * odom_pose->inverse();
+    }
+  }
 
   corrent_pose_with_cov_stamped_ptr_->header.stamp = msg->header.stamp;
   corrent_pose_with_cov_stamped_ptr_->header.frame_id = global_frame_id_;
@@ -573,25 +664,21 @@ void PCLLocalization::cloudReceived(const sensor_msgs::msg::PointCloud2::ConstSh
       tf2::Transform map_to_base_link_tf;
       tf2::fromMsg(map_to_base_link_stamped.transform, map_to_base_link_tf);
 
-      geometry_msgs::msg::TransformStamped odom_to_base_link_msg;
-      try {
-        odom_to_base_link_msg = tfbuffer_.lookupTransform(
-          odom_frame_id_, base_frame_id_, msg->header.stamp, rclcpp::Duration::from_seconds(0.1));
-      } catch (tf2::TransformException & ex) {
-        RCLCPP_WARN(
-          this->get_logger(), "Could not get transform %s to %s: %s",
-          base_frame_id_.c_str(), odom_frame_id_.c_str(), ex.what());
+      if (!odom_pose) {
+        odom_pose = lookupOdometryPose(msg->header.stamp);
+      }
+      if (!odom_pose) {
         return;
       }
-      tf2::Transform odom_to_base_link_tf;
-      tf2::fromMsg(odom_to_base_link_msg.transform, odom_to_base_link_tf);
-
-      tf2::Transform map_to_odom_tf = map_to_base_link_tf * odom_to_base_link_tf.inverse();
+      tf2::Transform map_to_odom_tf = map_to_base_link_tf * odom_pose->inverse();
       geometry_msgs::msg::TransformStamped map_to_odom_stamped;
       map_to_odom_stamped.header.stamp = msg->header.stamp;
       map_to_odom_stamped.header.frame_id = global_frame_id_;
       map_to_odom_stamped.child_frame_id = odom_frame_id_;
       map_to_odom_stamped.transform = tf2::toMsg(map_to_odom_tf);
+      if (use_odom_tf_prior_ && odom_hold_seconds_ > 0.0) {
+        last_matched_tf_ = map_to_odom_stamped;
+      }
       broadcaster_.sendTransform(map_to_odom_stamped);
     }
 

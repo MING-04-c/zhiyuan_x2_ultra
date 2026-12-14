@@ -1,6 +1,7 @@
 #include <chrono>
 #include <iostream>
 #include <memory>
+#include <optional>
 #include <string>
 #include <thread>
 #include <utility>
@@ -9,6 +10,7 @@
 #include <pcl/registration/gicp.h>
 #include <pcl/io/ply_io.h>
 
+#include <tf2/LinearMath/Transform.h>
 #include <tf2/transform_datatypes.h>
 #include <tf2/utils.h>
 #include <tf2_ros/buffer.h>
@@ -61,6 +63,7 @@ public:
   void odomReceived(const nav_msgs::msg::Odometry::ConstSharedPtr msg);
   void imuReceived(const sensor_msgs::msg::Imu::ConstSharedPtr msg);
   void cloudReceived(const sensor_msgs::msg::PointCloud2::ConstSharedPtr msg);
+  std::optional<tf2::Transform> lookupOdometryPose(const rclcpp::Time & stamp);
   // void gnssReceived();
 
   tf2_ros::TransformBroadcaster broadcaster_;
@@ -90,6 +93,10 @@ public:
   geometry_msgs::msg::PoseWithCovarianceStamped::SharedPtr corrent_pose_with_cov_stamped_ptr_;
   nav_msgs::msg::Path::SharedPtr path_ptr_;
   sensor_msgs::msg::PointCloud2::ConstSharedPtr last_scan_ptr_;
+  std::optional<tf2::Transform> map_to_odom_anchor_;
+  std::optional<geometry_msgs::msg::TransformStamped> last_matched_tf_;
+  double odom_hold_seconds_{0.0};
+  void holdMapCorrection(const rclcpp::Time & stamp);
 
   bool map_recieved_{false};
   bool initialpose_recieved_{false};
@@ -119,6 +126,9 @@ public:
   double initial_pose_qw_;
 
   bool use_odom_{false};
+  bool use_odom_tf_prior_{false};
+  double max_odom_position_correction_;
+  double max_odom_angle_correction_;
   double last_odom_received_time_;
   bool use_imu_{false};
   bool enable_debug_{false};

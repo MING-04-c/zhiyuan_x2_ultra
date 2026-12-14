@@ -1,9 +1,11 @@
 #include "spark_fast_lio.h"
 
 #include <cmath>
+#include <filesystem>
 #include <stdexcept>
 
 #include <omp.h>
+#include <pcl/io/pcd_io.h>
 #include <pcl_conversions/pcl_conversions.h>
 #include <rclcpp_components/register_node_macro.hpp>
 
@@ -75,6 +77,10 @@ SPARKFastLIO2::SPARKFastLIO2(const rclcpp::NodeOptions &options)
   extrinsics_timeout_s_ = declare_parameter<double>("extrinsics_timeout_s", 10.0);
   pcd_save_en_          = declare_parameter<bool>("pcd_save.pcd_save_en", false);
   pcd_save_interval_    = declare_parameter<int>("pcd_save.interval", -1);
+  pcd_save_directory_ = declare_parameter<std::string>("pcd_save.directory", root_dir_ + "PCD");
+  if (pcd_save_en_) {
+    std::filesystem::create_directories(pcd_save_directory_);
+  }
 
   point_filter_num_ = declare_parameter<int>("point_filter_num", 4);
 
@@ -102,6 +108,12 @@ SPARKFastLIO2::SPARKFastLIO2(const rclcpp::NodeOptions &options)
   auto imu_qos = rclcpp::SensorDataQoS();
   sub_imu_ = create_subscription<sensor_msgs::msg::Imu>(
       "imu", imu_qos, std::bind(&SPARKFastLIO2::imuCallback, this, std::placeholders::_1));
+  const auto motion_odom_topic = declare_parameter<std::string>("mapping.stationary_odom_topic", "");
+  if (!motion_odom_topic.empty()) {
+    sub_motion_odom_ = create_subscription<nav_msgs::msg::Odometry>(
+        motion_odom_topic, rclcpp::SensorDataQoS(),
+        std::bind(&SPARKFastLIO2::motionOdometryCallback, this, std::placeholders::_1));
+  }
 
   rclcpp::QoS qos((rclcpp::SystemDefaultsQoS().keep_last(1).durability_volatile()));
   pub_cloud_full_  = create_publisher<sensor_msgs::msg::PointCloud2>("cloud_registered", qos);
@@ -460,6 +472,28 @@ void SPARKFastLIO2::imuCallback(const sensor_msgs::msg::Imu::ConstSharedPtr msg)
   sig_buffer_.notify_all();
 }
 
+void SPARKFastLIO2::motionOdometryCallback(const nav_msgs::msg::Odometry &msg) {
+  const auto stamp = rclcpp::Time(msg.header.stamp).seconds();
+  if (stamp <= motion_odom_time_) {
+    return;
+  }
+  const auto &linear = msg.twist.twist.linear;
+  const auto &angular = msg.twist.twist.angular;
+  const bool stopped = std::hypot(linear.x, linear.y, linear.z) < 0.02 &&
+      std::hypot(angular.x, angular.y, angular.z) < 0.04;
+  if (!stopped) {
+    stationary_since_ = 0.0;
+  } else if (stationary_since_ == 0.0 || stamp - motion_odom_time_ > 0.15) {
+    stationary_since_ = stamp;
+  }
+  motion_odom_time_ = stamp;
+}
+
+bool SPARKFastLIO2::odometryIsStationary(double scan_end) const {
+  return stationary_since_ > 0.0 && scan_end - stationary_since_ >= 0.30 &&
+      std::abs(scan_end - motion_odom_time_) < 0.15;
+}
+
 void SPARKFastLIO2::integrateIMU(esekfom::esekf<state_ikfom, 12, input_ikfom> &state,
                                  const sensor_msgs::msg::Imu &msg) {
   V3D angvel_avr, acc_avr, acc_imu, vel_imu, pos_imu;
@@ -813,31 +847,39 @@ void SPARKFastLIO2::publishFrameWorld(
   pubCloud->publish(cloud_msg);
   publish_count_ -= PUBFRAME_PERIOD;
 
-  // Optionally do the pcd_save_en_ part
   if (pcd_save_en_) {
-    int nsize = cloud_undistort_->points.size();
-    PointCloudXYZI::Ptr laserCloudWorld2(new PointCloudXYZI(nsize, 1));
+    PointCloudXYZI scan(cloud_undistort_->size(), 1);
+    for (size_t i = 0; i < scan.size(); ++i) {
+      pclPointBodyToWorld(&cloud_undistort_->points[i], &scan.points[i]);
+    }
+    *cloud_to_be_saved_ += scan;
+    ++scans_in_chunk_;
+    if (pcd_save_interval_ > 0 && scans_in_chunk_ >= pcd_save_interval_) {
+      savePcdChunk();
+    }
+  }
+}
 
-    for (int i = 0; i < nsize; i++) {
-      pclPointBodyToWorld(&cloud_undistort_->points[i], &laserCloudWorld2->points[i]);
-    }
-    if (pcd_save_interval_ > 0) {
-      *cloud_to_be_saved_ += *laserCloudWorld2;  // see below if you store that as a member
-    }
+SPARKFastLIO2::~SPARKFastLIO2() {
+  savePcdChunk();
+}
 
-    static int scan_wait_num = 0;
-    scan_wait_num++;
-    if (cloud_to_be_saved_->size() > 0 && pcd_save_interval_ > 0 &&
-        scan_wait_num >= pcd_save_interval_) {
-      pcd_index_++;
-      std::string all_points_dir(std::string(ROOT_DIR) + "PCD/scans_" + std::to_string(pcd_index_) +
-                                 ".pcd");
-      pcl::PCDWriter pcd_writer;
-      std::cout << "Current scan saved to /PCD/ " << all_points_dir << std::endl;
-      pcd_writer.writeBinary(all_points_dir, *cloud_to_be_saved_);
-      cloud_to_be_saved_->clear();
-      scan_wait_num = 0;
+void SPARKFastLIO2::savePcdChunk() {
+  if (!pcd_save_en_ || !cloud_to_be_saved_ || cloud_to_be_saved_->empty()) {
+    return;
+  }
+  const auto path = std::filesystem::path(pcd_save_directory_) /
+      ("scans_" + std::to_string(pcd_index_ + 1) + ".pcd");
+  try {
+    if (pcl::io::savePCDFileBinary(path.string(), *cloud_to_be_saved_) != 0) {
+      throw std::runtime_error("PCD writer returned an error");
     }
+    RCLCPP_INFO(get_logger(), "Saved PCD chunk: %s", path.c_str());
+    ++pcd_index_;
+    cloud_to_be_saved_->clear();
+    scans_in_chunk_ = 0;
+  } catch (const std::exception &error) {
+    RCLCPP_ERROR(get_logger(), "Could not save PCD chunk %s: %s", path.c_str(), error.what());
   }
 }
 
@@ -1012,7 +1054,24 @@ void SPARKFastLIO2::processLidarAndImu(MeasureGroup &Measures) {
   cloud_undistort_->clear();
   feats_undistort_->clear();
 
+  auto previous_state = kf_.get_x();
+  auto previous_covariance = kf_.get_P();
   imu_processor_->Process(Measures, kf_, cloud_undistort_);
+  const bool stationary = odometryIsStationary(Measures.lidar_end_time);
+  if (stationary && (!enable_gravity_alignment_ || is_gravity_aligned_ || base_frame_.empty()) &&
+      !last_scan_unmatched_ && ikd_tree_.Root_Node != nullptr &&
+      !cloud_undistort_->empty()) {
+    // The simulator confirms zero motion without supplying a map pose.
+    previous_state.vel.setZero();
+    kf_.change_x(previous_state);
+    kf_.change_P(previous_covariance);
+    kf_for_preintegration_.reset();
+    latest_state_ = previous_state;
+    latest_state_.pos = R_gravity_aligned_ * latest_state_.pos;
+    latest_state_.rot = R_gravity_aligned_ * latest_state_.rot;
+    publishMappingFrame(false);
+    return;
+  }
   feats_undistort_->reserve(cloud_undistort_->size() / point_filter_num_);
 
   for (size_t i = 0; i < cloud_undistort_->points.size(); i++) {
@@ -1082,6 +1141,24 @@ void SPARKFastLIO2::processLidarAndImu(MeasureGroup &Measures) {
   double t_update_start = omp_get_wtime();
   double solve_H_time   = 0;
   kf_.update_iterated_dyn_share_modified(LASER_POINT_COV, solve_H_time);
+  if (sub_motion_odom_) {
+    last_scan_unmatched_ = effect_feat_num_ == 0;
+    if (last_scan_unmatched_) {
+      // Reject this frame before an unobserved IMU prediction reaches the map.
+      previous_state.vel.setZero();
+      kf_.change_x(previous_state);
+      kf_.change_P(previous_covariance);
+      kf_for_preintegration_.reset();
+      RCLCPP_WARN_THROTTLE(get_logger(), *clock_, 2000,
+                           "Scan did not match the map. Skipping this PCD update.");
+      return;
+    }
+    if (stationary) {
+      auto stopped_state = kf_.get_x();
+      stopped_state.vel.setZero();
+      kf_.change_x(stopped_state);
+    }
+  }
 
   /***** Perform gravity alignment *****/
   // NOTE(hlim): Introduce a delay using `num_moving_frames_thr_` to make sure
@@ -1132,10 +1209,15 @@ void SPARKFastLIO2::processLidarAndImu(MeasureGroup &Measures) {
     return;
   }
 
-  /******* Publish topics *******/
+  publishMappingFrame(true);
+}
+
+void SPARKFastLIO2::publishMappingFrame(bool update_map) {
   const auto stamp = rclcpp::Time(lidar_end_time_ * 1e9);
   publishOdometry(latest_state_, stamp);
-  mapIncremental();
+  if (update_map) {
+    mapIncremental();
+  }
 
   if (path_en_) {
     publishPath(latest_state_);

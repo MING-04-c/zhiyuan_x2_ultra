@@ -2,7 +2,12 @@
 set -euo pipefail
 
 workspace=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-image=lingxi-x2-ebv:v1.0
+image=${X2_SIM_IMAGE:-lingxi-x2-ebv:latest}
+
+if ! command -v docker >/dev/null 2>&1; then
+    printf '%s\n' '找不到 Docker 命令。若当前在容器内，请先输入 exit，再从宿主机终端运行此脚本。' >&2
+    exit 1
+fi
 
 for launcher in sim_mujoco/bin/start_sim.sh mc/bin/em_run.sh; do
     if [[ ! -x "$workspace/$launcher" ]]; then
@@ -13,7 +18,9 @@ done
 
 if ! docker image inspect "$image" >/dev/null 2>&1; then
     printf '无法访问本地镜像 %s，请确认 Docker 可用并已构建镜像。\n' "$image" >&2
-    printf 'docker build -t %s %q\n' "$image" "$workspace" >&2
+    if [[ "$image" == lingxi-x2-ebv:latest ]]; then
+        printf 'docker build -t %s %q\n' "$image" "$workspace" >&2
+    fi
     exit 1
 fi
 

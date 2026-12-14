@@ -10,7 +10,7 @@ show_help() {
   echo "  -h, --help                   Show this help message and exit"
   echo "  -c <dir>                     Specify the configuration directory"
   echo "  -s                           Clear cache"
-  echo "  -w retail                    Load the retail practice scene (x2_urdf_v1.4)"
+  echo "  -w test1|realscence1         Select X2 v1.4 scene (retail aliases test1)"
   echo "  -g                           Run with gdb"
 }
 
@@ -45,7 +45,7 @@ initialize_variables() {
   robot_name=""
   clear_cache=false
   use_gdb=false
-  retail_scene=false
+  scene_name=""
   robot_name_cache_file="${current_dir}/sim_robot_name_cache.txt"
   configuration_directory_cache_file="${current_dir}/sim_configuration_directory_cache.txt"
 }
@@ -94,11 +94,11 @@ parse_arguments() {
       use_gdb=true
       ;;
     w)
-      if [ "$OPTARG" != retail ]; then
-        echo "Unknown scene: $OPTARG. Use -w retail for the retail practice scene." >&2
-        exit 1
-      fi
-      retail_scene=true
+      case "$OPTARG" in
+        retail) scene_name=test1 ;;
+        test1|realscence1) scene_name=$OPTARG ;;
+        *) echo "Unknown scene: $OPTARG. Use test1 or realscence1." >&2; exit 1 ;;
+      esac
       ;;
     -)
       case "${OPTARG}" in
@@ -188,13 +188,13 @@ start_robot() {
   export SIM_ROBOT_PATH="${robot_directory}/${robot_name}"
   export SIM_RESOURCE_MODEL_PATH="${install_dir}/resource/model"
   export SIM_SCENE_SUFFIX=""
-  if $retail_scene; then
-    if [ ! -f "${SIM_ROBOT_PATH}/scene_retail.xml" ]; then
-      echo "The retail scene is unavailable for $robot_name. Select x2_urdf_v1.4." >&2
+  if [ -n "$scene_name" ]; then
+    if [ ! -f "${SIM_ROBOT_PATH}/scene_${scene_name}.xml" ]; then
+      echo "The $scene_name scene is unavailable for $robot_name. Select x2_urdf_v1.4." >&2
       exit 1
     fi
-    SIM_SCENE_SUFFIX="_retail"
-    echo "Selected scene: retail"
+    SIM_SCENE_SUFFIX="_${scene_name}"
+    echo "Selected scene: $scene_name"
   fi
 
   sim_exe="./aima-sim-app"

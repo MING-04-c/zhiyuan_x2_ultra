@@ -19,11 +19,18 @@ cd /workspace/sim_mujoco/bin &&
 ROS_LOCALHOST_ONLY=1 ./start_sim.sh -s
 ```
 
-**零售练习场**，包含收银台、货架和外围边框。
+**realscence1 · 共享零售舱**，使用共享包 v0 的估算布局。X2 双夹爪机器人从主通道原点启动，按回车选择 `x2_urdf_v1.4`。
 
 ```bash
 cd /workspace/sim_mujoco/bin &&
-ROS_LOCALHOST_ONLY=1 ./start_sim.sh -s -w retail
+ROS_LOCALHOST_ONLY=1 ./start_sim.sh -s -w realscence1
+```
+
+**test1 · 原零售练习场**，包含收银台、货架和外围边框。旧参数 `-w retail` 也会进入 test1。
+
+```bash
+cd /workspace/sim_mujoco/bin &&
+ROS_LOCALHOST_ONLY=1 ./start_sim.sh -s -w test1
 ```
 
 菜单出现后，直接按 **回车**选默认的 `x2_urdf_v1.4`。等窗口打开，保留这个终端。窗口里可以用鼠标拖动视角、用滚轮缩放。如果界面显示仿真已暂停，按空格继续。
@@ -118,4 +125,6 @@ python3 keyboard.py
 
 切换场景时，先在运控终端按 `Ctrl+C`，再在 MuJoCo 终端按 `Ctrl+C`。按第 2 节选对应的场景命令重启仿真。零售练习场回车选 `x2_urdf_v1.4`，然后按第 3 节启动运控并选同一型号。
 
-要调整布局，在宿主机编辑 [scene_retail.xml](../sim_mujoco/configuration/robot/x2_urdf_v1.4/scene_retail.xml)，保存后重启仿真即可。移动整张收银台时，改 `retail_checkout` 这一行的 `pos="X Y Z"`。坐标单位是米，盒体的 `size` 是三个方向的半尺寸。
+要调整布局，在宿主机编辑 [scene_test1.xml](../sim_mujoco/configuration/robot/x2_urdf_v1.4/scene_test1.xml)，保存后重启仿真即可。移动整张收银台时，改 `retail_checkout` 这一行的 `pos="X Y Z"`。坐标单位是米，盒体的 `size` 是三个方向的半尺寸。
+
+要在这个场景里运行虚拟雷达和 Nav2，见[建图与导航](navigation.md)。调整场地后，同时重启仿真和虚拟雷达桥接。场地布局变了也要重新建图。

@@ -43,6 +43,7 @@ struct PoseStruct {
 class SPARKFastLIO2 : public rclcpp::Node {
  public:
   explicit SPARKFastLIO2(const rclcpp::NodeOptions &options = rclcpp::NodeOptions());
+  ~SPARKFastLIO2() override;
 
  private:
   M3D computeRelativeRotation(const Eigen::Vector3d &g_a, const Eigen::Vector3d &g_b);
@@ -82,6 +83,8 @@ class SPARKFastLIO2 : public rclcpp::Node {
 #endif
 
   void imuCallback(const sensor_msgs::msg::Imu::ConstSharedPtr msg);
+  void motionOdometryCallback(const nav_msgs::msg::Odometry &msg);
+  bool odometryIsStationary(double scan_end) const;
 
   void integrateIMU(esekfom::esekf<state_ikfom, 12, input_ikfom> &state,
                     const sensor_msgs::msg::Imu &msg);
@@ -95,8 +98,10 @@ class SPARKFastLIO2 : public rclcpp::Node {
   void publishOdometry(const state_ikfom &state, const rclcpp::Time &stamp);
 
   void publishPath(const state_ikfom &state);
+  void publishMappingFrame(bool update_map);
 
   void publishFrameWorld(rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pubCloud);
+  void savePcdChunk();
 
   void publishFrame(rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pubCloud,
                     const std::string &frame);
@@ -156,6 +161,10 @@ class SPARKFastLIO2 : public rclcpp::Node {
 #endif
 
   rclcpp::Subscription<sensor_msgs::msg::Imu>::SharedPtr sub_imu_;
+  rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr sub_motion_odom_;
+  double motion_odom_time_ = 0.0;
+  double stationary_since_ = 0.0;
+  bool last_scan_unmatched_ = false;
 
   rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pub_cloud_full_;
   rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pub_cloud_lidar_;
@@ -262,6 +271,8 @@ class SPARKFastLIO2 : public rclcpp::Node {
   int laserCloudValidNum_       = 0;
   int pcd_save_interval_        = -1;
   int pcd_index_                = 0;
+  int scans_in_chunk_           = 0;
+  std::string pcd_save_directory_;
   int point_filter_num_         = 4;  // empirically, 4 showed the best performance
   int feats_down_size_neighbor_ = numeric_limits<int>::max();
 

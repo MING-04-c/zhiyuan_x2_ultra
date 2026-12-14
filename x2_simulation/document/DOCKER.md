@@ -1,5 +1,14 @@
 # X2 仿真容器
 
+## 首次构建
+
+仿真、建图、Open3D 点云合并和导航共用一个镜像。首次安装或修改 Dockerfile 后，在宿主机执行以下命令。
+
+```bash
+cd /home/robot/project/zhiyuan/main/x2_simulation
+docker build -t lingxi-x2-ebv:latest .
+```
+
 ## 启动容器
 
 ### 普通启动
@@ -16,7 +25,7 @@ cd /home/robot/project/zhiyuan/main/x2_simulation &&
 先在电脑上[安装并配置 NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。装好后，在 **Docker 外面**用临时容器测试，看到 `RTX 3050` 再继续。
 
 ```bash
-docker run --rm --runtime=nvidia --gpus all lingxi-x2-ebv:v1.0 nvidia-smi -L
+docker run --rm --runtime=nvidia --gpus all lingxi-x2-ebv:latest nvidia-smi -L
 ```
 
 在电脑的**图形桌面终端**执行下面整块命令。已有 `x2-sim` 在运行时，先按文末步骤退出旧容器。
@@ -32,7 +41,7 @@ docker run --rm -it --name x2-sim \
   -v "${XAUTHORITY:-$HOME/.Xauthority}:/tmp/x2-xauthority:ro" \
   -v /tmp/.X11-unix:/tmp/.X11-unix:ro \
   -v x2-sim-data:/agibot/data/var \
-  lingxi-x2-ebv:v1.0 bash
+  lingxi-x2-ebv:latest bash
 ```
 
 进入容器后执行 `glxinfo -B | grep 'OpenGL renderer'`。看到 `NVIDIA GeForce RTX 3050` 就可以用下方命令启动 MuJoCo。`llvmpipe` 表示当前仍在用 CPU 渲染。
@@ -72,12 +81,21 @@ cd /workspace/sim_mujoco/bin &&
 ROS_LOCALHOST_ONLY=1 ./start_sim.sh -s
 ```
 
-**零售练习场**，包含收银台、货架和外围边框。
+**realscence1 · 共享零售舱**，使用共享包 v0 的估算布局。X2 双夹爪机器人从主通道原点启动，按回车选择 `x2_urdf_v1.4`。
 
 ```bash
 cd /workspace/sim_mujoco/bin &&
-ROS_LOCALHOST_ONLY=1 ./start_sim.sh -s -w retail
+ROS_LOCALHOST_ONLY=1 ./start_sim.sh -s -w realscence1
 ```
+
+**test1 · 原零售练习场**，包含收银台、货架和外围边框。旧参数 `-w retail` 也会进入 test1。
+
+```bash
+cd /workspace/sim_mujoco/bin &&
+ROS_LOCALHOST_ONLY=1 ./start_sim.sh -s -w test1
+```
+
+要在零售场里跑虚拟雷达、建图和 Nav2，按[建图与导航](navigation.md#1-准备导航容器)启动对应节点。
 
 ### 第二个容器终端启动运控
 
@@ -103,7 +121,7 @@ ros2 run py_examples get_mc_action
 
 **在电脑上保存，回到现有容器就可以用新文件。** 电脑上的 `/home/robot/project/zhiyuan/main/x2_simulation` 和容器里的 `/workspace` 是同一个工作目录，所有子目录里的新增、修改和删除都会立即可见。
 
-**例如改了 MuJoCo 的 YAML 或 XML。** 在电脑的 VS Code 里保存。回到正在跑 MuJoCo 的容器终端，按 `Ctrl+C` 停掉旧仿真，再用[同一个场景的启动命令](#第一个容器终端启动仿真)重启。零售练习场的命令带 `-w retail`。
+**例如改了 MuJoCo 的 YAML 或 XML。** 在电脑的 VS Code 里保存。回到正在跑 MuJoCo 的容器终端，按 `Ctrl+C` 停掉旧仿真，再用[同一个场景的启动命令](#第一个容器终端启动仿真)重启。零售练习场的命令带 `-w test1`。
 
 - 改了 Python 例程逻辑，结束旧例程，再运行原来的 `ros2 run` 命令。
 - 改了运控配置，结束旧运控，再运行 `./em_run.sh -s` 并选型号。
