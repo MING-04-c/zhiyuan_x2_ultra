@@ -33,17 +33,9 @@ cd /workspace
 ./agibot_ws/src/sim_navigation/run.sh sim build
 ```
 
-### 首次构建或更新镜像
+### 首次启动
 
-仿真、建图和导航共用 `lingxi-x2-ebv:latest`。在宿主机项目目录下执行以下命令。已有镜像时可跳过构建。
-
-```bash
-cd /home/robot/project/zhiyuan/main/x2_simulation
-docker build -t lingxi-x2-ebv:latest .
-./run_docker.sh
-```
-
-使用 NVIDIA 显卡时，将最后一条命令换成 Docker 指南里的 GPU 启动命令。进入容器后按上面的步骤编译导航软件。 [NVIDIA 启动命令](DOCKER.md#使用-nvidia-显卡启动)
+按 [Docker 指南](DOCKER.md#首次构建) 构建并启动容器。已有镜像时直接选择 [普通启动](DOCKER.md#普通启动) 或 [NVIDIA 启动](DOCKER.md#使用-nvidia-显卡启动)，进入容器后按上面的步骤编译导航软件。
 
 ### 另开终端
 

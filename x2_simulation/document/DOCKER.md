@@ -9,6 +9,8 @@ cd /home/robot/project/zhiyuan/main/x2_simulation
 docker build -t lingxi-x2-ebv:latest .
 ```
 
+Python 依赖默认从清华 PyPI 镜像源下载，构建时自动复用 pip 缓存。日常使用直接启动容器即可。
+
 ## 启动容器
 
 ### 普通启动
@@ -31,26 +33,17 @@ docker run --rm --runtime=nvidia --gpus all lingxi-x2-ebv:latest nvidia-smi -L
 在电脑的**图形桌面终端**执行下面整块命令。已有 `x2-sim` 在运行时，先按文末步骤退出旧容器。
 
 ```bash
-docker run --rm -it --name x2-sim \
-  --runtime=nvidia --gpus all \
-  --network host --ipc host \
-  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics,display \
-  -e DISPLAY -e QT_X11_NO_MITSHM=1 \
-  -e XAUTHORITY=/tmp/x2-xauthority -e "XAUTHLOCALHOSTNAME=$(hostname)" \
-  --mount type=bind,source=/home/robot/project/zhiyuan/main/x2_simulation,target=/workspace \
-  -v "${XAUTHORITY:-$HOME/.Xauthority}:/tmp/x2-xauthority:ro" \
-  -v /tmp/.X11-unix:/tmp/.X11-unix:ro \
-  -v x2-sim-data:/agibot/data/var \
-  lingxi-x2-ebv:latest bash
+cd /home/robot/project/zhiyuan/main/x2_simulation &&
+X2_USE_NVIDIA=1 ./run_docker.sh
 ```
 
-进入容器后执行 `glxinfo -B | grep 'OpenGL renderer'`。看到 `NVIDIA GeForce RTX 3050` 就可以用下方命令启动 MuJoCo。`llvmpipe` 表示当前仍在用 CPU 渲染。
+脚本会向容器传入 NVIDIA GPU 和图形驱动能力。进入容器后执行 `glxinfo -B | grep 'OpenGL renderer'`。看到 `NVIDIA GeForce RTX 3050` 就可以继续打开 RViz 或 MuJoCo。`llvmpipe` 表示当前仍在用 CPU 渲染。 [NVIDIA 容器 GPU 与驱动能力说明](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/docker-specialized.html)
 
 ### 检查项目目录
 
 看到 `root@robotomen:/workspace#` 后，在**容器内**执行 `ls /workspace`。应直接看到 `sim_mujoco`、`mc` 和 `aimdk`。
 
-如果看到的是一层 `x2_simulation`，说明宿主机的 `main` 被挂载到了 `/workspace`。这会让仿真和运控的 `cd` 命令报错，也会导致 `/workspace/aimdk/install/local_setup.bash` 找不到。先在原终端按 `Ctrl+C` 停止正在运行的运控和仿真，再在**宿主机终端**执行 `docker stop x2-sim`，然后用上面的启动命令创建容器。NVIDIA 命令使用了 `x2_simulation` 的绝对挂载路径。
+如果看到的是一层 `x2_simulation`，说明宿主机的 `main` 被挂载到了 `/workspace`。这会让仿真和运控的 `cd` 命令报错，也会导致 `/workspace/aimdk/install/local_setup.bash` 找不到。先在原终端按 `Ctrl+C` 停止正在运行的运控和仿真，再在**宿主机终端**执行 `docker stop x2-sim`，然后用上面的启动命令创建容器。脚本将自身所在的 `x2_simulation` 目录挂载到 `/workspace`。
 
 ### 另开一个容器终端
 

@@ -385,9 +385,12 @@ void SPARKFastLIO2::standardLiDARCallback(const sensor_msgs::msg::PointCloud2 &m
   scan_count_++;
   rclcpp::Time msg_time = msg.header.stamp;
 
-  if (msg_time < last_lidar_timestamp_) {
+  // The first sensor stamp can predate node creation. Compare sensor stamps only.
+  if (scan_count_ > 1 && msg_time < last_lidar_timestamp_) {
     RCLCPP_ERROR(get_logger(), "Lidar loopback detected, clearing buffers");
     lidar_buffer_.clear();
+    time_buffer_.clear();
+    lidar_pushed_ = false;
   }
   last_lidar_timestamp_ = msg_time;
 

@@ -1,0 +1,14 @@
+[INFO] [1797343473.750960026] [x2_real.imu_rectifier]: IMU rectifier: /aima/hal/sensor/lidar_chest_front/imu -> /imu/rectified
+[INFO] [1797343473.751675799] [x2_real.imu_rectifier]: RPY(deg): roll=0.0, pitch=-90.0, yaw=0.0
+Traceback (most recent call last):
+  File "/workspace/agibot_ws/src/py_examples/py_examples/imu_rectifier.py", line 104, in <module>
+    main()
+  File "/workspace/agibot_ws/src/py_examples/py_examples/imu_rectifier.py", line 100, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

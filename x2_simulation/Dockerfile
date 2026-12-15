@@ -54,7 +54,13 @@ RUN apt-get update \
         ros-humble-rviz2 \
     && rm -rf /var/lib/apt/lists/*
 
-RUN python3 -m pip install --no-cache-dir 'numpy<2' 'mujoco==3.3.7' 'open3d-cpu==0.19.0'
+ARG PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python3 -m pip install --timeout 90 --retries 5 \
+        'numpy<2' 'etils[epath]==1.13.0' 'mujoco==3.3.7' 'open3d-cpu==0.19.0'
+
+# Check the navigation stack's Python dependencies, including the ROS-provided bindings.
+RUN python3 -c "import cv2, yaml, mujoco, open3d; from etils import epath"
 
 WORKDIR /workspace
 CMD ["bash"]

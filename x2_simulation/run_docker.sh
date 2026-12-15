@@ -31,6 +31,13 @@ docker_args=(
     --volume x2-sim-data:/agibot/data/var
 )
 
+if [[ ${X2_USE_NVIDIA:-0} == 1 ]]; then
+    docker_args+=(
+        --runtime=nvidia --gpus all
+        --env NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics,display
+    )
+fi
+
 if [[ -t 0 && -t 1 ]]; then
     docker_args+=(--tty)
 fi

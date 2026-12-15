@@ -79,6 +79,14 @@ class PclRectifier(Node):
         self.get_logger().info(f"timestamp_scale={self.timestamp_scale} (raw->sec), output adds field 'time' (float32, rel)")
 
     def cb(self, msg: PointCloud2):
+        stamp = msg.header.stamp
+        if not msg.width or not msg.height or not msg.data or (stamp.sec == 0 and stamp.nanosec == 0):
+            self.get_logger().warning(
+                f"Discarding invalid lidar frame: stamp={stamp.sec}.{stamp.nanosec:09d}, "
+                f"points={msg.width * msg.height}, bytes={len(msg.data)}",
+                throttle_duration_sec=1.0,
+            )
+            return
         # find offsets
         off = {}
         dt = {}

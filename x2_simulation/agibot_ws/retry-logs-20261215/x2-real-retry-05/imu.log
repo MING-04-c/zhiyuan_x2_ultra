@@ -1,0 +1,18 @@
+[INFO] [1797343437.229208886] [x2_real.imu_rectifier]: IMU rectifier: /aima/hal/sensor/lidar_chest_front/imu -> /imu/rectified
+[INFO] [1797343437.229730074] [x2_real.imu_rectifier]: RPY(deg): roll=0.0, pitch=-90.0, yaw=0.0
+Traceback (most recent call last):
+  File "/workspace/agibot_ws/src/py_examples/py_examples/imu_rectifier.py", line 104, in <module>
+    main()
+  File "/workspace/agibot_ws/src/py_examples/py_examples/imu_rectifier.py", line 98, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException
