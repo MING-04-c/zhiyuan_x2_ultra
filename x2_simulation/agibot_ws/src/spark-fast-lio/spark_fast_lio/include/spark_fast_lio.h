@@ -95,7 +95,7 @@ class SPARKFastLIO2 : public rclcpp::Node {
 
   void mapIncremental();
 
-  void publishOdometry(const state_ikfom &state, const rclcpp::Time &stamp);
+  void publishOdometry(const state_ikfom &state, const rclcpp::Time &stamp, bool prediction);
 
   void publishPath(const state_ikfom &state);
   void publishMappingFrame(bool update_map);
@@ -336,7 +336,11 @@ class SPARKFastLIO2 : public rclcpp::Node {
   state_ikfom latest_state_;
 
   nav_msgs::msg::Path path_msg_;
-  nav_msgs::msg::Odometry odomAftMapped_;
+  rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr pub_prediction_;
+  std::deque<sensor_msgs::msg::Imu> prediction_queue_;
+  int64_t last_prediction_ns_ = 0;
+  int64_t last_mapping_ns_ = 0;
+  bool received_imu_ = false;
   geometry_msgs::msg::PoseStamped msg_body_pose_;
 
   std::shared_ptr<Preprocess> preprocessor_;

@@ -7,3 +7,4 @@ log/
 # Local editor and agent files
 .vscode/
 .codex/
+__pycache__/

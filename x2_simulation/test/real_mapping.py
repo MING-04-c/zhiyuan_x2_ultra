@@ -24,7 +24,7 @@ ROS_WORKSPACE = WORKSPACE / "agibot_ws"
 MAPS = ROS_WORKSPACE / "maps"
 RECTIFIERS = ROS_WORKSPACE / "src/py_examples/py_examples"
 E1R_CONFIG = ROS_WORKSPACE / "src/spark-fast-lio/spark_fast_lio/config/robosense-e1r.yaml"
-RVIZ_CONFIG = WORKSPACE / "document/real_robot_mapping.rviz"
+RVIZ_CONFIG = WORKSPACE / "test/real_robot_mapping.rviz"
 NAMESPACE = "/x2_real"
 RAW_CLOUD = "/aima/hal/sensor/lidar_chest_front/lidar_pointcloud"
 RAW_IMU = "/aima/hal/sensor/lidar_chest_front/imu"
@@ -39,12 +39,12 @@ def run_in_container():
     command = ["docker", "exec", "-it", "-w", "/workspace"]
     for name, value in ENVIRONMENT.items():
         command.extend(["-e", f"{name}={value}"])
-    command.extend(["x2-sim", "python3", "-u", "/workspace/document/real_mapping.py",
+    command.extend(["x2-sim", "python3", "-u", "/workspace/test/real_mapping.py",
                     *sys.argv[1:]])
     os.execvp(command[0], command)
 
 
-def load_mapping_environment():
+def load_mapping_environment(entry=__file__):
     overlay = ROS_WORKSPACE / "install/sim_navigation/local_setup.bash"
     if not overlay.is_file():
         raise RuntimeError(f"找不到 {overlay}，请先按 Docker 指南构建建图工作区。")
@@ -56,7 +56,7 @@ export X2_REAL_MAPPING_ENV_READY=1
 exec "$@"
 '''
     os.execvp("bash", ["bash", "-c", setup, "x2-mapping", str(overlay),
-                       sys.executable, "-u", str(Path(__file__).resolve()), *sys.argv[1:]])
+                       sys.executable, "-u", str(Path(entry).resolve()), *sys.argv[1:]])
 
 
 LOG_HINTS = {
@@ -69,10 +69,12 @@ LOG_HINTS = {
 
 
 class MappingSession:
-    def __init__(self, directory):
+    def __init__(self, directory, *, single_source=False):
         self.directory = directory
         self.children = {}
-        self.stamps = {topic: deque(maxlen=128) for topic in (RAW_CLOUD, RAW_IMU, CLOUD, IMU)}
+        # Only the rectifiers subscribe to remote sensors in single-source mode.
+        topics = (CLOUD, IMU) if single_source else (RAW_CLOUD, RAW_IMU, CLOUD, IMU)
+        self.stamps = {topic: deque(maxlen=128) for topic in topics}
         self.invalid = {}
         self.acceleration = deque(maxlen=128)
         self.scan_duration = deque(maxlen=16)
@@ -265,7 +267,7 @@ class MappingSession:
                 child.wait()
 
 
-def map_session(directory):
+def map_session(directory, capture=None, *, single_source=False):
     import rclpy
     from nav_msgs.msg import Odometry
     from rclpy.qos import qos_profile_sensor_data
@@ -285,7 +287,7 @@ def map_session(directory):
         if not file.is_file():
             raise RuntimeError(f"找不到 {file}")
 
-    session = MappingSession(directory)
+    session = MappingSession(directory, single_source=single_source)
     with (MAPS / ".x2-mapping.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -307,8 +309,10 @@ def map_session(directory):
             session.start("imu", [sys.executable, "-u", str(RECTIFIERS / "imu_rectifier.py"),
                                   "--ros-args", "-r", f"__ns:={NAMESPACE}",
                                   "-r", f"/imu/rectified:={IMU}"])
-            for topic, message_type in ((RAW_CLOUD, PointCloud2), (RAW_IMU, Imu),
-                                        (CLOUD, PointCloud2), (IMU, Imu)):
+            if single_source:
+                print("单路订阅测试。仅校正节点订阅真机原始数据，监测端检查校正输出和配准结果。")
+            for topic in session.stamps:
+                message_type = PointCloud2 if topic in (RAW_CLOUD, CLOUD) else Imu
                 node.create_subscription(
                     message_type, topic, lambda msg, topic=topic: session.sample(topic, msg),
                     qos_profile_sensor_data,
@@ -339,11 +343,14 @@ def map_session(directory):
             session.last_seen.setdefault(f"{NAMESPACE}/odometry", time.monotonic())
             session.start("rviz", [rviz, "-d", str(RVIZ_CONFIG)])
             session.wait_until(node, lambda: False, 2)
-            print("已收到配准点云。先在 RViz 确认静止时点云和轨迹稳定，再由现场人员移动。")
-            print("采集结束时先让机器人停稳，然后回到本终端按 Ctrl+C 保存地图。", flush=True)
-            while True:
-                session.check_children()
-                rclpy.spin_once(node, timeout_sec=0.5)
+            if capture is not None:
+                capture(session, node)
+            else:
+                print("已收到配准点云。先在 RViz 确认静止时点云和轨迹稳定，再由现场人员移动。")
+                print("采集结束时先让机器人停稳，然后回到本终端按 Ctrl+C 保存地图。", flush=True)
+                while True:
+                    session.check_children()
+                    rclpy.spin_once(node, timeout_sec=0.5)
         except KeyboardInterrupt:
             print("\n结束采集，正在关闭本轮节点并写入地图。")
         except (OSError, RuntimeError) as exc:
@@ -360,7 +367,7 @@ def map_session(directory):
                     subprocess.run([sys.executable, str(ROS_WORKSPACE / "merge_pcd.py"),
                                     str(directory)], check=True)
                     print(f"地图已保存 {directory / 'map_merged.pcd'}")
-                    print(f"查看地图 /workspace/document/real_mapping.py view {directory.name}")
+                    print(f"查看地图 /workspace/test/real_mapping.py view {directory.name}")
                 elif started:
                     print(f"本轮没有生成 PCD 分片，日志在 {directory}。", file=sys.stderr)
             finally:
@@ -456,7 +463,8 @@ def project_map(directory, min_height, max_height, preview=False):
             try:
                 output = Path(scratch) / basename
                 subprocess.run(["ros2", "run", "nav2_map_server", "map_saver_cli",
-                                "-f", str(output), "--ros-args", "-p", "save_map_timeout:=40.0",
+                                "-f", str(output), "--free", "0.25", "--occ", "0.65",
+                                "--fmt", "pgm", "--ros-args", "-p", "save_map_timeout:=40.0",
                                 "-p", "map_subscribe_transient_local:=false", "-r",
                                 "map:=/projected_map"], env=projection_env, timeout=50, check=True)
                 files = [Path(scratch) / target.name for target in targets]
@@ -483,6 +491,8 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     mapping = actions.add_parser("map", help="检查传感器、运行 FAST-LIO 和 RViz")
     mapping.add_argument("name", nargs="?", help="新地图目录名。省略时用当前日期和时间")
+    mapping.add_argument("--single-source", action="store_true",
+                         help="监测端只检查校正输出，减少对真机雷达和 IMU 的重复订阅")
     mapping.add_argument("--2d", dest="export_2d", action="store_true",
                          help="合并 PCD 后导出二维栅格，并同时打开三维和二维地图")
     viewer = actions.add_parser("view", help="用 Open3D 打开已保存的 map_merged.pcd")
@@ -516,10 +526,10 @@ def main():
         MAPS.mkdir(exist_ok=True)
         if directory.exists():
             raise RuntimeError(f"{directory} 已存在，请指定新名字，或省略名字自动生成。")
-        map_session(directory)
+        map_session(directory, single_source=args.single_source)
         if args.export_2d and (directory / "map_merged.pcd").is_file():
             project_map(directory, args.min_height, args.max_height)
-            print(f"同时查看 /workspace/document/real_mapping.py view {name} --2d")
+            print(f"同时查看 /workspace/test/real_mapping.py view {name} --2d")
             view_map(directory, True)
 
 

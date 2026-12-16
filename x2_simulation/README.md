@@ -8,6 +8,7 @@ x2_simulation/
 ├── mc/                       # 仿真用运控程序和配置
 ├── agibot_ws/
 │   └── src/                  # 官方建图和导航源码
+│       ├── map_deal/         # 地图管理、点云过滤、区域编辑
 │       └── sim_navigation/   # 本项目的虚拟雷达和仿真导航入口
 ├── aimdk/                    # 按官方 SDK 布局组织的 ROS 2 工作区
 │   ├── src/
@@ -22,6 +23,7 @@ x2_simulation/
 │   ├── docs/                 # 官方离线文档
 │   ├── README.md / README.en.md / run_docs.sh
 │   └── topics_and_services / version
+├── test/                     # 真机建图、诊断、定位和导航入口
 └── document/                 # Docker、仿真和 AimDK 操作说明
 ```
 
@@ -34,4 +36,6 @@ x2_simulation/
 - [启动 Docker 容器](document/DOCKER.md)
 - [启动仿真和运行控制示例](document/simulation.md)
 - [编译 AimDK 工作区](document/aimdk.md)
-- [建图与导航](document/navigation.md)
+- [仿真建图与导航](document/navigation.md)
+- [真机建图、地图管理与区域标注](document/real_robot.md#map-deal)
+- [真机定位与导航](document/real_robot.md#real-nav)

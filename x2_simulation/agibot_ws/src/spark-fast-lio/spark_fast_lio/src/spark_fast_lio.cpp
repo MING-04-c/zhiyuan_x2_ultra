@@ -122,6 +122,7 @@ SPARKFastLIO2::SPARKFastLIO2(const rclcpp::NodeOptions &options)
   pub_cloud_base_  = create_publisher<sensor_msgs::msg::PointCloud2>("cloud_registered_base", qos);
 
   pub_odom_                 = create_publisher<nav_msgs::msg::Odometry>("odometry", qos);
+  pub_prediction_           = create_publisher<nav_msgs::msg::Odometry>("odometry_predicted", qos);
   pub_path_                 = create_publisher<nav_msgs::msg::Path>("path", qos);
   path_msg_.header.frame_id = map_frame_;
 
@@ -457,14 +458,16 @@ void SPARKFastLIO2::imuCallback(const sensor_msgs::msg::Imu::ConstSharedPtr msg)
     imu_input->header.stamp = stamp;
   }
 
-  if (stamp < last_imu_timestamp_) {
+  if (received_imu_ && stamp < last_imu_timestamp_) {
     RCLCPP_WARN_STREAM(get_logger(),
                        "IMU loopback, clearing buffers (previous: "
                            << last_imu_timestamp_.nanoseconds()
                            << " vs. received: " << stamp.nanoseconds() << " [ns]");
     imu_buffer_.clear();
+    prediction_queue_.clear();
     kf_for_preintegration_.reset();
   }
+  received_imu_ = true;
   last_imu_timestamp_ = stamp;
 
   if (kf_for_preintegration_.has_value()) {
@@ -502,7 +505,7 @@ void SPARKFastLIO2::integrateIMU(esekfom::esekf<state_ikfom, 12, input_ikfom> &s
   V3D angvel_avr, acc_avr, acc_imu, vel_imu, pos_imu;
   M3D R_imu;
 
-  static std::deque<sensor_msgs::msg::Imu> imu_queue;
+  auto &imu_queue = prediction_queue_;
   imu_queue.push_back(msg);
 
   if (imu_queue.size() < 2) {
@@ -520,13 +523,13 @@ void SPARKFastLIO2::integrateIMU(esekfom::esekf<state_ikfom, 12, input_ikfom> &s
   }
 
   auto integrated_state = imu_processor_->IntegrateIMU(imu_queue, state);
-  const auto &stamp     = imu_queue[1].header.stamp;
+  const rclcpp::Time stamp = imu_queue[1].header.stamp;
   imu_queue.pop_front();
 
   integrated_state.pos = R_gravity_aligned_ * integrated_state.pos;
   integrated_state.rot = R_gravity_aligned_ * integrated_state.rot;
 
-  publishOdometry(integrated_state, stamp);
+  publishOdometry(integrated_state, stamp, true);
 }
 
 void SPARKFastLIO2::calcHModel(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_data) {
@@ -756,46 +759,62 @@ void SPARKFastLIO2::mapIncremental() {
   kdtree_incremental_time_ = omp_get_wtime() - st_time;
 }
 
-void SPARKFastLIO2::publishOdometry(const state_ikfom &state, const rclcpp::Time &stamp) {
-  odomAftMapped_.header.frame_id = map_frame_;
-  odomAftMapped_.header.stamp    = stamp;
+void SPARKFastLIO2::publishOdometry(const state_ikfom &state, const rclcpp::Time &stamp,
+                                    bool prediction) {
+  // IMU samples can be newer than a delayed scan. Never mix their timestamps
+  // on one topic or broadcast two timelines for the same TF edge.
+  auto &last_ns = prediction ? last_prediction_ns_ : last_mapping_ns_;
+  if (stamp.nanoseconds() <= last_ns) {
+    RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 3000,
+                         "Skipping non-increasing %s odometry stamp",
+                         prediction ? "predicted" : "mapped");
+    return;
+  }
+  last_ns = stamp.nanoseconds();
+  nav_msgs::msg::Odometry odom;
+  odom.header.frame_id = map_frame_;
+  odom.header.stamp    = stamp;
 
-  setPoseStamp(state, odomAftMapped_.pose, viz_frame_);  // our template function
+  setPoseStamp(state, odom.pose, viz_frame_);  // our template function
 
   if (viz_frame_ == "lidar") {
-    odomAftMapped_.child_frame_id = lidar_frame_;
+    odom.child_frame_id = lidar_frame_;
   } else if (viz_frame_ == "base") {
-    odomAftMapped_.child_frame_id = base_frame_;
+    odom.child_frame_id = base_frame_;
   } else if (viz_frame_ == "imu") {
-    odomAftMapped_.child_frame_id = imu_frame_;
+    odom.child_frame_id = imu_frame_;
   } else {
     throw std::invalid_argument("Invalid visualization frame has been given");
   }
 
   // fill the covariance
-  auto P = kf_.get_P();
+  auto P = prediction ? kf_for_preintegration_->get_P() : kf_.get_P();
   for (int i = 0; i < 6; i++) {
     int k                                     = (i < 3) ? (i + 3) : (i - 3);
-    odomAftMapped_.pose.covariance[i * 6 + 0] = P(k, 3);
-    odomAftMapped_.pose.covariance[i * 6 + 1] = P(k, 4);
-    odomAftMapped_.pose.covariance[i * 6 + 2] = P(k, 5);
-    odomAftMapped_.pose.covariance[i * 6 + 3] = P(k, 0);
-    odomAftMapped_.pose.covariance[i * 6 + 4] = P(k, 1);
-    odomAftMapped_.pose.covariance[i * 6 + 5] = P(k, 2);
+    odom.pose.covariance[i * 6 + 0] = P(k, 3);
+    odom.pose.covariance[i * 6 + 1] = P(k, 4);
+    odom.pose.covariance[i * 6 + 2] = P(k, 5);
+    odom.pose.covariance[i * 6 + 3] = P(k, 0);
+    odom.pose.covariance[i * 6 + 4] = P(k, 1);
+    odom.pose.covariance[i * 6 + 5] = P(k, 2);
   }
 
   // publish
-  pub_odom_->publish(odomAftMapped_);
+  if (prediction) {
+    pub_prediction_->publish(odom);
+    return;
+  }
+  pub_odom_->publish(odom);
 
   geometry_msgs::msg::TransformStamped transform_stamped;
-  transform_stamped.header.stamp    = odomAftMapped_.header.stamp;
+  transform_stamped.header.stamp    = odom.header.stamp;
   transform_stamped.header.frame_id = map_frame_;
-  transform_stamped.child_frame_id  = odomAftMapped_.child_frame_id;
+  transform_stamped.child_frame_id  = odom.child_frame_id;
 
-  transform_stamped.transform.translation.x = odomAftMapped_.pose.pose.position.x;
-  transform_stamped.transform.translation.y = odomAftMapped_.pose.pose.position.y;
-  transform_stamped.transform.translation.z = odomAftMapped_.pose.pose.position.z;
-  transform_stamped.transform.rotation      = odomAftMapped_.pose.pose.orientation;
+  transform_stamped.transform.translation.x = odom.pose.pose.position.x;
+  transform_stamped.transform.translation.y = odom.pose.pose.position.y;
+  transform_stamped.transform.translation.z = odom.pose.pose.position.z;
+  transform_stamped.transform.rotation      = odom.pose.pose.orientation;
 
   tf_broadcaster_->sendTransform(transform_stamped);
 }
@@ -1217,7 +1236,7 @@ void SPARKFastLIO2::processLidarAndImu(MeasureGroup &Measures) {
 
 void SPARKFastLIO2::publishMappingFrame(bool update_map) {
   const auto stamp = rclcpp::Time(lidar_end_time_ * 1e9);
-  publishOdometry(latest_state_, stamp);
+  publishOdometry(latest_state_, stamp, false);
   if (update_map) {
     mapIncremental();
   }

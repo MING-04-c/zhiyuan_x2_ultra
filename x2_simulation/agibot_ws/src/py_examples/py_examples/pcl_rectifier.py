@@ -44,7 +44,7 @@ class PclRectifier(Node):
         # ===== 你只改这里（固定配置，无需终端参数）=====
         self.input_topic  = "/aima/hal/sensor/lidar_chest_front/lidar_pointcloud"
         self.output_topic = "/lidar/points_rectified"
-        self.output_frame = "lidar_chest_front"
+        self.output_frame = self.declare_parameter("output_frame", "lidar_chest_front").value
 
         # 点云扶正（按你之前选好的）
         self.roll_deg  = -90.0
@@ -169,9 +169,13 @@ class PclRectifier(Node):
 def main():
     rclpy.init()
     node = PclRectifier()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

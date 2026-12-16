@@ -1,6 +1,8 @@
-# 灵犀 X2 Ultra 真机键盘控制与建图
+# 灵犀 X2 Ultra 真机建图、NDT 定位与 Nav2 导航
 
-本指南使用电脑上的 `x2-sim` 容器运行 AimDK 和 Spark FAST-LIO。电脑通过网线读取真机传感器，并用键盘例程控制行走。采集结果保存在 `agibot_ws/maps/`，容器退出后仍保留。
+[手柄现场测试单与自动诊断](field_test.md) · [地图后处理与标注](#map-deal) · [定位和导航](#real-nav)
+
+本指南使用电脑上的 `x2-sim` 容器运行 AimDK 和 Spark FAST-LIO。电脑通过网线读取真机传感器，采集时使用原厂手柄，键盘例程可跳过。已有地图直接看[一键定位和导航](#real-nav)。采集结果保存在 `agibot_ws/maps/`，容器退出后仍保留。
 
 ## 1. 验证有线连接和真机状态
 
@@ -47,7 +49,7 @@ timeout 10s ros2 run py_examples get_mc_action
 ros2 service list --no-daemon --spin-time 5 | grep -E 'GetMcAction|SetMcInputSource'
 ```
 
-## 2. 先做一次低速键盘测试
+## 2. 可选的低速键盘测试（使用手柄请跳过）
 
 清空机器人周围场地，安排一人操作键盘、一人在现场按机器人使用指南做好停机准备。保持电脑网线有余量，沿场地边缘理线，避免网线进入机器人脚下。机器人已稳定站立时，官方 AimDK v1.1.0 说明走跑和稳定站立会自动切换。 [官方 Python 例程](https://x2-aimdk.agibot.com/zh-cn/latest/example/Python.html)
 
@@ -85,15 +87,27 @@ timeout 10s ros2 run py_examples get_current_input_source
 在 Docker 里执行以下命令，省略目录名可按时间新建采集目录。
 
 ```bash
-/workspace/document/real_mapping.py map
+/workspace/test/real_mapping.py map --2d
 ```
 
-等 RViz 出现配准点云，在同一容器的新终端执行。脚本默认匹配一键入口的 `/x2_real/*` 话题。
+采集时 RViz 显示三维建图。启动终端每 5 秒报告距各话题上次有效接收的秒数、里程计坐标和相对首次位置的高度变化。传感器检查、FAST-LIO 初始化和采集阶段都会显示节点告警。同类告警每 3 秒最多打印一次，完整节点日志保存在本轮地图目录。
+
+IMU 超过 0.5 秒、其他话题超过 1.5 秒没有有效更新时提示。时间戳回退、IMU 帧间隔超过 0.2 秒、其他帧间隔超过 1 秒也会提示。监测端未及时收到消息有多种可能，不能单凭提示判断网络丢包。平地高度变化超过 0.5 米或一秒内相邻位姿跳变超过 2 米时请检查轨迹。这些提示不会控制机器人或自动停止建图。
+
+若有线连接只有 100 Mbps，可单独做一次减少重复订阅的对照。原厂手柄保持静止，等 RViz 稳定后观察 180 秒，按 Ctrl+C 保存。
+
+```bash
+python3 /workspace/test/real_mapping.py map --single-source
+```
+
+此模式保留点云和 IMU 校正、FAST-LIO 与 RViz。监测端不再直接订阅两路真机原始数据，启动检查只验证校正输出。原始空帧看 lidar.log，监测端接收空档不一定代表 FAST-LIO 同样漏收。对照期间不要并行运行录包、raw 或额外的话题订阅。此选项不切换网卡速率，不修改内核。正式导出时可同时加 `--2d`。
+
+以下录包操作用于默认模式。等 RViz 出现配准点云，在同一容器的新终端执行。脚本默认匹配一键入口的 `/x2_real/*` 话题。
 
 ```bash
 source /opt/ros/humble/setup.bash
 export ROS_DOMAIN_ID=0 ROS_LOCALHOST_ONLY=0 RMW_IMPLEMENTATION=rmw_fastrtps_cpp
-python3 /workspace/document/check_lio.py
+python3 /workspace/test/check_lio.py
 ```
 
 从“开始录包”起记下静止、转身、直行、停稳的实际时间。录制约 40 秒自动结束，建图仍在运行。诊断目录 `agibot_ws/maps/diag-*` 下的 `graph.txt` 记录发布者、QoS 和参数，`bag/` 保留原始包，`timing-*/` 存放分话题 CSV。传入已有的 `bag/` 路径可以重复离线分析，结果另存新目录。
@@ -168,7 +182,7 @@ timeout 8s ros2 topic echo /x2_real/cloud_registered sensor_msgs/msg/PointCloud2
 ```bash
 docker exec -it -e ROS_DOMAIN_ID=0 -e ROS_LOCALHOST_ONLY=0 \
   -e RMW_IMPLEMENTATION=rmw_fastrtps_cpp x2-sim \
-  bash -c 'source /opt/ros/humble/setup.bash && exec rviz2 -d /workspace/document/real_robot_mapping.rviz'
+  bash -c 'source /opt/ros/humble/setup.bash && exec rviz2 -d /workspace/test/real_robot_mapping.rviz'
 ```
 
 如果使用了不同的建图启动命令，按第 1 节的命令进入同一个容器，在**准备启动 RViz 的这个终端**先运行上面的点云检查。收到一帧后，记下实际的 `frame_id`，再在同一个终端运行 `rviz2`。如果 RViz 已经从其他终端启动，先关闭旧窗口。
@@ -187,6 +201,10 @@ ros2 topic list --no-daemon --spin-time 5 | grep -E '/cloud_registered$'
 
 ## 4. 采集和保存地图
 
+使用手柄时，在原地检查轨迹后再缓慢采集。停稳后在一键脚本终端按 Ctrl+C，等待合并和投影结束。若选用手动分终端流程，跳过键盘相关步骤，从终端 D 结束建图并合并。
+
+以下为手动键盘流程。
+
 1. 回到终端 A，再次运行 `ros2 run py_examples keyboard`。从几何特征清楚的地方起步，慢走、慢转，优先扫到墙面、货架和通道。现场人员留意网线和走动空间。
 2. 若 RViz 出现明显重影或 FAST-LIO 反复报告匹配失败，先按空格停稳，检查校正话题和点云对齐情况。
 3. 采完在终端 A 按**空格**并确认停稳，然后按 `Esc`。回终端 D 按 `Ctrl+C` 正常结束建图。最后停止终端 B、C。
@@ -201,12 +219,29 @@ ls -lh "$map_dir/map_merged.pcd"
 `map_merged.pcd` 是这轮的三维地图。默认每 50 帧写一个分片。这里生成的地图可供后续点云定位使用。确认三维地图的墙面与现场一致后，在容器里用一键脚本投影成二维栅格：
 
 ```bash
-/workspace/document/real_mapping.py project x2-real-01
+/workspace/test/real_mapping.py project x2-real-01
 ```
 
 脚本复用[课程的 OctoMap 和 Nav2 保存流程](../agibot_ws/README.md#8-生成-nav2-二维地图)，在仅本机可见的独立 ROS 域里运行。输出 `projected_map.pgm` 和 `projected_map.yaml`。要在一键建图完成后自动投影，启动时使用 `real_mapping.py map 新目录名 --2d`。对于还在排查漂移的地图，用 `project 地图目录名 --preview` 单独生成预览。
 
 课程图里的 `map → odom` 静态变换用于课程启动文件默认的 `odom` 建图坐标。本文三维建图使用 `x2_real_map`。离线投影时，PCD 发布和 OctoMap 均使用 `map` 坐标，因此这条投影命令无需给真机 ROS 图额外发布 `map → odom`。
+
+### 区分雷达配准与 IMU 预测
+
+修复后的 Spark FAST-LIO 在建图命名空间下分别发布两路 Odometry。真机和仿真共用这个节点。
+
+- `/x2_real/odometry` 随雷达配准输出，时间取扫描结束时刻。建图 TF 只随此话题发布。正常频率接近有效配准频率，比较新旧报告时不要用旧版混合输出的约 200 Hz 作为目标。
+- `/x2_real/odometry_predicted` 是 IMU 预积分预测，供高频诊断。它不发布 TF，也不能直接替代 Nav2 需要的底盘里程计。
+- 两路分别拒绝重复和倒退的输出时间戳，保留原始采样时间。若传感器时钟重置且持续出现 `Skipping non-increasing`，先核对时钟，再重启本轮建图。检查原始消息间隔和 FAST-LIO 日志，不能仅靠输出时间递增判定定位准确。
+
+若需要复测，在宿主机 `x2_simulation` 目录执行下面的断网回放。使用含校正点云和 IMU 的实录包，只读挂载项目，不写地图。
+
+```bash
+docker run --rm --network none -v "$PWD:/workspace:ro" -w /workspace lingxi-x2-ebv:latest bash -c '
+source /opt/ros/humble/setup.bash
+source agibot_ws/install/sim_navigation/local_setup.bash
+python3 -B test/tests/test_lio_timestamps.py agibot_ws/maps/field-20261216-072446-still/diag/bag'
+```
 
 ### 地图拉成长线时，先重采一小段
 
@@ -220,7 +255,7 @@ ls -lh "$map_dir/map_merged.pcd"
 ros2 topic echo /x2_real/odometry --field pose.pose.position
 ```
 
-4. 静止时轨迹稳定，再沿空旷处直走约 1 米，按空格停下。按现场情况选一段能看到墙角或立柱的路线，留出网线安全余量。先保存并检查这段地图，再扩大范围。
+4. 静止时轨迹稳定，再沿空旷处直走约 1 米，用手柄停稳。按现场情况选一段能看到墙角或立柱的路线，留出网线安全余量。先保存并检查这段地图，再扩大范围。
 5. 若现实中停住后轨迹仍持续前移，或者短距离走动后墙面出现重影、视角突然翻转，停止这轮采集并保留 FAST-LIO 日志。优先核对雷达与 IMU 的时间戳、固定姿态下的点云方向，以及配置的外参是否适配这台真机。
 
 ## 5. 为什么 Wi-Fi 能 ping 却读不到运控
@@ -240,20 +275,92 @@ ip route get 192.168.88.88
 - 已读取真机雷达点云和雷达 IMU。短时静态采集完成 FAST-LIO 初始化，写出了 PCD 分片并成功合并。
 - 键盘行走、移动建图和最终地图覆盖范围需由现场操作人员验证。
 
-### 真机建图告警和双窗口预览
+<a id="map-deal"></a>
+## 地图后处理和区域标注
 
-在 Docker 桌面终端运行。省略地图目录名时自动使用时间命名。
-
-```bash
-python3 /workspace/document/real_mapping.py map --2d
-```
-
-采集时 RViz 显示三维建图。启动终端每 5 秒报告距各话题上次有效接收的秒数、里程计坐标和相对首次位置的高度变化。传感器检查、FAST-LIO 初始化和采集阶段都会显示节点告警。同类告警每 3 秒最多打印一次，完整节点日志保存在本轮地图目录。
-
-IMU 超过 0.5 秒、其他话题超过 1.5 秒没有有效更新时提示。时间戳回退、IMU 帧间隔超过 0.2 秒、其他帧间隔超过 1 秒也会提示。监测端未及时收到消息有多种可能，不能单凭提示判断网络丢包。平地高度变化超过 0.5 米或一秒内相邻位姿跳变超过 2 米时请检查轨迹。这些提示不会控制机器人或自动停止建图。
-
-停稳后按 Ctrl+C 结束采集。合并 PCD 和 OctoMap 投影成功后自动打开两个窗口。复看已有地图可运行以下命令，去掉 --2d 则只看三维点云。
+在图形 Docker 容器里操作。地图存放在 `/workspace/agibot_ws/maps`，工具按目录名读取。运行 `list` 可以看已有地图、栅格尺寸、分辨率和版本来源。
 
 ```bash
-python3 /workspace/document/real_mapping.py view retail-04-navfix --2d
+cd /workspace/agibot_ws/src/map_deal
+python3 map_deal.py list
 ```
+
+### 清理点云并重新投影
+
+`x2-real-0-clean` 已生成，可以直接进入标注。以下命令示范如何从原始地图另存第二版。
+
+```bash
+python3 map_deal.py clean x2-real-0 -o x2-real-0-clean-v2
+python3 /workspace/test/real_mapping.py view x2-real-0-clean --2d
+```
+
+省略 `-o` 时自动加 `-clean`。同名输出会被拒绝。默认删除非有限点、Z 低于 −2 m 的点，以及 12 cm 半径内少于 3 个其他邻点的点。可用 `--min-z`、`--radius`、`--neighbors` 调整。Z 使用建图坐标，换楼层或有坡道时先核对高度。
+
+工具复用 OctoMap，按 −0.65 至 0.50 m 高度范围生成 5 cm 栅格。若有原始二维图，会按世界坐标对齐，原障碍和未知格禁止直接变成空闲。对空闲掩膜做 3×3 开运算，把细射线退回未知。对照 `preview.png` 和 `processing.json` 检查门口、细杆、玻璃边缘。过滤可能移除稀疏实物，重复的反射和漂移重影可能保留。若墙线明显错位，先复核采集和配准。
+
+### 画玻璃、通行区和禁行区
+
+```bash
+cd /workspace/agibot_ws/src/map_deal
+python3 map_deal.py edit x2-real-0-clean -o x2-real-0-nav
+```
+
+用英文输入法按小写字母。先选类型，左键依次点顶点，按 Enter 完成一条线或一个多边形，再画下一处。
+
+| 按键 | 操作 |
+|---|---|
+| G | 按实物两端画玻璃折线，至少两点，蓝色线写为障碍。玻璃门开口两侧分开画 |
+| A | 绿色通行多边形，至少三点。多个区域取并集，区外全设为障碍，区内保留原障碍和未知格。未画 A 时沿用原图范围 |
+| F | 红色禁行多边形，至少三点。禁行区和玻璃优先于通行区 |
+| 右键或 U | 撤销上一个顶点，当前没有顶点时撤销上一处标注 |
+| + / −、0、B | 以鼠标位置为中心缩放、复位、对照底图 |
+| S、Esc | 完成当前形状后保存新版本，或放弃退出 |
+
+保存后 `zones.json` 记录 map 坐标系中的米制顶点，`base.pgm` 保留标注前底图，`preview.png` 为彩色核对图。NDT 使用该版本的三维 PCD，Nav2 读取含边界的 `projected_map.yaml` 和 `projected_map.pgm`。重新编辑时用 `edit x2-real-0-nav -o x2-real-0-nav-v2`，可以撤销已保存的形状。先确认起点、目标和途中通道都在同一片连通空闲区内。
+
+<a id="real-nav"></a>
+## 一键定位和导航
+
+在图形 Docker 容器内运行，脚本会加载 Humble 和已有的导航工作区。无需手动启动建图、静态 map → odom、键盘或速度桥。先结束同一 ROS 域中的仿真和上轮采集，避免话题冲突。脚本使用域 0、Fast DDS 和系统时间。
+
+### 选择现场地图
+
+以下示例使用上一步按 S 保存的标注版。仅检查或定位时也可以选 `x2-real-0-clean`。标注版会在全局和局部代价地图中加载静态层。
+
+```bash
+cd /workspace/test
+MAP=x2-real-0-nav
+python3 real_navigation.py "$MAP" --check
+```
+
+`--check` 只检查文件，不启动 ROS。三维底图使用 `map_merged.pcd`，二维导航使用同一次采集的 `projected_map.yaml` 和 `projected_map.pgm`。若只有可靠的三维图，运行 `python3 real_mapping.py project "$MAP"` 补投影。用 `python3 real_mapping.py view "$MAP" --2d` 对照检查。文件齐全不代表定位精度合格。
+
+### 手柄验证定位
+
+```bash
+python3 real_navigation.py "$MAP" --localize
+```
+
+只需三维 PCD 和原始胸前雷达。脚本启动点云校正、NDT、三维底图和 RViz。看到底图后，点 **2D Pose Estimate**，在实际位置按住并朝机器人正前方拖动。确认实时点云与固定墙角、货架对齐，停稳时没有持续漂移。此模式输出 `map → x2_ndt_lidar`，表示校正后的雷达位姿，不能当作底盘里程计。使用手柄时仍由现场人员控制。Ctrl+C 结束本轮，再启动完整流程。
+
+### 一键启动 NDT 和 Nav2
+
+```bash
+python3 real_navigation.py "$MAP"
+```
+
+1. 脚本检查校正点云、持续更新的 `/odom`、动态 `odom → base_link` 和 `base_link → lidar_chest_front`。若里程计话题不同，添加 `--odom /实际话题`。必须是 `nav_msgs/msg/Odometry`，帧名分别为 `odom` 与 `base_link`。雷达外参要与已旋转校正的点云一致。
+2. 在 RViz 用 **2D Pose Estimate** 重新指定初始位置和朝向。NDT 使用里程计先验，发布 `/pcl_pose` 与动态 `map → odom`。等待连续匹配和 TF 更新后脚本自动启动 Nav2。无图形环境可加 `--headless`，由同域外部 RViz 指定初始位姿。
+3. 等终端显示“Nav2 已启动”，核对三维点云、二维地图、代价地图和当前位置。用 **2D Goal Pose** 在可通行区域指定目标，查看 `/plan`。测试速度只输出到 `/x2_real/nav_cmd_vel`。脚本不注册 AIMDK 控制源，不接管手柄，未接运控时机器人不会跟随路径，长时间停在原地可能触发 Nav2 进度超时。
+4. Ctrl+C 退出本轮节点。导航期间传感器、定位或动态 TF 超时会退出。脚本没有提供硬件急停功能。真机跟随路径前，还需按实际机身和夹爪尺寸验证 footprint、障碍高度、外参和速度桥。不要直接套用仿真的运控命令。
+
+### 启动失败时
+
+| 终端提示 | 检查方法 |
+|---|---|
+| 缺少或过期 | 在加载 ROS 环境的终端执行 `ros2 topic list -t \| grep Odometry`、`ros2 topic hz /odom`，核对电脑和机器人时钟。脚本要求数据时间戳距本机时钟小于 1 秒，18 秒内需连续收到至少 3 帧 |
+| 缺少 TF | 用 `ros2 run tf2_ros tf2_echo odom base_link` 和 `ros2 run tf2_ros tf2_echo base_link lidar_chest_front` 检查。缺少真机里程计或外参时先用仅定位模式，切勿用静态零变换冒充动态里程计 |
+| 等待连续 NDT 匹配 | 核对地图、初始朝向、点云帧和 TF。检查点云能否与底图重合，必要时重新指定初始位姿 |
+| 已有发布者 | 排查同域内的建图、旧定位、静态 TF 或仿真节点。脚本不会关闭已有节点 |
+
+离线验证使用断网 Docker、仿真底图和构造的输入，验证了仅定位、Nav2 生命周期及路径计算。真机里程计来源、TF、实景匹配和运动执行仍需现场验证。

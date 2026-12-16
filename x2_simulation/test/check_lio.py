@@ -18,13 +18,16 @@ TOPICS = (RAW, RAW_IMU, CLOUD, IMU, ODOM)
 MAPS = Path("/workspace/agibot_ws/maps")
 
 
-def record():
+def record(root=None):
     MAPS.mkdir(exist_ok=True)
     free = shutil.disk_usage(MAPS).free / 2**30
     print(f"可用空间 {free:.1f} GiB", flush=True)
     if free < 2:
         raise RuntimeError("建议至少留出 2 GiB 再录制 40 秒。")
-    root = Path(tempfile.mkdtemp(prefix=datetime.now().strftime("diag-%Y%m%d-%H%M%S-"), dir=MAPS))
+    if root is None:
+        root = Path(tempfile.mkdtemp(prefix=datetime.now().strftime("diag-%Y%m%d-%H%M%S-"), dir=MAPS))
+    else:
+        root.mkdir()
     bag = root / "bag"
     print(f"诊断目录 {root}", flush=True)
     with (root / "graph.txt").open("w") as graph:
@@ -154,6 +157,7 @@ def analyze(bag):
                 print(" ", field, "P50/P95", np.round(np.percentile(values,[50,95]),3))
     if any(t not in last_valid for t in TOPICS):
         raise RuntimeError("部分话题没有有效消息，请检查上方统计和 graph.txt。")
+    return output
 
 
 if __name__ == "__main__":

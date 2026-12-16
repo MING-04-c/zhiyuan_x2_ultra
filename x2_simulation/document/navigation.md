@@ -1,5 +1,7 @@
 # 零售场仿真建图与导航
 
+真机使用 [NDT 和 Nav2 一键入口](real_robot.md#real-nav)。本页的仿真里程计、地图和运控命令仅用于 MuJoCo。
+
 本文的旧场景名为 `test1`。已归档的导航地图位于 `/workspace/agibot_ws/maps/test1`，取自 `retail-04-navfix`，历史采集索引在 `test1/history`。
 
 新场景 `realscence1` 需要单独建图。仿真使用 `-w realscence1`，在另一个容器终端用下面的命令启动对应雷达。相机命令同样加上 `X2_SCENE=realscence1`。后续采集可用新目录 `/workspace/agibot_ws/maps/realscence1-01`。
