@@ -1,5 +1,7 @@
 # 灵犀 X2 Ultra 旗舰焕新版 · 现场测试单
 
+日常手柄采集、回环和二维出图见[真机建图与二维投影](mapping.md)。
+
 2026-12-16｜夹爪版｜有线连接｜Docker ROS 2 Humble｜原厂手柄｜无足底传感器
 
 **优先做接口检查、原始数据静止测试和建图静止测试。** 若静止就断流或漂移，保留这三组数据即可，不必反复走完整个场地。目标是找到最先异常的环节。脚本不发送速度、不切换运控、不启动导航，不需要键盘控制机器人。
@@ -13,13 +15,13 @@
 - [ ] 以下命令只需一个图形终端。宿主机运行 `docker ps`。若没有运行中的 x2-sim，按[真机说明第一节](real_robot.md)启动带 GPU 的容器。已有容器时从宿主机进入。
 
 ```bash
-docker exec -it -w /workspace/test x2-sim bash
+docker exec -it -w /workspace/test/real_robot x2-sim bash
 ```
 
 **后面全部在容器内执行。** 脚本自动加载 ROS、导航工作区、域 0 和 Fast DDS。每轮用新目录，不会覆盖原图。检查剩余空间，脚本使用 2 GiB 作为最低启动线，不能保证足够完成多轮。
 
 ```bash
-cd /workspace/test
+cd /workspace/test/real_robot
 df -h /workspace/agibot_ws/maps
 python3 field_test.py probe
 ```
@@ -75,9 +77,9 @@ ls -dt probe-* raw-* field-* comparison-*
 |---|---|
 | `field-*/diag/timing-*/report.md` | 先看最长间隔、无效帧、回退、静止位姿变化和复核建议 |
 | `seconds.csv`（同上目录） | 按首条有效消息接收时间分秒，对照五路有效帧数、加速度模峰值、角速度模峰值和相对 Z。含重力，不能据此直接判定落脚或碰撞 |
-| `field-*/diag/graph.txt`、`bag/` | 话题发布者、QoS、参数、原始录包。可用 `python3 /workspace/test/field_test.py analyze /完整路径/diag/bag --case still` 重新分析静止包，另存新报告 |
+| `field-*/diag/graph.txt`、`bag/` | 话题发布者、QoS、参数、原始录包。可用 `python3 /workspace/test/real_robot/field_test.py analyze /完整路径/diag/bag --case still` 重新分析静止包，另存新报告 |
 | `field-*/fast_lio.log`、`lidar.log`、`imu.log` | 建图整轮日志，含初始化，统计时段比录包长。看第一次异常发生在什么阶段 |
-| `comparison-*/comparison.csv` | 对照各组。点云保留比例按当前 2.5 米近距规则估算，与实际参与配准的有效点数有区别 |
+| `comparison-*/comparison.csv` | 对照各组。点云保留比例按录包参数估算，缺失时使用当前 1 米设置，与实际参与配准的有效点数有区别 |
 
 **现场填写**　设备固件 ____　电脑时间 ____　机器人时间 ____　网络 ____　原始 IMU 和里程计话题 ____
 
@@ -104,19 +106,13 @@ ls -dt probe-* raw-* field-* comparison-*
 
 ## 6. 条件通过后再做正式地图和定位
 
-短测只生成诊断数据和已有的三维分片合并结果，不自动投影异常短图。正式建图保留原来的 PCD 合并、OctoMap 和双窗口预览。以下目录名为示例，每次换新名字。
+短测生成诊断数据和三维分片合并结果。正式采集、回环与二维出图按[真机建图与二维投影](mapping.md)执行。核对三维墙面、二维障碍和玻璃边界后，把下方地图名替换成实际验收过的目录名。
 
 ```bash
-cd /workspace/test
-MAP=x2-real-1216-01
-python3 real_mapping.py map "$MAP" --2d
-```
-
-采集完成先停稳，再按 Ctrl+C。核对三维墙面、二维障碍和玻璃边界，关闭预览窗口。未确认的开口不能当作可通行区域。地图稳定且与现场一致才执行下列命令。
-
-```bash
-python3 real_navigation.py "$MAP" --check
-python3 real_navigation.py "$MAP" --localize
+cd /workspace/test/real_robot
+map_name=shelf-08-occupancy
+python3 real_navigation.py "$map_name" --check
+python3 real_navigation.py "$map_name" --localize
 ```
 
 用 RViz 的 **2D Pose Estimate** 指定位置和朝向，先静止核对，再用手柄短距离移动，观察点云是否持续贴合底图。仅定位输出雷达位姿。Ctrl+C 退出后，若确认真实里程计、校正后雷达外参及动态 TF 均可靠，才按[真机导航文档](real_robot.md#real-nav)做隔离路径规划测试。现场测试保持速度输出隔离。

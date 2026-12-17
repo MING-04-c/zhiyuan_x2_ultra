@@ -15,7 +15,7 @@ import cv2
 import numpy as np
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "test"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "test/real_robot"))
 from real_mapping import MAPS, load_mapping_environment, project_map
 
 PCD = "map_merged.pcd"
@@ -158,8 +158,9 @@ def main():
     process.add_argument("--neighbors", type=int, default=3, help="最少其他邻点数")
     process.add_argument("--min-height", type=float, default=-0.65)
     process.add_argument("--max-height", type=float, default=0.50)
-    edit = actions.add_parser("edit", help="图形标注玻璃、允许和禁行区域")
-    for action in [process, edit]:
+    edit = actions.add_parser("edit", help="图形标注玻璃、优先通行和禁行区域")
+    rebuild = actions.add_parser("rebuild", help="从标注底图和原有区域生成优先通行版")
+    for action in [process, edit, rebuild]:
         action.add_argument("name")
         action.add_argument("-o", "--output", help="新地图名")
     args = parser.parse_args()
@@ -176,7 +177,7 @@ def main():
             load_mapping_environment(__file__)
         clean(source, target, args)
     else:
-        from zones import edit_zones
+        from zones import edit_zones, rasterize, zone_masks
         grid, meta = read_grid(source)
         zones = []
         if (source / "zones.json").exists():
@@ -185,7 +186,11 @@ def main():
             grid = cv2.imread(str(source / "base.pgm"), cv2.IMREAD_GRAYSCALE)
             if grid is None or grid.shape != shape:
                 raise ValueError("标注底图缺失或尺寸错误")
-        result = edit_zones(grid, meta, zones)
+        if not np.isin(grid, [BLOCKED, UNKNOWN, FREE]).all():
+            raise ValueError("标注底图像素值异常")
+        if args.action == "rebuild" and not zones:
+            raise ValueError("未找到已保存的区域")
+        result = rasterize(grid, meta, zones) if args.action == "rebuild" else edit_zones(grid, meta, zones)
         if result is None:
             return
         edited, preview = result
@@ -194,7 +199,18 @@ def main():
             if not cv2.imwrite(str(work / "base.pgm"), grid):
                 raise OSError("无法保存标注底图")
             (work / "zones.json").write_text(json.dumps(zones, indent=2))
+            meta["free_thresh"] = 0.196
             save_grid(work, edited, meta, preview)
+            preferred = zone_masks(grid, meta, zones)["allowed"].astype(bool)
+            if preferred.any():
+                # Nav2 raw map encodes occupancy directly. Keep unknown and lethal cells intact.
+                costs = np.where(edited == BLOCKED, 100, np.where(edited == UNKNOWN, 255,
+                                 np.where(preferred, 0, 15))).astype(np.uint8)
+                if not cv2.imwrite(str(work / "planning.pgm"), costs):
+                    raise OSError("无法保存规划地图")
+                planning = dict(meta, image="planning.pgm", mode="raw")
+                (work / "planning.yaml").write_text(yaml.safe_dump(planning, sort_keys=False))
+                report.update(preferred_free=int((costs == 0).sum()), other_free=int((costs == 15).sum()))
             report.update(zones=len(zones), free=int((edited == FREE).sum()))
 
 

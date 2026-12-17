@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import math
 import numpy as np
-import struct
+from array import array
 
 import rclpy
 from rclpy.node import Node
@@ -37,6 +37,56 @@ def make_pointfield(name, offset, datatype, count=1):
     return f
 
 
+def rectify_cloud(msg, rotation, timestamp_scale, output_frame):
+    """Copy packed records, including unknown fields, then transform the columns in bulk."""
+    fields = {field.name: field for field in msg.fields}
+    step = msg.point_step
+    endian = ">" if msg.is_bigendian else "<"
+    if msg.row_step < step * msg.width or len(msg.data) < msg.row_step * msg.height:
+        raise ValueError("truncated point cloud or invalid row stride")
+    for name in ("x", "y", "z", "timestamp"):
+        field = fields.get(name)
+        kind = PointField.FLOAT64 if name == "timestamp" else PointField.FLOAT32
+        size = 8 if name == "timestamp" else 4
+        if (field is None or field.datatype != kind or field.count != 1
+                or field.offset + size > step):
+            raise ValueError(f"missing or invalid {name} field")
+
+    # Strip per-row padding while keeping every byte inside each point record.
+    out_step = step + 4
+    data = array("B", [0]) * (msg.width * msg.height * out_step)
+    records = np.frombuffer(data, dtype=np.uint8).reshape(msg.height, msg.width, out_step)
+    records[:, :, :step] = np.ndarray(
+        (msg.height, msg.width, step), dtype=np.uint8, buffer=msg.data,
+        strides=(msg.row_step, step, 1))
+
+    def column(offset, dtype):
+        return np.ndarray(msg.width * msg.height, dtype=endian + dtype, buffer=data,
+                          offset=offset, strides=(out_step,))
+
+    coords = [column(fields[name].offset, "f4") for name in "xyz"]
+    rotated = np.column_stack(coords) @ rotation.T
+    for dest, values in zip(coords, rotated.T):
+        dest[:] = values
+    stamps = column(fields["timestamp"].offset, "f8")
+    if not np.isfinite(stamps).all():
+        raise ValueError("non-finite point timestamp")
+    column(step, "f4")[:] = (stamps - stamps.min()) * timestamp_scale
+
+    out = PointCloud2()
+    out.header.stamp = msg.header.stamp
+    out.header.frame_id = output_frame
+    out.height, out.width = msg.height, msg.width
+    out.fields = [f for f in msg.fields if f.name != "time"]
+    out.fields.append(make_pointfield("time", step, PointField.FLOAT32))
+    out.is_bigendian = msg.is_bigendian
+    out.point_step = out_step
+    out.row_step = out_step * msg.width
+    out.is_dense = msg.is_dense
+    out.data = data
+    return out
+
+
 class PclRectifier(Node):
     def __init__(self):
         super().__init__("pcl_rectifier")
@@ -59,8 +109,9 @@ class PclRectifier(Node):
                           math.radians(self.pitch_deg),
                           math.radians(self.yaw_deg))
                           
-        # ✅ 输入：匹配传感器（BEST_EFFORT）
-        qos_in = qos_profile_sensor_data
+        # Mapping can request reliable delivery from compatible X2 publishers.
+        reliable = self.declare_parameter("reliable_input", False).value
+        qos_in = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE) if reliable else qos_profile_sensor_data
 
         # ✅ 输出：给下游用（RELIABLE）
         qos_out = QoSProfile(
@@ -87,82 +138,12 @@ class PclRectifier(Node):
                 throttle_duration_sec=1.0,
             )
             return
-        # find offsets
-        off = {}
-        dt = {}
-        for f in msg.fields:
-            off[f.name] = f.offset
-            dt[f.name] = f.datatype
-
-        need = ["x", "y", "z", "timestamp"]
-        for k in need:
-            if k not in off:
-                self.get_logger().error(f"Missing field '{k}' in input cloud.")
-                return
-
-        x_off, y_off, z_off, ts_off = off["x"], off["y"], off["z"], off["timestamp"]
-        step_in = msg.point_step
-        npts = msg.width * msg.height
-        data_in = msg.data
-
-        # unpackers
-        unpack_f = struct.Struct("<f").unpack_from
-        pack_f   = struct.Struct("<f").pack_into
-        unpack_d = struct.Struct("<d").unpack_from
-
-        # 1) sample timestamps to estimate t0 quickly (full scan still cheap: 25k points)
-        t0 = float("inf")
-        for i in range(npts):
-            base = i * step_in + ts_off
-            t = float(unpack_d(data_in, base)[0])
-            if t < t0:
-                t0 = t
-
-        # 2) build new fields: keep all original fields, append 'time' at the end
-        fields_out = list(msg.fields)
-        # compute new offsets: append 4 bytes
-        time_off = msg.point_step
-        fields_out.append(make_pointfield("time", time_off, PointField.FLOAT32, 1))
-
-        step_out = step_in + 4
-        data_out = bytearray(npts * step_out)
-
-        # 3) copy point-by-point raw bytes, rotate xyz, write time_rel
-        R = self.R
-        for i in range(npts):
-            base_in = i * step_in
-            base_out = i * step_out
-
-            # copy original bytes
-            data_out[base_out:base_out + step_in] = data_in[base_in:base_in + step_in]
-
-            # rotate xyz
-            x = unpack_f(data_out, base_out + x_off)[0]
-            y = unpack_f(data_out, base_out + y_off)[0]
-            z = unpack_f(data_out, base_out + z_off)[0]
-            xyz2 = R @ np.array([x, y, z], dtype=np.float64)
-            pack_f(data_out, base_out + x_off, float(xyz2[0]))
-            pack_f(data_out, base_out + y_off, float(xyz2[1]))
-            pack_f(data_out, base_out + z_off, float(xyz2[2]))
-
-            # time_rel in seconds
-            t = float(unpack_d(data_out, base_out + ts_off)[0])
-            time_rel = (t - t0) * self.timestamp_scale
-            pack_f(data_out, base_out + time_off, float(time_rel))
-
-        out = PointCloud2()
-        out.header = msg.header
-        out.header.frame_id = self.output_frame
-
-        out.height = msg.height
-        out.width = msg.width
-        out.fields = fields_out
-        out.is_bigendian = msg.is_bigendian
-        out.point_step = step_out
-        out.row_step = step_out * out.width
-        out.is_dense = msg.is_dense
-        out.data = bytes(data_out)
-
+        try:
+            out = rectify_cloud(msg, self.R, self.timestamp_scale, self.output_frame)
+        except ValueError as error:
+            self.get_logger().warning(f"Discarding invalid lidar frame: {error}",
+                                      throttle_duration_sec=1.0)
+            return
         self.pub.publish(out)
 
 
