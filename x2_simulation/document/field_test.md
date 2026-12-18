@@ -115,4 +115,4 @@ python3 real_navigation.py "$map_name" --check
 python3 real_navigation.py "$map_name" --localize
 ```
 
-用 RViz 的 **2D Pose Estimate** 指定位置和朝向，先静止核对，再用手柄短距离移动，观察点云是否持续贴合底图。仅定位输出雷达位姿。Ctrl+C 退出后，若确认真实里程计、校正后雷达外参及动态 TF 均可靠，才按[真机导航文档](real_robot.md#real-nav)做隔离路径规划测试。现场测试保持速度输出隔离。
+用 RViz 的 **2D Pose Estimate** 指定位置和朝向，先静止核对，再用手柄短距离移动，观察点云是否持续贴合底图。仅定位输出机身位姿。Ctrl+C 退出后，若确认真实里程计、校正后雷达外参及动态 TF 均可靠，才按[真机导航文档](real_robot.md#real-nav)启动官方 Nav2。现场定位测试不加 --walk。

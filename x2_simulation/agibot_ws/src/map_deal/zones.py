@@ -45,7 +45,7 @@ def rasterize(base, meta, zones):
     # Operator-confirmed edits apply to the static base only, before hard exclusions.
     cleared = (masks["clear"] != 0) & (base == 0)
     surveyed = (masks["surveyed"] != 0) & (base == 205)
-    grid[cleared | surveyed | (allowed & (base == 0))] = 254
+    grid[cleared | surveyed | allowed] = 254
     for kind in ("glass", "forbidden"):
         grid[masks[kind] != 0] = 0
     preview = cv2.cvtColor(base, cv2.COLOR_GRAY2BGR)
@@ -148,7 +148,7 @@ def edit_zones(base, meta, zones):
 
     cv2.namedWindow(title, cv2.WINDOW_AUTOSIZE)
     cv2.setMouseCallback(title, mouse)
-    print("G 玻璃折线，A 优先通行并清底图黑格，I 起始区（点中心再点朝向，第二次点击自动确认，I 重画），F 禁行多边形。C 仅清除确认误报的黑格，V 仅放行现场确认空闲的灰格。其他区域左键加点，回车完成，右键撤销。"
+    print("G 玻璃折线，A 优先通行并清底图黑格和灰格，I 起始区（点中心再点朝向，第二次点击自动确认，I 重画），F 禁行多边形。C 仅清除确认误报的黑格，V 仅放行现场确认空闲的灰格。其他区域左键加点，回车完成，右键撤销。"
           " +/- 以鼠标位置缩放，0 复位，B 对照底图，S 保存，Esc 退出。", flush=True)
     try:
         while True:
