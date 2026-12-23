@@ -1,0 +1,78 @@
+/aima/hal/joint/arm/command:
+  history: keep_all
+  reliability: best_effort
+  durability: volatile
+/aima/hal/joint/hand/command:
+  history: keep_all
+  reliability: best_effort
+  durability: volatile
+/aima/hal/joint/arm/state:
+  history: keep_last
+  depth: 20
+  reliability: best_effort
+  durability: volatile
+/aima/hal/joint/hand/state:
+  history: keep_last
+  depth: 20
+  reliability: best_effort
+  durability: volatile
+/aima/hal/joint/head/state:
+  history: keep_last
+  depth: 20
+  reliability: best_effort
+  durability: volatile
+/aima/hal/joint/waist/state:
+  history: keep_last
+  depth: 20
+  reliability: best_effort
+  durability: volatile
+/aima/hal/sensor/rgb_head_front_center/rgb_image/compressed:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/aima/hal/sensor/rgb_head_front_center/camera_info:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/aima/hal/sensor/rgbd_head_front/rgb_image/compressed:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/aima/hal/sensor/rgbd_head_front/depth_image:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/aima/hal/sensor/rgbd_head_front/rgb_camera_info:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/aima/hal/sensor/rgbd_head_front/depth_camera_info:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/aima/hal/sensor/rgbd_wrist_left/rgb_image/compressed:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/aima/hal/sensor/rgbd_wrist_left/depth_image:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/aima/hal/sensor/rgbd_wrist_right/rgb_image/compressed:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile
+/aima/hal/sensor/rgbd_wrist_right/depth_image:
+  history: keep_last
+  depth: 5
+  reliability: best_effort
+  durability: volatile

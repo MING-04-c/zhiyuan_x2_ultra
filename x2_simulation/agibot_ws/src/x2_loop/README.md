@@ -1,6 +1,6 @@
 # X2 逐帧建图与离线回环
 
-日常手柄采集、回环和二维出图见[真机建图与二维投影](../../../document/mapping.md)。
+日常手柄采集、回环和二维出图见[真机建图与二维投影](../../../src/document/真机本地建图与二维投影.md)。
 
 在带图形界面的 x2-sim 容器内执行。使用现有 Humble、SPARK-FAST-LIO 和 RViz。新依赖只安装到 `agibot_ws/build/x2_loop`，首次执行自动准备，也可先运行 `python3 x2_loop.py check`。此目录由 colcon 跳过。
 
@@ -16,15 +16,13 @@ python3 x2_loop.py map shelf-01
 3. 用原厂手柄按现场条件采集。首轮选择有明显墙角的起点，记下朝向。经过三排货架的端头，最后回到同一位置和朝向，停稳后按一次 Ctrl+C。等待“查看成图”。保存过程中原脚本会打印中间目录 live 的提示，最终结果以带后缀的目录为准。
 4. 先检查配对时间最长间隔、Z 高度变化及墙角重影，再对照实测货架间距与最窄通道。若货架位置发生错配，检查 loops.json 中的候选记录，使用逐帧版复核。
 
-真机采集和 replay 的 FAST-LIO 使用 1 米近距过滤和 1 米人员区域过滤。建图时根据已发现的雷达发布端选择 RELIABLE 或 BEST_EFFORT。每 5 秒查看校正雷达、IMU 和里程计频率，目标约为 10、200 和 10 Hz。预过滤点数是按当前参数估算的候选点数。雷达帧末相对 IMU 的时间差用于发现积压，具体告警条件见[真机文档](../../../document/real_robot.md)。旧录包的 replay 读取已校正话题，采集时丢失的点云需从原始话题另行恢复。
+真机采集和 replay 的 FAST-LIO 使用 1 米近距过滤和 1 米人员区域过滤。建图时根据已发现的雷达发布端选择 RELIABLE 或 BEST_EFFORT。每 5 秒查看校正雷达、IMU 和里程计频率，目标约为 10、200 和 10 Hz。预过滤点数是按当前参数估算的候选点数。雷达帧末相对 IMU 的时间差用于发现积压，现场复测步骤见[雷达建图现场诊断](../../../src/document/雷达建图现场诊断.md)。旧录包的 replay 读取已校正话题，采集时丢失的点云需从原始话题另行恢复。
 
 ## 查看与重新处理
 
 ```bash
-python3 /workspace/test/real_robot/real_mapping.py view shelf-07-frames --2d
-# 终端显示回环通过且生成了 -loop 时
-python3 /workspace/test/real_robot/real_mapping.py view shelf-07-loop --2d
-python3 /workspace/test/real_robot/real_navigation.py shelf-07-loop --check
+python3 /workspace/test/real_robot/real_mapping.py view shelf-07-start-v3 --2d
+python3 /workspace/test/real_robot/real_navigation.py shelf-07-start-v3 --check
 ```
 
 `maps/shelf-01/bag` 保存 rosbag2，`live` 保存原始采集过程的日志与 PCD 分片。两个版本都有雷达坐标系轨迹 trajectory.csv、同一轨迹生成的 map_merged.pcd、projected_map.pgm/yaml、preview.png 和 processing.json。可以直接使用现有 map_deal.py edit 标注。旧版 clean 会按合并点云重新投影，逐帧版请直接 edit。
@@ -48,7 +46,7 @@ build 和 replay 也接受录包目录的绝对路径。若采集已保存而后
 
 ## 货架离线对照
 
-在 Humble 容器中执行。只读已有录包、轨迹和参考地图，不启动 ROS 节点。已有输出不会覆盖。
+以下是旧 `shelf-02` 实验的复现步骤。要用原例，先从回收站恢复其录包、轨迹和参考地图。在 Humble 容器中执行。已有输出不会覆盖。
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -98,13 +96,13 @@ comparison.png 中红色为矩形边线，蓝色为回退到未知的格子。sh
 
 ## 按地面高度和命中比例重新投影
 
-在 Docker 中使用已有的 -loop 或 -frames 目录及其原始录包。查看已生成的 shelf-07 结果直接执行最后一行。
+在 Docker 中使用本次新采集的 `-loop` 或 `-frames` 目录及其原始录包。下例使用 `shelf-08`。
 
 ```bash
 source /opt/ros/humble/setup.bash
 cd /workspace/agibot_ws/src/x2_loop
-python3 occupancy.py shelf-07-loop -o shelf-07-occupancy-v2
-python3 /workspace/test/real_robot/real_mapping.py view shelf-07-occupancy --2d
+python3 occupancy.py shelf-08-loop -o shelf-08-occupancy
+python3 /workspace/test/real_robot/real_mapping.py view shelf-08-occupancy --2d
 ```
 
 输出目录名必须是新名称。默认沿用输入的 XY 范围、5 cm 分辨率、量程和三维定位点云。按拟合平面的有符号距离选择离地高度，实验参数为 `--low 0.13 --high 1.50` 米。单平面模型适用于平地。按实际机身外廓核对低矮和悬空障碍。

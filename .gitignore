@@ -8,3 +8,5 @@ log/
 .vscode/
 .codex/
 __pycache__/
+
+/x2_simulation/.cache/

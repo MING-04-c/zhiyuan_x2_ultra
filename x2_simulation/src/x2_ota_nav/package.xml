@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>x2_ota_nav</name>
+  <version>0.1.0</version>
+  <description>Station navigation via X2 onboard PNC</description>
+  <maintainer email="robot@localhost.localdomain">robot</maintainer>
+  <license>Proprietary</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>aimdk_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-pil</exec_depend>
+  <exec_depend>python3-pyqt5</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

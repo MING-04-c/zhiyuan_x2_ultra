@@ -1,0 +1,8 @@
+# 换地图后，用 nav check 输出的地图 ID 更新此值，并重新选点。
+map_id: 1797599678979
+speed_mps: 0.2
+radius_m: 0.25
+stations:
+  shelf_01: {x: null, y: null, yaw_deg: null}
+  delivery: {x: null, y: null, yaw_deg: null}
+  standby: {x: null, y: null, yaw_deg: null}

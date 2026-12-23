@@ -22,6 +22,7 @@ RUN apt-get update \
         libscrypt0 \
         libyaml-cpp-dev \
         mesa-utils \
+        openssh-client \
         pkg-config \
         procps \
         python3-colcon-common-extensions \
@@ -46,18 +47,25 @@ RUN mkdir -p /agibot/data/var \
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         libpcl-dev \
+        python3-tk \
+        python3-pyqt5 \
+        python3-protobuf \
+        fonts-noto-cjk \
         python3-opencv \
         python3-yaml \
         ros-humble-navigation2 \
         ros-humble-octomap-server \
         ros-humble-pcl-conversions \
+        ros-humble-rosbag2-py \
+        ros-humble-robot-state-publisher \
+        ros-humble-rosbag2-storage-mcap \
         ros-humble-rviz2 \
     && rm -rf /var/lib/apt/lists/*
 
 ARG PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 RUN --mount=type=cache,target=/root/.cache/pip \
     python3 -m pip install --timeout 90 --retries 5 \
-        'numpy<2' 'etils[epath]==1.13.0' 'mujoco==3.3.7' 'open3d-cpu==0.19.0'
+        'numpy<2' 'onnxruntime==1.23.2' 'etils[epath]==1.13.0' 'mujoco==3.3.7' 'open3d-cpu==0.19.0'
 
 # Check the navigation stack's Python dependencies, including the ROS-provided bindings.
 RUN python3 -c "import cv2, yaml, mujoco, open3d; from etils import epath"

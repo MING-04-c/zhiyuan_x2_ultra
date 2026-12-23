@@ -1,0 +1,19 @@
+{
+  "source": "头部 RGB-D",
+  "frame_id": "rgbd_head_front",
+  "rgb_ns": 1797932585416247040,
+  "depth_ns": 1797932585416466944,
+  "label": "pharmaceutical box · yoloe_task4.onnx",
+  "score": 0.3565598726272583,
+  "status": "torso_target",
+  "observation_camera_m": [
+    0.3189845155101162,
+    0.15688976360696072,
+    0.5306485891342163
+  ],
+  "observation_torso_m": [
+    0.5736827400051184,
+    0.2973760235717784,
+    0.12114466680003069
+  ]
+}

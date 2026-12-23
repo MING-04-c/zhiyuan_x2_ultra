@@ -3,6 +3,7 @@ set -euo pipefail
 
 workspace=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 image=${X2_SIM_IMAGE:-lingxi-x2-ebv:latest}
+data_dir=${X2_DATA_DIR:-"$workspace/../../x2_data"}
 
 if ! command -v docker >/dev/null 2>&1; then
     printf '%s\n' '找不到 Docker 命令。若当前在容器内，请先输入 exit，再从宿主机终端运行此脚本。' >&2
@@ -24,10 +25,14 @@ if ! docker image inspect "$image" >/dev/null 2>&1; then
     exit 1
 fi
 
+mkdir -p -- "$data_dir"
+data_dir=$(cd -- "$data_dir" && pwd)
 docker_args=(
     run --rm --name x2-sim --interactive
     --network host --ipc host
     --volume "$workspace:/workspace"
+    --mount "type=bind,source=$data_dir,target=/x2_data"
+    --env X2_DATA_DIR=/x2_data
     --volume x2-sim-data:/agibot/data/var
 )
 

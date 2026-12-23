@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X2 地图与任务</title><link rel="stylesheet" href="/style.css">
+<header><strong>X2 <span>/</span> 导航工作台</strong><span id="connection">等待数据</span></header>
+<main><aside><h1>地图与任务</h1><label for="maps">地图</label><select id="maps"></select><small id="mapId"></small>
+<div class="section"><h2>本地任务 <b id="count">0</b></h2><button id="newTask">＋ 新建</button></div><div id="list"></div>
+<div class="section"><h2>官方导览</h2></div><small>官方任务总数未获取</small><div id="official"></div></aside>
+<section class="workspace"><div class="section"><h2 id="mapTitle">地图预览</h2><button id="fit">适应画布</button></div>
+<small id="source"></small><div id="stage"><canvas id="canvas" aria-label="地图与路线"></canvas><div id="empty"></div></div>
+<div class="legend"><span>● 路线点</span><span>▲ 机器人</span><span>━ 实际轨迹</span></div>
+<article><label>实时任务状态</label><output id="state"></output><output id="runState"></output></article></section>
+<aside class="editor"><h2>路线编辑</h2><label for="name">任务名称</label><input id="name" maxlength="100" placeholder="输入任务名称">
+<div class="section"><h3>点位顺序</h3><b id="npoints">0</b></div><p class="hint">点击地图添加点位，按住拖动设置朝向。滚轮缩放，按住 Shift 拖动平移。</p>
+<div id="points"></div><div class="actions"><button id="save" class="primary">保存到本地</button><button id="copy">复制为新任务</button></div>
+<div class="actions"><button id="start">执行已保存路线</button><button id="stop">停止当前路线</button></div><small id="runHint"></small><p id="notice" role="status"></p></aside></main>
+<script src="/app.js"></script></html>

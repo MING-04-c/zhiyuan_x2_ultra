@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>x2_wrist_cameras</name>
+  <version>0.1.0</version>
+  <description>Capture RGB snapshots from the X2 wrist cameras on PC2.</description>
+  <maintainer email="jeff6@localhost.localdomain">jeff6</maintainer>
+  <license>UNLICENSED</license>
+
+  <exec_depend>openssh-client</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
