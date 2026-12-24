@@ -1,0 +1,31 @@
+# 固定底座阶段一。角度单位为度，夹爪开度 0 是闭合，1 是完全打开。
+# 未填写的关节保持程序启动时的当前角度。
+phases:
+  - name: 张开夹爪
+    duration_s: 1.5
+    gripper: {right: 0.80}
+
+  - name: 预抓取位
+    duration_s: 3.0
+    arm_deg: {right_elbow_joint: -72.0}
+    gripper: {right: 0.80}
+
+  - name: 抓取位
+    duration_s: 2.0
+    arm_deg: {}
+    gripper: {right: 0.80}
+
+  - name: 闭合夹爪
+    duration_s: 1.5
+    gripper: {right: 0.20}
+
+  - name: 抬升
+    duration_s: 2.0
+    arm_deg: {}
+    gripper: {right: 0.20}
+
+  - name: 回撤
+    duration_s: 2.0
+    # 现场只读反馈约为 -67°，测试结束后回到该角度。
+    arm_deg: {right_elbow_joint: -67.0}
+    gripper: {right: 0.20}

@@ -24,7 +24,7 @@ ROS_DOMAIN_ID=0 ROS_LOCALHOST_ONLY=0 ros2 run x2_wrist_cameras collect --side he
 ros2 run x2_wrist_cameras snapshot --side left
 ```
 
-腕部通过 SSH 连接 PC2，默认 `--host agi@10.0.1.41`。PC2 需有 Python 3、OpenCV、相机访问权限和可用的 V4L2 彩色接口。左腕 243223071283，右腕 313123070344，换机时核对 snapshot.py 的 CAMERAS。连续模式一次打开设备，退出后释放。双腕并发读取，各自记录 PC2 读帧后的主机时间，帧间无硬同步保证。头部订阅 `/aima/hal/sensor/rgbd_head_front/rgb_image/compressed`，时间来自 ROS 消息头。
+腕部通过 SSH 连接 PC2，默认 `--host agi@10.0.1.41`。PC2 需有 Python 3、OpenCV、相机访问权限和可用的 V4L2 彩色接口。左腕 243223071283，右腕 412622271105，换机时核对 snapshot.py 的 CAMERAS。连续模式一次打开设备，退出后释放。双腕并发读取，各自记录 PC2 读帧后的主机时间，帧间无硬同步保证。头部订阅 `/aima/hal/sensor/rgbd_head_front/rgb_image/compressed`，时间来自 ROS 消息头。
 
 ## 数据位置
 

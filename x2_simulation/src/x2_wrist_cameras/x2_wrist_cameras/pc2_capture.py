@@ -3,7 +3,6 @@ import base64
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager, ExitStack
-import glob
 import json
 import os
 import select
@@ -20,18 +19,16 @@ import time
 def open_camera(serial):
     import cv2
 
-    paths = glob.glob(f'/dev/v4l/by-id/*{serial}-video-index4')
-    if len(paths) != 1:
-        raise RuntimeError(f'D405 {serial}: expected one color device, found {len(paths)}')
-    camera = cv2.VideoCapture(paths[0], cv2.CAP_V4L2)
+    path = preview_device(serial, 4)
+    camera = cv2.VideoCapture(path, cv2.CAP_V4L2)
     try:
         if not camera.isOpened():
-            raise RuntimeError(f'D405 {serial}: cannot open {paths[0]}')
+            raise RuntimeError(f'D405 {serial}: cannot open {path}')
         camera.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'YUYV'))
         camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
         camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
         camera.set(cv2.CAP_PROP_FPS, 15)
-        yield camera, serial, paths[0]
+        yield camera, serial, path
     finally:
         camera.release()
 
@@ -56,7 +53,8 @@ def warmup(device):
         device[0].read()
 
 
-WRISTS = {'243223071283', '313123070344'}
+WRISTS = {'243223071283', '412622271105'}
+RIGHT_WRIST_SERIAL = '412622271105'
 
 
 def preview_device(serial, index, sys_video=Path('/sys/class/video4linux'), dev=Path('/dev')):
@@ -87,6 +85,13 @@ def preview_device(serial, index, sys_video=Path('/sys/class/video4linux'), dev=
     if (not matches and serial in WRISTS and len(cameras) == 2
             and identities == ((WRISTS - {serial}) | {''})):
         matches = [nodes for actual, nodes in cameras.values() if not actual]
+    # Right is the selected physical arm. The D405 may be replaced, so its
+    # hardware serial can differ from the camera originally mounted there.
+    # Associate a serial-mismatched device only when exactly one D405 exists.
+    if serial == RIGHT_WRIST_SERIAL and len(cameras) == 1 and not identities.intersection(WRISTS):
+        matches = [nodes for _, nodes in cameras.values()]
+    if not cameras:
+        raise RuntimeError('未检测到 D405，等待 USB 重新连接')
     if len(matches) != 1 or len(matches[0]) != 1:
         raise RuntimeError(f'D405 {serial}：等待可唯一识别的 index{index} 相机节点')
     return str(matches[0][0])
@@ -117,7 +122,7 @@ def camera_packets(device, fourcc, stop):
             child = subprocess.Popen([
                 'stdbuf', '-oL', 'v4l2-ctl', '-d', device,
                 f'--set-fmt-video=width=640,height=480,pixelformat={fourcc.decode()}',
-                '--set-parm=15', '--get-fmt-video', '--stream-mmap=4',
+                '--get-fmt-video', '--stream-mmap=4',
                 f'--stream-to-hdr=/dev/fd/{writer.fileno()}',
             ], pass_fds=(writer.fileno(),), stdout=report, stderr=subprocess.PIPE,
                env=dict(os.environ, LC_ALL='C'))
@@ -248,7 +253,7 @@ def preview(serials, rgb_only=False, refreshable=False):
                 except BrokenPipeError:
                     raise
                 except (OSError, RuntimeError, cv2.error) as exc:
-                    send(serial, kind, {'error': f'{serial} {kind}：{exc}'})
+                    send(serial, kind, {'error': f'{serial} {kind}：{exc}，2 秒后重新扫描'})
                 finally:
                     started.set()
                 if not refreshable or generation == generations[serial]:
@@ -313,7 +318,8 @@ def metric_preview(serials):
             last = 0.
             while True:
                 frames = pipeline.wait_for_frames(2500)
-                if time.monotonic() - last < .25:
+                now = time.monotonic()
+                if now - last < (.115 if len(serials) == 1 else .25):
                     continue
                 raw, color = frames.get_depth_frame(), frames.get_color_frame()
                 if not raw or not color:
@@ -338,7 +344,7 @@ def metric_preview(serials):
                 ok2, png = cv2.imencode(".png", packed)
                 if not ok1 or not ok2:
                     continue
-                last = time.monotonic()
+                last = now if len(serials) == 1 else time.monotonic()
                 send(dict(serial=serial, kind="color", jpeg=base64.b64encode(jpg).decode(),
                           xyz_png=base64.b64encode(png).decode(), depth_scale=scale,
                           k=[intr.fx, 0, intr.ppx, 0, intr.fy, intr.ppy, 0, 0, 1],

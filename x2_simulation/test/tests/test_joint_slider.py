@@ -1,5 +1,6 @@
 """Run in x2-sim with Tk and AimDK sourced. No ROS node or network traffic."""
 import sys
+import tkinter as tk
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -112,15 +113,15 @@ class Sliders(unittest.TestCase):
                     yield widget
                     yield from walk(widget)
             widgets = list(walk(win))
-            buttons = {w["text"]:w for w in widgets if isinstance(w, pose.tk.Button)}
+            buttons = {w["text"]:w for w in widgets if isinstance(w, tk.Button)}
             self.assertEqual(set(buttons), {"SD 站立", "URS 上肢控制", "停止发送", "清空输入", "开始持续发送"})
-            field = next(w for w in widgets if isinstance(w, pose.tk.Entry))
+            field = next(w for w in widgets if isinstance(w, tk.Entry))
             def start():
                 field.insert(0, str(round(np.degrees(self.q[2]) + 1, 1)))
                 buttons["开始持续发送"].invoke()
             win.after(1250, start)
             win.after(2050, win.quit)
-            pose.tk.Misc.mainloop(win)
+            tk.Misc.mainloop(win)
             for event in win.tk.call("after", "info"):
                 win.after_cancel(event)
             win.destroy()
@@ -128,7 +129,7 @@ class Sliders(unittest.TestCase):
             node.destroy_publisher.assert_called_once()
 
         with patch.object(pose, "rclpy", SimpleNamespace(ok=lambda: True, spin_once=Mock())), \
-             patch.object(pose.tk.Tk, "mainloop", loop):
+             patch.object(tk.Tk, "mainloop", loop):
             pose.run(node, self.fb, self.geo, True, sliders=True)
 
     def test_visual_tolerance(self):
@@ -143,7 +144,7 @@ class Sliders(unittest.TestCase):
             pose.coarse_check(start, target, start, target[2:], np.zeros(16), 2)
 
     def test_multiple_drafts(self):
-        win = pose.tk.Tk()
+        win = tk.Tk()
         self.addCleanup(win.destroy)
         send = Mock()
         panel = pose.JointTargets(win, Mock(), self.geo, lambda: False, send)
@@ -203,14 +204,14 @@ class Sliders(unittest.TestCase):
                     yield from walk(widget)
             def wait(ms):
                 win.after(ms, win.quit)
-                pose.tk.Misc.mainloop(win)
+                tk.Misc.mainloop(win)
             widgets = list(walk(win))
-            buttons = {w["text"]: w for w in widgets if isinstance(w, pose.tk.Button)}
-            self.assertFalse(any(isinstance(w, pose.tk.Scale) for w in widgets))
+            buttons = {w["text"]: w for w in widgets if isinstance(w, tk.Button)}
+            self.assertFalse(any(isinstance(w, tk.Scale) for w in widgets))
             try:
                 win.update()
                 self.assertNotIn("执行一步", buttons)
-                fields = [w for w in widgets if isinstance(w, pose.tk.Entry)]
+                fields = [w for w in widgets if isinstance(w, tk.Entry)]
                 self.assertEqual(len(fields), 14)
                 fields[0].insert(0, "26")
                 fields[10].insert(0, "-69.5")
@@ -248,7 +249,7 @@ class Sliders(unittest.TestCase):
                 win.destroy()
 
         with patch.object(pose, "rclpy", SimpleNamespace(ok=lambda: True, spin_once=Mock())), \
-             patch.object(pose.tk.Tk, "mainloop", loop):
+             patch.object(tk.Tk, "mainloop", loop):
             pose.run(node, self.fb, self.geo, True, sliders=True)
 
 if __name__ == "__main__":

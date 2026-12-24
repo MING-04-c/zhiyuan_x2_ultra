@@ -12,11 +12,13 @@ setup(
             "share/x2_pick_place/models",
             ["ggcnn.onnx", "tools/LICENSE.ggcnn", "policy.json"],
         ),
+        ("share/x2_pick_place/config", ["config/fixed_grasp.yaml", "config/right_reach.yaml"]),
     ],
     entry_points={
         "console_scripts": [
             "sim_pick = x2_pick_place.sim_pick:main",
             "grasp_rl = x2_pick_place.grasp_rl:main",
+            "fixed_grasp = x2_pick_place.fixed_grasp:main",
         ]
     },
 )

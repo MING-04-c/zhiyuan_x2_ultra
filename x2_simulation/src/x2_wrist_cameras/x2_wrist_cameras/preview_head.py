@@ -212,14 +212,16 @@ def preview_wrists(node, allow_ssh, rgb_only):
 
     node.create_subscription(String, "/x2_data_capture/wrist_status", report_errors, 10)
     discovery_deadline = time.monotonic() + 5 if allow_ssh else None
+    wrist_topics = {topic for topic, _ in topics.values()}
+    wrist_topics.update(topic.removesuffix("/compressed") for topic, _ in topics.values())
     while rclpy.ok() and not select.select([sys.stdin], [], [], 0)[0]:
         rclpy.spin_once(node, timeout_sec=0.1)
         now = time.monotonic()
         if discovery_deadline is not None and now >= discovery_deadline:
             # Only open the USB devices if there is no onboard ROS camera source.
-            if not last_sent and not latest and not any(node.count_publishers(t) for t, _ in topics.values()):
+            if not latest and not any(node.count_publishers(t) for t in wrist_topics):
                 return 2
-            discovery_deadline = None
+            discovery_deadline = now + 2
         for key, (topic, kind) in topics.items():
             if now < retry_at[key]:
                 continue
@@ -273,6 +275,8 @@ def preview_wrists(node, allow_ssh, rgb_only):
             attempts[side] = 0
             retry_at[side] = now + 6
         if frames:
+            if allow_ssh:
+                discovery_deadline = now + 5
             print(json.dumps(frames), flush=True)
     return 0
 
@@ -353,6 +357,8 @@ def main():
                 and now - start > 4
                 and "jpeg" not in latest
                 and last == start
+                and not node.count_publishers(topic + "/compressed")
+                and node.count_publishers(topic)
             ):
                 from cv_bridge import CvBridge
 

@@ -75,6 +75,9 @@ def plan(target, side, q, wrist_camera, *, geometry=None, bias=None, cloud=None,
         (.20, .060, 0), (.24, .100, 0), (.28, .140, 0), (.20, .020, 0),
         (.32, .175, 0), (.24, .100, 1), (.28, .140, 2), (.32, .160, 2),
         (.24, .080, 3), (.20, .060, 3),
+        # Keep a more distant view available for targets beyond the table edge.
+        (.38, .035, 0), (.44, .04, 0), (.50, .025, 0),
+        (.44, .06, 2), (.50, .04, 3), (.55, .02, 1),
     )
     reason = "当前关节限位内未求得瞄准该目标的观察位"
     endpoints = []
@@ -113,8 +116,14 @@ def plan(target, side, q, wrist_camera, *, geometry=None, bias=None, cloud=None,
 
         # Lift close to the robot before moving forward over the work surface.
         lateral = 1 if side == 0 else -1
-        for retreat, up, outward in ((-.04, .20, .04), (-.10, .22, .06),
-                                     (0., .32, .07), (-.08, .34, .10)):
+        # Include a target-relative lift for a low starting wrist.
+        high = target[2] + .06 - origin[2]
+        lifts = [(-.04, .20, .04), (-.10, .22, .06),
+                 (0., .32, .07), (-.08, .34, .10)]
+        if high > .34:
+            lifts.extend((forward, high, outward) for forward, outward in (
+                (.10, .06), (.18, .08), (.22, .12), (.14, .14)))
+        for retreat, up, outward in lifts:
             shift = [retreat, lateral*outward, up]
             height = max(camera_origin[2] + .11, target[2] + .045)
             result = least_squares(
@@ -246,10 +255,10 @@ def require_ready(node, feedback, stamp_ns):
     return q, grip
 
 
-def stream(node, fb, geometry, start, route, durations, grip, bias, side, target, wrist_camera, expected):
+def stream(node, fb, geometry, start, route, durations, grip, bias, side, target, wrist_camera, expected, *, step_guard=None):
     arrival_times = np.r_[0., np.cumsum(durations)]
     waypoints = [start, *route]
-    duration, goal = arrival_times[-1], route[-1]
+    duration = arrival_times[-1]
     pub = node.create_publisher(UpperBodyCommandArray, TOPIC, fb.qos)
     clock = time.monotonic
     deadline = clock() + 2
@@ -278,41 +287,34 @@ def stream(node, fb, geometry, start, route, durations, grip, bias, side, target
             if begin is not None:
                 if not pub.get_subscription_count() or (last is not None and tick-last > .12):
                     raise ValueError("运控连接中断或发送间隔超时")
-                # Advance the reference only as the measured joints catch up.
-                lag_deg = float(np.max(np.abs(np.degrees(desired - q))))
-                rate = float(np.clip((3.0 - lag_deg) / 1.5, 0., 1.))
+                # Follow the planned time profile even when actuator tracking has a steady offset.
                 if last is not None:
-                    elapsed += (tick-last) * rate
-                if tick - begin - elapsed > 6:
-                    joint = int(np.argmax(np.abs(desired-q)))
-                    raise ValueError(f"跟踪等待累计超过 6 秒 · {JOINTS[joint]} 偏差 {lag_deg:.1f}°")
+                    elapsed += tick-last
                 part = min(int(np.searchsorted(arrival_times[1:], elapsed, side="right")), len(route)-1)
                 t = min(1., (elapsed-arrival_times[part])/durations[part])
                 a, b = waypoints[part:part+2]
                 desired = a + t*t*(3-2*t)*(b-a)
-                error = np.degrees(desired - q)
-                worst = int(np.argmax(np.abs(error)))
-                if abs(error[worst]) > 4:
-                    raise ValueError(
-                        f"实测关节跟踪偏差超过 4°，已停止发送 · 第 {part + 1}/{len(route)} 段 {t:.0%} · "
-                        f"{JOINTS[worst]} 目标 {math.degrees(desired[worst]):+.1f}°，"
-                        f"实测 {math.degrees(q[worst]):+.1f}°，差 {error[worst]:+.1f}°"
-                    )
                 outgoing = desired + bias
                 if np.any(outgoing[2:] < geometry.limits[2:, 0]) or np.any(
                     outgoing[2:] > geometry.limits[2:, 1]
                 ):
                     raise ValueError("轨迹指令超出关节限位")
                 stamp = fb.samples["arm"][1].header.stamp
+                if step_guard is not None:
+                    step_guard(q, desired)
                 pub.publish(command(outgoing, grip, URS, seq, stamp))
                 last, seq = tick, seq + 1
-                if elapsed >= duration and np.max(np.abs(goal - q)) <= TOL:
-                    arrived = tick if arrived is None else arrived
-                    if tick - arrived >= .35:
-                        optical = in_camera(geometry, q, side, wrist_camera, target)
-                        if np.linalg.norm(optical - expected) > .035:
-                            raise ValueError("接近关节目标，但实测关节换算的腕相机指向偏差过大")
-                        return dict(status="arrived", sent=seq, final_optical_m=optical.tolist())
+                if step_guard is not None:
+                    if elapsed >= duration + .25:
+                        return dict(status="sent", sent=seq)
+                elif elapsed >= duration:
+                    optical = in_camera(geometry, q, side, wrist_camera, target)
+                    if np.linalg.norm(optical - expected) <= .035:
+                        arrived = tick if arrived is None else arrived
+                        if tick - arrived >= .35:
+                            return dict(status="arrived", sent=seq, final_optical_m=optical.tolist())
+                    else:
+                        arrived = None
                 else:
                     arrived = None
                 if elapsed > duration + 2.0:

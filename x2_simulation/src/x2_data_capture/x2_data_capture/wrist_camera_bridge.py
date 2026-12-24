@@ -19,7 +19,7 @@ from std_msgs.msg import String
 
 CAMERAS = {
     "243223071283": "left",
-    "313123070344": "right",
+    "412622271105": "right",
 }
 
 

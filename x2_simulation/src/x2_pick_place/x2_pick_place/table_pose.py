@@ -2,6 +2,7 @@
 
 import argparse
 import math
+import os
 import re
 import signal
 import time
@@ -22,8 +23,15 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 
-ROOT = Path(__file__).resolve().parents[3]
-URDF = ROOT / "sim_mujoco/configuration/robot/x2_urdf_v1.4/X2-Ultra_omnipicker.urdf"
+_URDF_RELATIVE = Path("sim_mujoco/configuration/robot/x2_urdf_v1.4/X2-Ultra_omnipicker.urdf")
+_ROOT_CANDIDATES = (
+    Path(os.environ["X2_SIM_ROOT"]) if os.environ.get("X2_SIM_ROOT") else None,
+    Path("/workspace"),
+    Path(__file__).resolve().parents[3],
+)
+ROOT = next((root for root in _ROOT_CANDIDATES if root and (root / _URDF_RELATIVE).is_file()),
+            Path("/workspace"))
+URDF = ROOT / _URDF_RELATIVE
 SD, HO, URS = "STAND_DEFAULT", "HEAD_ONLY", "UPPERBODY_REMOTE_SPLIT"
 TOPIC = "/mc/upper_body_command"
 SIDES = ("left", "right")
@@ -207,7 +215,7 @@ class StaticWindow:
         while len(self.rows) > 1 and stamp - self.rows[1][0] >= 1:
             self.rows.pop(0)
 
-    def validate(self, fb, q):
+    def validate(self, fb, q, *, check_gap=True):
         self.observe(fb, q)
         if len(self.rows) < 12 or self.rows[-1][0] - self.rows[0][0] < 1:
             raise ValueError("需要连续 1 秒双臂反馈，请等待后重试")
@@ -218,7 +226,7 @@ class StaticWindow:
             i = int(np.argmax(span))
             if span[i] > bound:
                 raise ValueError(f"{JOINTS[i+2]} {name}仍在变化，1 秒波动 {span[i]:.2f}°，请等待稳定")
-        if np.max(abs(positions[:, 14:] - positions[:, :14])) > math.radians(4.5):
+        if check_gap and np.max(abs(positions[:, 14:] - positions[:, :14])) > math.radians(4.5):
             raise ValueError("静态偏差超过滑块上限 4.5°，未发送动作")
 
 

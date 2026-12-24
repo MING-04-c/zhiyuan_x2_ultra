@@ -20,14 +20,11 @@ from tkinter import filedialog
 
 import cv2
 import numpy as np
-import onnxruntime as ort
 from head_health import HeadHealth
 from head_regions import head_regions, segment_regions
 from pick_sequence import decode_metric
 from grasp_preview import GraspPreview
 from label_snacks import review
-from open_vocab import DEFAULT, OpenVocabulary, parse_prompts
-from snack_vision import detect
 from x2_wrist_cameras.snapshot import CAMERAS
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -89,6 +86,7 @@ def record_rate(updates, now):
 
 
 def open_session(path, options, device):
+    import onnxruntime as ort
     cuda = "CUDAExecutionProvider"
     cpu = "CPUExecutionProvider"
     if device != "cpu" and cuda in ort.get_available_providers():
@@ -168,6 +166,45 @@ class PreviewDiagnostics:
             box.configure(state="disabled")
             window.after(1000, refresh_log)
         refresh_log()
+
+
+def wrist_command(host, serials, metric, rgb_only=False):
+    worker = ROOT / "src/x2_wrist_cameras/x2_wrist_cameras/pc2_capture.py"
+    known_hosts = ROOT / ".cache/pc2_known_hosts"
+    options = []
+    if host == "agi@10.0.1.41" and known_hosts.is_file():
+        options = [
+            "-o",
+            f"UserKnownHostsFile={known_hosts}",
+            "-o",
+            "StrictHostKeyChecking=yes",
+            "-o",
+            "PreferredAuthentications=publickey,password",
+            "-o",
+            "NumberOfPasswordPrompts=2",
+        ]
+    remote_preview = ["python3", "-u", "-", "--preview"]
+    if metric:
+        load = f"import sys;exec(compile(sys.stdin.buffer.read({worker.stat().st_size}), 'pc2_capture.py', 'exec'))"
+        remote_preview = ["python3", "-u", "-c", load, "--metric-preview"]
+    if rgb_only:
+        remote_preview.append("--rgb-only")
+    remote_preview.extend(serials)
+    wrist = [
+        "ssh",
+        "-T",
+        "-o",
+        "ConnectTimeout=6",
+        *options,
+        "-o",
+        "ServerAliveInterval=5",
+        "-o",
+        "ServerAliveCountMax=2",
+        "--",
+        host,
+        shlex.join(remote_preview),
+    ]
+    return worker, wrist
 
 
 def read_stream(
@@ -377,6 +414,7 @@ def colorize_depth(depth):
 
 
 def annotate(session, image, threshold, board, labels=(), features=None):
+    from snack_vision import detect
     view = image.copy()
     messages = []
     drafts = []
@@ -425,6 +463,9 @@ def annotate(session, image, threshold, board, labels=(), features=None):
 
 
 def main():
+    import onnxruntime as ort
+    from open_vocab import DEFAULT, OpenVocabulary, parse_prompts
+    from snack_vision import detect
     parser = argparse.ArgumentParser()
     input_mode = parser.add_mutually_exclusive_group()
     input_mode.add_argument("--grasp", action="store_true", help="打开只读抓取位姿预览，默认使用比赛模型")
@@ -622,41 +663,7 @@ def main():
                 "x2-sim",
                 *head,
             ]
-        worker = ROOT / "src/x2_wrist_cameras/x2_wrist_cameras/pc2_capture.py"
-        known_hosts = ROOT / ".cache/pc2_known_hosts"
-        options = []
-        if args.host == "agi@10.0.1.41" and known_hosts.is_file():
-            options = [
-                "-o",
-                f"UserKnownHostsFile={known_hosts}",
-                "-o",
-                "StrictHostKeyChecking=yes",
-                "-o",
-                "PreferredAuthentications=publickey,password",
-                "-o",
-                "NumberOfPasswordPrompts=2",
-            ]
-        remote_preview = ["python3", "-u", "-", "--preview"]
-        if args.execute_localization:
-            load = f"import sys;exec(compile(sys.stdin.buffer.read({worker.stat().st_size}), 'pc2_capture.py', 'exec'))"
-            remote_preview = ["python3", "-u", "-c", load, "--metric-preview"]
-        if args.rgb_only:
-            remote_preview.append("--rgb-only")
-        remote_preview.extend(CAMERAS.values())
-        wrist = [
-            "ssh",
-            "-T",
-            "-o",
-            "ConnectTimeout=6",
-            *options,
-            "-o",
-            "ServerAliveInterval=5",
-            "-o",
-            "ServerAliveCountMax=2",
-            "--",
-            args.host,
-            shlex.join(remote_preview),
-        ]
+        worker, wrist = wrist_command(args.host, CAMERAS.values(), args.execute_localization, args.rgb_only)
         def read_wrists():
             sides = [
                 side for side in WRIST_STREAMS.values()

@@ -13,7 +13,8 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 
-CAMERAS = {'left': '243223071283', 'right': '313123070344'}
+# The replacement D405 is physically mounted on the right wrist.
+CAMERAS = {'left': '243223071283', 'right': '412622271105'}
 
 
 def output_root():

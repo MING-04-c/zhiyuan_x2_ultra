@@ -17,6 +17,102 @@ ros2 run x2_pick_place sim_pick --offset-mm 25
 
 此实验只评估上述几何和接触条件。实机腕部相机标定、商品识别、全身平衡和抓取后的放置需要另行验证。
 
+## 固定底座上半身阶段一
+
+阶段一使用固定关节角序列验证上半身控制链。它不调用导航、视觉、底座对位或手眼标定。配置文件中的角度单位是度，夹爪开度范围是 0 到 1。阶段里没有填写的关节保持启动时的角度。
+
+先在不执行的情况下查看配置展开结果：
+
+```bash
+ros2 run x2_pick_place fixed_grasp \
+  --config /workspace/src/x2_pick_place/config/fixed_grasp.yaml
+```
+
+把 `fixed_grasp.yaml` 中的预抓取位、抓取位、抬升位和回撤位填成已经确认的关节角后，实际执行：
+
+```bash
+ros2 run x2_pick_place fixed_grasp \
+  --config /workspace/src/x2_pick_place/config/fixed_grasp.yaml \
+  --execute
+```
+
+执行器使用 `/mc/upper_body_command` 持续发送完整的双臂和双夹爪目标。右手抓取时左手开度会继续沿用启动时反馈。动作顺序由 YAML 中的 `phases` 决定，当前模板包含张爪、预抓取、抓取、闭爪、抬升和回撤六个阶段。
+
+## 右腕蓝标瓶只读观测
+
+在 x2_simulation 目录运行，依赖 Python 3、NumPy、SciPy、OpenCV 和 Tk。实时模式通过 SSH 登录 PC2，使用右腕 D405 和 pyrealsense2。退出按 Esc。下例的 60 和 20 需要换成实测瓶身直径、蓝标中心到期望夹持高度的向下距离（毫米）。省略 `--down-mm` 时使用蓝标高度。
+
+```bash
+python3 src/x2_pick_place/tools/wrist_bottle.py --diameter-mm 60 --down-mm 20 --record log/right_bottle_01
+python3 src/x2_pick_place/tools/wrist_bottle.py --replay log/right_bottle_01
+```
+
+省略 `--record` 可只预览。录制到新目录，每个 NPZ 保存原始方向的彩色图、米制 XYZ、内参、时间信息、选择点（如有）、瓶身参数和变换。回放加 `--headless` 可逐帧打印结果。右腕显示旋转 180°，XYZ 保留光学系方向。左键选蓝标，右键恢复自动选择。黄框为蓝标，绿线和绿点为拟合轴和估计抓取点。紫色为深度空洞，青色十字是名义夹持中心。
+
+适用直立圆柱瓶，需能看到蓝标和两侧弧形瓶壁。程序按实测半径拟合圆柱，提供 torso_from_tcp 时按躯干 +Z 判定瓶顶方向，缺少腕姿时沿用右腕原图光学 +Y 指向瓶顶的假设。蓝标框有效深度至少 60%，圆柱残差在 3 mm 内的点至少 72%，连续三帧各轴极差不超过 8 mm 才显示误差。这些是初始调试值。透明瓶壁、反光和遮挡需要实拍复核。
+
+目标相对 TCP 的 XYZ 用夹爪基座轴表示，原点沿基座 +Z 偏移 135 mm。默认相机安装用 145 mm / 25° 草图。`--tcp-from-optical` 可传入实测光学系到 TCP 的变换。固定腕姿下可用 `--torso-from-tcp` 提供同姿态 TCP 到躯干的变换，移动后需重新提供。两个文件均为 4×4 空格分隔的刚体矩阵，平移单位米。回放使用录制时的参数。
+
+## 右腕瓶身闭环离线演练
+
+在宿主机 x2_simulation 目录运行。脚本用本地 lingxi-x2-ebv 镜像启动临时断网容器，挂载当前代码。指定 --out 时使用 .cache/servo 下的新文件名。
+
+```bash
+bash scripts/sim_bottle_servo.sh --axis y --bias-deg -15
+bash scripts/sim_bottle_servo.sh --bias-deg 15 --response 0.8 --out .cache/servo/bottle_servo_01.json
+bash scripts/sim_bottle_servo.sh --fault slip
+```
+
+从 right_reach.yaml 预抓取姿态开始，模拟直径 60 mm 的直立圆柱、蓝标和带噪深度。每步根据当前实测关节正解重新渲染三帧，经腕部测量、坐标变换和固定姿态 IK 求下一步。躯干 XYZ 分别为前、左、上。--axis x/y/z 只做指定轴对位；完整流程优先修正左右和高度，再逐步接近，每步最多 4 mm，各轴进入 2 mm 后模拟闭合和试提 20 mm。日志 trace 记录时间、关节指令和反馈、TCP、视觉误差、开度和步长。
+
+--bias-deg 表示模拟右肘目标角减实测稳态角，初始实测姿态固定。--response 表示每次观测前实现的剩余位移比例。控制器沿用当前命令加上从实测姿态求出的关节增量。--fault 可选 depth、stall、empty、slip，分别模拟深度丢失、卡住、空夹和滑脱，预期以非零状态退出。夹爪间距和瓶子随动由场景设定，未模拟接触力、碰撞或遮挡。现场还需实测外参、开度与间距关系及实际响应。
+
+## 右腕手眼和 TCP 离线标定
+
+### 现场只读采样
+
+在宿主机 x2_simulation 目录运行，脚本通过已挂载工作区的 x2-sim 容器读取数据。手眼组先固定躯干，让右腕看见静止的箱角、台阶等多层次表面，避免仅有平面。无需棋盘。登录 PC2 后，每次腕姿停稳输入一次 `train` 或 `test`，输入 `q` 退出。可用同一目录续采。程序只读取相机、机器人时钟和关节信息，换姿由操作者完成。
+
+```bash
+bash scripts/collect_wrist.sh log/right_cal_01 hand_eye
+```
+
+先采一帧，检查终端出现「已保存 hand_eye」和关节极差，再继续采不同姿态。手眼组保存米制 XYZ、彩色图和内参。支点组在实际夹持中心约束到同一固定点后另行采集，只读取关节。两组各建议 8–12 个不同腕姿，其中至少 2 个独立留出姿态用 `test`，其余用 `train`。两组都完成后再运行求解。
+
+```bash
+bash scripts/collect_wrist.sh log/right_cal_01 pivot
+python3 src/x2_pick_place/tools/calibrate_wrist.py log/right_cal_01/poses.json --out log/right_fit_01
+```
+
+清单按机器人时钟记录最接近曝光的实测右臂角。采样检查前后各至少 150 ms，反馈间隔最大 50 ms，各关节实测极差上限暂定 0.15°。若 35 ms 内有运控目标，附记目标值和目标减实测的角度差。固定偏差仅供分析，求解使用实测值。缺少目标也可采样。停稳或深度检查失败时，可在当前窗口重采。
+
+### 手动整理清单
+
+已有录制数据也可手动配对曝光时刻的实测右臂关节角。每帧要看见同一片静态区域，可用 roi 排除夹爪、手臂和移动物体。支点组保持相同夹爪开度，用夹具将实际夹持中心约束在同一固定点，改变腕姿。若使用带偏移的探针，求得的是探针尖端位置。
+
+每组建议 8–12 个以上不同姿态，绕两个以上方向旋转，至少 4 个 train 和 2 个 test。以下 poses.json 仅示意格式，需补齐独立数据。right_rad 顺序为肩 pitch、roll、yaw、肘、腕 yaw、pitch、roll，单位弧度。也可将 right_rad 换成 torso_from_wrist，即 right_wrist_roll_link 到 torso_link 的 4×4 矩阵。frame 路径相对清单解析，xyz 必须为同一彩色图网格下的米制逐像素点云。每帧可用 roi 按图像像素多边形选择静态场景。
+
+```json
+{
+  "serial": "412622271105",
+  "hand_eye": [
+    {"split": "train", "frame": "right_bottle_01/1798030704213278709.npz", "right_rad": [0, -0.3, 0, -1.4, 0, 0.1, 0], "roi": [[80, 60], [540, 60], [540, 420], [80, 420]]}
+  ],
+  "pivot": [
+    {"split": "test", "right_rad": [0, -0.4, 0, -1.5, 0, 0, 0.1]}
+  ]
+}
+```
+
+深度点云通过多帧 ICP 配准，再结合 URDF 腕姿拟合 T_wrist_camera。每对帧至少需 200 个有效点和 20% 静态场景重叠率。关节与 RGB-D 时间必须配对，场景在采集期间保持静止。ICP 以安装草图作为初值，建议采样时相邻腕姿小步变化，覆盖两个以上旋转方向。棋盘、已知尺寸物体和相机畸变参数都不参与求解。
+
+```bash
+python3 src/x2_pick_place/tools/calibrate_wrist.py log/poses.json --out log/right_fit_01
+python3 src/x2_pick_place/tools/wrist_bottle.py --replay log/right_bottle_01 --tcp-from-optical log/right_fit_01/tcp_from_optical.txt --headless
+```
+
+report.json 统计 ICP 配准质量、训练和留出腕姿对的闭环残差、以及固定支点残差。初始筛选门槛为留出最大平移残差 ≤5 mm、旋转残差 ≤2°，支点最大残差 ≤5 mm。超限仅保存报告。通过后导出 wrist_from_optical.txt、wrist_from_tcp.txt 和 tcp_from_optical.txt。支点法求 TCP 平移，朝向沿用夹爪基座。深度场景配准残差是环境几何一致性指标，不是相机绝对精度保证。留出残差和真实夹持中心仍需实物复测。回放可用 --tcp-from-optical 加载新外参，可按录制时腕姿提供 --torso-from-tcp。
+
 ## 社区 X2 模型离线识别
 
 在宿主机进入本包目录。已缓存的模型通过 SHA-256 校验后会复用。模型来自 [AgiBot-Community 的 X2 比赛项目](https://github.com/AgiBot-Community/raicom2026-agibot-X2/tree/a97761820b398b6cab12b632ce9f313c394eeb7e)，使用及分发前请核对上游授权。
@@ -119,7 +215,7 @@ python3 src/x2_pick_place/x2_pick_place/sim_pick.py --straight-pick \
 在 PC2 登录弹窗中登录，打开「腕部观察」，点「双目取帧」，选左腕或右腕，再点击零食轮廓。点选会启动真实动作。Esc 停止发送。窗口显示阶段，预览的诊断日志记录对位反馈、失败阶段和结果。成功时显示同侧腕图的绿色轮廓及 `torso_link` 表面点 XYZ，保存复核结果可查看 `observation_plan.correction_m`（腕测减头测，单位米）。本入口到腕部复定位结束。原来的 `--execute-observation` 仍可单独测试抬腕。
 
 2. 检查所选侧 SDK 的彩深帧、里程计和腕 TF 后，以躯干前方 500 mm、同侧 220 mm 为初始工作点，左右、前后逐轴对位。每轴 15 mm 内可跳过，要求平移向量限幅 45 mm，相对对位起点的实测平移超过 200 mm 或偏航绝对值超过 30° 时中止。分轴运动时，偏离本段轴线超过 60 mm 或越过本段目标超过 30 mm 时中止。停稳后及切换 URS 后，每轴位置误差须在 16 mm 以内。根据反馈切换站立、行走和 URS。停稳后重新取头部双目帧，按类别和里程计补偿后的位置关联同一实例。
-3. 用复拍的目标、场景点和腕姿执行观察 IK。跟踪滞后时降低轨迹推进速度，累计等待超过 6 秒或偏差超过 4° 时中止，并记录偏差最大的关节。只有关节反馈确认到位才进入腕部复识别。
+3. 用复拍的目标、场景点和腕姿执行观察 IK。观察轨迹按时间推进，允许稳定的关节跟踪偏差。到位判定使用实测关节正解得到的腕相机指向，需连续稳定 0.35 秒且与目标预测方向相差不超过 35 mm，再进入腕部复识别。URS 状态、反馈时效、指令限位、轨迹超时和相机指向检查仍有效。
 4. 用到位后 D405 的原始彩色图和同像素米制 XYZ 再次定位。通过 SSH 往返和只读 GetMcAction 测量相机主机、预览容器与机器人之间的时钟偏移。输出腕光学系与躯干系表面坐标，记录时间误差估计和外参来源。缺少显式彩色光学 TF 时采用 145 mm / 25° 安装估计。
 
 PC2 的 Python 需可导入 `pyrealsense2`、`cv2` 和 `numpy`。头部复拍和腕部关联的初始距离门限分别为 65 mm、75 mm。对位以约 50 Hz 请求速度，每次按 `/aima/mc/common/state` 的 `speed_status` 读取对应轴和方向的速度边界。等待速度源确认时按剩余距离发送低速指令。确认本源且仍稳定站立时，前后请求 0.10 m/s、左右请求 0.80 m/s，按周期更新。进入行走或观测到本轴任一方向移动至少 8 mm 后，横移请求 0.80 m/s，前后按剩余距离请求 0.02–0.08 m/s。每轴 10 秒超时后停发运动指令并记录停稳位移。

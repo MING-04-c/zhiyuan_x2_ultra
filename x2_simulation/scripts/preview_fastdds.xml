@@ -2,7 +2,7 @@
 <profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
     <participant profile_name="x2_preview" is_default_profile="true">
         <rtps>
-            <listenSocketBufferSize>4194304</listenSocketBufferSize>
+            <listenSocketBufferSize>33554432</listenSocketBufferSize>
         </rtps>
     </participant>
 </profiles>

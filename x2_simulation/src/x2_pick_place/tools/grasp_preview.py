@@ -172,9 +172,9 @@ class GraspPreview:
         toggle.pack(side="left")
         if execute:
             toggle.state(["disabled"])
-        self.wrist_side = tk.StringVar(value="left")
+        self.wrist_side = tk.StringVar(value="right")
         self.side_menu = ttk.OptionMenu(
-            bar, self.wrist_side, "left", "left", "right", command=lambda _: self.draw(),
+            bar, self.wrist_side, "right", "left", "right", command=lambda _: self.draw(),
         )
         self.side_menu.pack(side="left")
         self.canvas = tk.Canvas(
@@ -685,6 +685,11 @@ class GraspPreview:
                     delta = "  ".join(f"{x*1000:+.0f}" for x in info["correction_m"])
                     lines.append(f"腕测相对头测修正 XYZ（mm） {delta}")
                     lines.append(f"腕部已复定位 · torso_link XYZ（mm） {xyz} · {info['wrist_transform_source']}")
+                    grasp = info.get("grasp_candidate")
+                    if grasp:
+                        point = "  ".join(f"{x*1000:+.0f}" for x in grasp["contact_surface_m"])
+                        lines.append(f"抓取候选接触面 torso_link XYZ（mm） {point} · 黄十字")
+                        lines.append("橙箭头为相机侧接近方向，蓝线为图像水平方向夹合候选；需人工复核")
                 if "wrist_message" in info:
                     lines.append(info["wrist_message"])
                 state = "关节反馈已到位" if info.get("status") in ("arrived", "localized", "wrist_rgb_review") else "观察位规划完成（只读）"

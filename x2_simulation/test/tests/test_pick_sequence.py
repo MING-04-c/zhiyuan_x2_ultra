@@ -30,7 +30,8 @@ class Replay(unittest.TestCase):
     def sample(self, side, frame):
         self.calls.append(side)
         return (dict(image=self.image, xyz=self.xyz, stamp_ns=30, clock_error_ns=1000,
-                     skew_ms=.1, serial="right"), np.eye(4), np.eye(4), "test")
+                     skew_ms=.1, serial="right", k=[100,0,15,0,100,15,0,0,1]),
+                np.eye(4), np.eye(4), "test")
 
     def run_flow(self, sample=None):
         def run(script, request, flags):
@@ -45,6 +46,12 @@ class Replay(unittest.TestCase):
         self.assertEqual(self.calls, ["right","align_base.py","plan_wrist_observation.py","right"])
         self.assertEqual(result["status"], "localized")
         np.testing.assert_allclose(result["correction_m"], [0,0,.001], atol=1e-6)
+        grasp = result["grasp_candidate"]
+        self.assertEqual(grasp["frame"], "torso_link")
+        np.testing.assert_allclose(grasp["contact_surface_m"], [.025,0,.401], atol=1e-6)
+        self.assertAlmostEqual(np.linalg.norm(grasp["approach_m"]), 1)
+        self.assertAlmostEqual(np.linalg.norm(grasp["closing_axis"]), 1)
+        self.assertAlmostEqual(np.dot(grasp["approach_m"], grasp["closing_axis"]), 0, places=6)
         self.assertTrue(image.any())
 
     def test_rgb_only_full_sequence(self):

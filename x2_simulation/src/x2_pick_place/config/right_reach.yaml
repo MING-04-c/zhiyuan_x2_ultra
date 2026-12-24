@@ -1,0 +1,53 @@
+# 右臂空抓联调。角度单位为度，未指定的关节和开度沿用上一阶段目标。
+# torso_link 下右夹爪基座的目标坐标（毫米，前、左、上），非指尖位置。
+# 预抓取 (260,-260,30) → 前伸 (330,-260,30) → 抬升 (330,-260,100) → 回撤 (250,-260,100)。
+# 从站立姿态开始，结束时保持回撤位和 0.20 开度。
+phases:
+- name: 张开右爪
+  duration_s: 1.5
+  gripper:
+    right: 0.8
+- name: 预抓取
+  duration_s: 4
+  arm_deg:
+    right_shoulder_pitch_joint: 5.029
+    right_shoulder_roll_joint: 3.274
+    right_shoulder_yaw_joint: -8.984
+    right_elbow_joint: -91.113
+    right_wrist_yaw_joint: -9.415
+    right_wrist_pitch_joint: -2.397
+    right_wrist_roll_joint: 9.852
+- name: 前伸
+  duration_s: 2
+  arm_deg:
+    right_shoulder_pitch_joint: -15.226
+    right_shoulder_roll_joint: 1.393
+    right_shoulder_yaw_joint: -8.435
+    right_elbow_joint: -67.582
+    right_wrist_yaw_joint: -8.395
+    right_wrist_pitch_joint: -5.84
+    right_wrist_roll_joint: 8.807
+- name: 闭合右爪
+  duration_s: 1.5
+  gripper:
+    right: 0.2
+- name: 抬升
+  duration_s: 2
+  arm_deg:
+    right_shoulder_pitch_joint: -15.034
+    right_shoulder_roll_joint: -0.008
+    right_shoulder_yaw_joint: -9.638
+    right_elbow_joint: -87.124
+    right_wrist_yaw_joint: -9.638
+    right_wrist_pitch_joint: 13.72
+    right_wrist_roll_joint: 7.219
+- name: 回撤
+  duration_s: 2
+  arm_deg:
+    right_shoulder_pitch_joint: 6.779
+    right_shoulder_roll_joint: 2.324
+    right_shoulder_yaw_joint: -11.671
+    right_elbow_joint: -112.121
+    right_wrist_yaw_joint: -11.363
+    right_wrist_pitch_joint: 17.183
+    right_wrist_roll_joint: 8.775

@@ -45,6 +45,7 @@ class ObservationPath:
         for geom in np.flatnonzero(model.geom_group == 3):
             center, r, size = self.box(geom)
             keep &= np.any(np.abs((cloud - center) @ r) > size, axis=1)
+        self.inside_robot = ~keep
         self.scene = cKDTree(cloud[keep])
         self.scene_points = cloud[keep]
         if len(self.scene_points) < 100:
@@ -72,6 +73,11 @@ class ObservationPath:
         origin = r @ (d.geom_xpos[geom] - d.xpos[self.torso])
         return origin + rotation @ center, rotation, size
 
+    def near_box(self, center, rotation, size):
+        indices = np.asarray(self.scene.query_ball_point(center, np.linalg.norm(size + MARGIN)), dtype=int)
+        local = (self.scene_points[indices] - center) @ rotation
+        return indices[np.all(np.abs(local) < size + MARGIN, axis=1)]
+
     def check(self, start, goal, side):
         span = np.max(np.abs(start[SLICES[side]] - goal[SLICES[side]]))
         samples = max(2, int(np.ceil(span / np.radians(1))) + 1)
@@ -84,10 +90,8 @@ class ObservationPath:
                     raise ValueError(f"轨迹 {s:.0%} 处模型碰撞（{' / '.join(names)}）")
             for geom in self.geoms:
                 center, r, size = self.box(geom)
-                points = self.scene.query_ball_point(center, np.linalg.norm(size + MARGIN))
-                if points and np.any(
-                    np.all(np.abs((self.scene_points[points] - center) @ r) < size + MARGIN, axis=1)
-                ):
+                points = self.near_box(center, r, size)
+                if len(points):
                     name = self.model.body(int(self.model.geom_bodyid[geom])).name
                     nearest = self.scene_points[points][np.argmin(np.linalg.norm(self.scene_points[points] - center, axis=1))]
                     raise ValueError(f"轨迹 {s:.0%} 处 {name} 接近双目场景点 {nearest.round(3).tolist()}")

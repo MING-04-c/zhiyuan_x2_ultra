@@ -18,7 +18,7 @@ check_device() {
     serial=$(cat "$port/serial" 2>/dev/null || true)
     printf -v address '%03d/%03d' "$(cat "$port/busnum")" "$(cat "$port/devnum")"
     echo "PC2 D405 USB $address 序列号 ${serial:-缺失}"
-    if [[ -n $serial && $serial != 313123070344 ]]; then
+    if [[ -n $serial && $serial != 412622271105 ]]; then
         echo '序列号与右腕不符，退出。' >&2
         exit 1
     fi

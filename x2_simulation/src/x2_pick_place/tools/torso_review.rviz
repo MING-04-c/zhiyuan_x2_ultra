@@ -1,0 +1,20 @@
+Visualization Manager:
+  Global Options:
+    Fixed Frame: torso_link
+  Displays:
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Head Wrist
+      Enabled: true
+      Topic:
+        Value: /x2/torso_review
+        Depth: 1
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.45
+      Pitch: 0.55
+      Yaw: 1.1
+      Focal Point:
+        X: 0.4
+        Y: -0.18
+        Z: 0.12
